@@ -11,8 +11,7 @@
 
 	/* Target: <button class="... legal-age-country-btn"> prepended country button ("Belgium", "Luxembourg") in "Legal age restriction" input groups */
 	.legal-age-country-btn {
-		width: 100px;
-		font-size: smaller !important;
+		width: 80px;
 		background: snow;
 	}
 
@@ -95,26 +94,38 @@
 						</select>
 					</div>
 				</div>
-				<label class="col-sm-3 control-label control-label-sm text-sm-right pt-1">Legal age
-					restriction: </label>
-				<div class="col-sm-5">
-					<div class="input-group mb-1">
-						<span class="input-group-prepend">
-							<button class="btn btn-default btn-sm legal-age-country-btn" type="button">Belgium</button>
-						</span>
-						<input type="text" class="form-control form-control-sm" value="0+, no age restriction" />
-						<span class="input-group-append">
-							<button class="btn btn-default btn-sm legal-age-value-btn" type="button">0</button>
-						</span>
-					</div>
-					<div class="input-group">
-						<span class="input-group-prepend">
-							<button class="btn btn-default legal-age-country-btn" type="button">Luxembourg</button>
-						</span>
-						<input type="text" class="form-control form-control-sm" value="0+, no age restriction" />
-						<span class="input-group-append">
-							<button class="btn btn-default btn-sm legal-age-value-btn" type="button">0</button>
-						</span>
+				<div class="row">
+					<label class="col-sm-3 control-label control-label-sm text-sm-right pt-1">Legal age
+						restriction: </label>
+					<div class="col-sm-5">
+						<div class="input-group mb-1">
+							<span class="input-group-prepend">
+								<span
+									class="input-group-text input-group-addon-sm border-right-0 rounded-0 legal-age-country-btn">
+									Belgium
+								</span>
+							</span>
+							<input type="text" class="form-control form-control-sm" value="0+, no age restriction" />
+							<span class="input-group-append">
+								<span class="input-group-text input-group-addon-sm rounded-0 legal-age-value-btn">
+									0
+								</span>
+							</span>
+						</div>
+						<div class="input-group mb-1">
+							<span class="input-group-prepend">
+								<span
+									class="input-group-text input-group-addon-sm border-right-0 rounded-0 legal-age-country-btn">
+									Luxembourg
+								</span>
+							</span>
+							<input type="text" class="form-control form-control-sm" value="0+, no age restriction" />
+							<span class="input-group-append">
+								<span class="input-group-text input-group-addon-sm rounded-0 legal-age-value-btn">
+									0
+								</span>
+							</span>
+						</div>
 					</div>
 				</div>
 				<div class="row">

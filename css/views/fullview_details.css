@@ -1344,8 +1344,7 @@ p#txtRequired {
 
 /* Target: Country prepend button <button class="btn btn-default legal-age-country-btn"> in Legal Age section */
 .legal-age-country-btn {
-    width: 100px;
-    font-size: smaller !important;
+    width: 80px;
     background: snow;
 }
 

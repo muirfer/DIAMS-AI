@@ -14,7 +14,7 @@
         { id: "#pCodes", sections: ["Legislated code", "Label claim", "Type of product introduction and exclusivity", "Others"] },
         { id: "#pStore", sections: ["Store", "Replenishment"] },
         { id: "#pB2C", sections: ["B2C", "Nutritional Information", "Customer information"] },
-        { id: "#pLogistics", sections: ["Logistics", "Distribution center", "Replenishment for stores", "Replenishment for suppliers"] },
+        { id: "#pLogistics", sections: ["Logistics", "Distribution center", "Replenishment", "Replenishment for stores", "Replenishment for suppliers"] },
         { id: "#pPurchasing", sections: ["Purchasing data", "Reappro"] },
         { id: "#pLinks", sections: ["Links"] },
         { id: "#pAssortment", sections: ["JDA driven", "No-JDA driven for Belgium", "No-JDA driven for Luxembourg", "Others"] },
