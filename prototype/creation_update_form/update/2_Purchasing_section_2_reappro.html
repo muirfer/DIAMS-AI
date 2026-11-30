@@ -1,0 +1,296 @@
+<style>
+	/* Target: First DC label row <div class="row reappro-labels-top-row"> in Reappro subpanel (#section2) */
+	.reappro-labels-top-row {
+		margin-top: 60px !important;
+	}
+
+	/* Target: Subtitle / supplier name label <label class="... reappro-col-subtitle-label"> below badges in Reappro subpanel (#section2) */
+	.reappro-col-subtitle-label {
+		color: green;
+		font-size: smaller;
+	}
+
+	/* Target: Total percentage label <label class="... reappro-total-value-label"> (#rpTotal1..3) in Reappro subpanel (#section2) */
+	.reappro-total-value-label {
+		color: darkslategray;
+		font-size: large;
+	}
+
+	/* Target: Percentage unit append button <button class="... reappro-pct-addon-btn"> in Reappro subpanel (#section2) */
+	.reappro-pct-addon-btn {
+		background: floralwhite;
+	}
+</style>
+
+<!-- Start - Subpanel - Reappro -->
+<div id="section2" class="row mt-5">
+	<div class="col-lg-12">
+		<section class="card card-transparent mb-4">
+			<header class="card-header">
+				<h2 class="card-title">Reappro</h2>
+				<p class="card-subtitle">Scroll using the navigation buttons to display
+					other suppliers.</p>
+			</header>
+			<div class="card-body">
+				<div class="row mt-5">
+					<div class="col-lg-2">
+						<div class="row reappro-labels-top-row">
+							<label class="col-lg-12 control-label control-label-sm text-sm-right pt-2">Reappro
+								% for BW08: </label>
+						</div>
+						<div class="row">
+							<label class="col-lg-12 control-label control-label-sm text-sm-right pt-2">Reappro
+								% for BW09: </label>
+						</div>
+						<div class="row">
+							<label class="col-lg-12 control-label control-label-sm text-sm-right pt-2">Reappro
+								% for BW12: </label>
+						</div>
+					</div>
+					<div class="col-lg-2">
+						<div class="row">
+							<div class="col-lg-12 text-center">
+								<span class="badge badge-success section-col-badge m-0">Totals</span>
+							</div>
+							<div class="col-lg-12 text-center">
+								<label class="col-form-label reappro-col-subtitle-label" for="formGroupExampleInput">per
+									DC</label>
+							</div>
+						</div>
+						<div class="row">
+							<div class="col-sm-12 text-center pt-2">
+								<label id="rpTotal1"
+									class="control-label control-label-sm reappro-total-value-label">100%</label>
+							</div>
+						</div>
+						<div class="row">
+							<div class="col-sm-12 text-center pt-2">
+								<label id="rpTotal2"
+									class="control-label control-label-sm reappro-total-value-label">100%</label>
+							</div>
+						</div>
+						<div class="row">
+							<div class="col-sm-12 text-center pt-2">
+								<label id="rpTotal3"
+									class="control-label control-label-sm reappro-total-value-label">100%</label>
+							</div>
+						</div>
+					</div>
+					<div class="col-lg-7">
+						<div id="carReappro" class="owl-carousel owl-theme" data-plugin-carousel
+							data-plugin-options='{ "dots": false, "nav": true, "items": 3 }'>
+							<div class="item">
+								<div class="row">
+									<div class="col-lg-12 text-center">
+										<span class="badge badge-info section-col-badge">0010002878</span>
+									</div>
+									<div class="col-lg-12 text-center">
+										<label class="col-form-label reappro-col-subtitle-label"
+											for="formGroupExampleInput">UNILEVER
+											BELGIUM</label>
+									</div>
+								</div>
+								<div class="row">
+									<div class="col-sm-8 offset-lg-2 pt-1">
+										<div class="input-group">
+											<input id="num1" type="text" class="form-control form-control-sm text-right"
+												autocomplete="off" autocorrect="off" spellcheck="false" value="45"
+												onchange="javascript:updateReappro(1)">
+											<span class="input-group-append">
+												<button class="btn btn-sm btn-default reappro-pct-addon-btn"
+													type="button">%</button>
+											</span>
+										</div>
+									</div>
+								</div>
+								<div class="row">
+									<div class="col-sm-8 offset-lg-2 pt-1">
+										<div class="input-group">
+											<input id="num5" type="text" class="form-control form-control-sm text-right"
+												autocomplete="off" autocorrect="off" spellcheck="false" value="30"
+												onchange="javascript:updateReappro(2)">
+											<span class="input-group-append">
+												<button class="btn btn-sm btn-default reappro-pct-addon-btn"
+													type="button">%</button>
+											</span>
+										</div>
+									</div>
+								</div>
+								<div class="row">
+									<div class="col-sm-8 offset-lg-2 pt-1">
+										<div class="input-group">
+											<input id="num9" type="text" class="form-control form-control-sm text-right"
+												autocomplete="off" autocorrect="off" spellcheck="false" value="35"
+												onchange="javascript:updateReappro(3)">
+											<span class="input-group-append">
+												<button class="btn btn-sm btn-default reappro-pct-addon-btn"
+													type="button">%</button>
+											</span>
+										</div>
+									</div>
+								</div>
+							</div>
+							<div class="item">
+								<div class="row">
+									<div class="col-lg-12 text-center">
+										<span class="badge badge-info section-col-badge">0050013489</span>
+									</div>
+									<div class="col-lg-12 text-center">
+										<label class="col-form-label reappro-col-subtitle-label"
+											for="formGroupExampleInput">Coca-Cola
+											Company</label>
+									</div>
+								</div>
+								<div class="row">
+									<div class="col-sm-8 offset-lg-2 pt-1">
+										<div class="input-group">
+											<input id="num2" type="text" class="form-control form-control-sm text-right"
+												autocomplete="off" autocorrect="off" spellcheck="false" value="35"
+												onchange="javascript:updateReappro(1)">
+											<span class="input-group-append">
+												<button class="btn btn-sm btn-default reappro-pct-addon-btn"
+													type="button">%</button>
+											</span>
+										</div>
+									</div>
+								</div>
+								<div class="row">
+									<div class="col-sm-8 offset-lg-2 pt-1">
+										<div class="input-group">
+											<input id="num6" type="text" class="form-control form-control-sm text-right"
+												autocomplete="off" autocorrect="off" spellcheck="false" value="45"
+												onchange="javascript:updateReappro(2)">
+											<span class="input-group-append">
+												<button class="btn btn-sm btn-default reappro-pct-addon-btn"
+													type="button">%</button>
+											</span>
+										</div>
+									</div>
+								</div>
+								<div class="row">
+									<div class="col-sm-8 offset-lg-2 pt-1">
+										<div class="input-group">
+											<input id="num10" type="text"
+												class="form-control form-control-sm text-right" autocomplete="off"
+												autocorrect="off" spellcheck="false" value="15"
+												onchange="javascript:updateReappro(3)">
+											<span class="input-group-append">
+												<button class="btn btn-sm btn-default reappro-pct-addon-btn"
+													type="button">%</button>
+											</span>
+										</div>
+									</div>
+								</div>
+							</div>
+							<div class="item">
+								<div class="row">
+									<div class="col-lg-12 text-center">
+										<span class="badge badge-info section-col-badge">0032119252</span>
+									</div>
+									<div class="col-lg-12 text-center">
+										<label class="col-form-label reappro-col-subtitle-label"
+											for="formGroupExampleInput">Another
+											company</label>
+									</div>
+								</div>
+								<div class="row">
+									<div class="col-sm-8 offset-lg-2 pt-1">
+										<div class="input-group">
+											<input id="num3" type="text" class="form-control form-control-sm text-right"
+												autocomplete="off" autocorrect="off" spellcheck="false" value="15"
+												onchange="javascript:updateReappro(1)">
+											<span class="input-group-append">
+												<button class="btn btn-sm btn-default reappro-pct-addon-btn"
+													type="button">%</button>
+											</span>
+										</div>
+									</div>
+								</div>
+								<div class="row">
+									<div class="col-sm-8 offset-lg-2 pt-1">
+										<div class="input-group">
+											<input id="num7" type="text" class="form-control form-control-sm text-right"
+												autocomplete="off" autocorrect="off" spellcheck="false" value="15"
+												onchange="javascript:updateReappro(2)">
+											<span class="input-group-append">
+												<button class="btn btn-sm btn-default reappro-pct-addon-btn"
+													type="button">%</button>
+											</span>
+										</div>
+									</div>
+								</div>
+								<div class="row">
+									<div class="col-sm-8 offset-lg-2 pt-1">
+										<div class="input-group">
+											<input id="num11" type="text"
+												class="form-control form-control-sm text-right" autocomplete="off"
+												autocorrect="off" spellcheck="false" value="35"
+												onchange="javascript:updateReappro(3)">
+											<span class="input-group-append">
+												<button class="btn btn-sm btn-default reappro-pct-addon-btn"
+													type="button">%</button>
+											</span>
+										</div>
+									</div>
+								</div>
+							</div>
+							<div class="item">
+								<div class="row">
+									<div class="col-lg-12 text-center">
+										<span class="badge badge-info section-col-badge">0010003558</span>
+									</div>
+									<div class="col-lg-12 text-center">
+										<label class="col-form-label reappro-col-subtitle-label"
+											for="formGroupExampleInput">A fourth
+											company</label>
+									</div>
+								</div>
+								<div class="row">
+									<div class="col-sm-8 offset-lg-2 pt-1">
+										<div class="input-group">
+											<input id="num4" type="text" class="form-control form-control-sm text-right"
+												autocomplete="off" autocorrect="off" spellcheck="false" value="5"
+												onchange="javascript:updateReappro(1)">
+											<span class="input-group-append">
+												<button class="btn btn-sm btn-default reappro-pct-addon-btn"
+													type="button">%</button>
+											</span>
+										</div>
+									</div>
+								</div>
+								<div class="row">
+									<div class="col-sm-8 offset-lg-2 pt-1">
+										<div class="input-group">
+											<input id="num8" type="text" class="form-control form-control-sm text-right"
+												autocomplete="off" autocorrect="off" spellcheck="false" value="10"
+												onchange="javascript:updateReappro(2)">
+											<span class="input-group-append">
+												<button class="btn btn-sm btn-default reappro-pct-addon-btn"
+													type="button">%</button>
+											</span>
+										</div>
+									</div>
+								</div>
+								<div class="row">
+									<div class="col-sm-8 offset-lg-2 pt-1">
+										<div class="input-group">
+											<input id="num12" type="text"
+												class="form-control form-control-sm text-right" autocomplete="off"
+												autocorrect="off" spellcheck="false" value="15"
+												onchange="javascript:updateReappro(3)">
+											<span class="input-group-append">
+												<button class="btn btn-sm btn-default reappro-pct-addon-btn"
+													type="button">%</button>
+											</span>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</section>
+	</div>
+</div>
+<!-- End - Subpanel - Reappro -->

@@ -1305,6 +1305,28 @@ p#txtRequired {
     color: darkred;
 }
 
+/* Target: First DC label row <div class="row reappro-labels-top-row"> in Reappro subpanel (#section2) */
+.reappro-labels-top-row {
+    margin-top: 60px !important;
+}
+
+/* Target: Subtitle / supplier name label <label class="... reappro-col-subtitle-label"> below badges in Reappro subpanel (#section2) */
+.reappro-col-subtitle-label {
+    color: green;
+    font-size: smaller;
+}
+
+/* Target: Total percentage label <label class="... reappro-total-value-label"> (#rpTotal1..3) in Reappro subpanel (#section2) */
+.reappro-total-value-label {
+    color: darkslategray;
+    font-size: large;
+}
+
+/* Target: Percentage unit append button <button class="... reappro-pct-addon-btn"> in Reappro subpanel (#section2) */
+.reappro-pct-addon-btn {
+    background: floralwhite;
+}
+
 
 /* --------------------------------------------------------------------------
    2.4 Panel: Codes (#pCodes)

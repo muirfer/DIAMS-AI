@@ -1,14 +1,314 @@
 <style>
-	/* Target: <label class="... uom-field-label"> top GTIN bar labels, <a class="... uom-field-label"> info button, and <td class="... uom-field-label"> Weight/Dimensions table row labels */
+	/* Target: Field label <label class="... uom-field-label"> in Units of Measure matrix */
 	.uom-field-label {
 		font-size: smaller !important;
 	}
 
-	/* Target: <span class="gtin-reuse-highlight"> highlighted text inside #modalInfoReuse modal */
+	/* Target: Reused GTIN warning label/checkbox <... class="... gtin-reuse-highlight"> */
 	.gtin-reuse-highlight {
 		color: darkred;
 	}
+
+	/* Target: Slide-out overlay panel <div id="customOverlayPanel"> for GTIN details per supplier in UoM panel (hidden off-screen to the right by default) */
+	#customOverlayPanel {
+		position: fixed !important;
+		right: auto !important;
+		background-color: #fff !important;
+		box-shadow: none !important;
+		z-index: 9999 !important;
+		transform: translateX(100%) !important;
+		visibility: hidden;
+		pointer-events: none;
+		transition: transform 0.3s ease-out, visibility 0.3s ease-out !important;
+		overflow-y: auto !important;
+		overflow-x: hidden !important;
+	}
+
+	/* Target: Open state of <div id="customOverlayPanel" class="open"> sliding in from right to left over #fullview-right-col */
+	#customOverlayPanel.open {
+		transform: translateX(0) !important;
+		visibility: visible;
+		pointer-events: auto;
+		box-shadow: -5px 0 15px rgba(0, 0, 0, 0.2) !important;
+	}
+
+	/* Target: Progress bar wrapper <div class="... gtin-overlay-progress-wrapper"> inside #loadingIndicator in #customOverlayPanel */
+	.gtin-overlay-progress-wrapper {
+		margin-top: 220px;
+	}
+
+	/* Target: Animated progress bar <div class="progress-bar ... gtin-overlay-progress-bar"> inside #loadingIndicator in #customOverlayPanel */
+	.gtin-overlay-progress-bar {
+		width: 0%;
+		animation: gtinOverlayProgressFill 1.2s ease-in-out forwards;
+	}
+
+	/* Target: Keyframe animation filling .gtin-overlay-progress-bar from 0% to 100% while #loadingIndicator is visible */
+	@keyframes gtinOverlayProgressFill {
+		0% {
+			width: 0%;
+		}
+
+		100% {
+			width: 100%;
+		}
+	}
+
+	/* Target: DataTables wrapper and scroll tables for #datatable-gtinu and #datatable-gtinu-2 to enforce full width and fixed column alignment */
+	#datatable-gtinu,
+	#datatable-gtinu-2,
+	#datatable-gtinu_wrapper .dataTables_scrollHeadInner,
+	#datatable-gtinu-2_wrapper .dataTables_scrollHeadInner,
+	#datatable-gtinu_wrapper .dataTables_scrollHeadInner table,
+	#datatable-gtinu-2_wrapper .dataTables_scrollHeadInner table,
+	#datatable-gtinu_wrapper .dataTables_scrollBody table,
+	#datatable-gtinu-2_wrapper .dataTables_scrollBody table {
+		width: 100% !important;
+		table-layout: fixed !important;
+	}
+
+	/* Target: Table header group <thead> and body group <tbody> inside #datatable-gtinu and #datatable-gtinu-2 to use standard table layout (prevents double scrollbar) */
+	#datatable-gtinu thead,
+	#datatable-gtinu-2 thead,
+	#datatable-gtinu_wrapper .dataTables_scrollHeadInner table thead,
+	#datatable-gtinu-2_wrapper .dataTables_scrollHeadInner table thead {
+		display: table-header-group !important;
+		width: 100% !important;
+	}
+
+	#datatable-gtinu tbody,
+	#datatable-gtinu-2 tbody {
+		display: table-row-group !important;
+		max-height: none !important;
+		overflow: visible !important;
+		width: 100% !important;
+	}
+
+	/* Target: Table rows <tr> inside #datatable-gtinu and #datatable-gtinu-2 to use standard table layout */
+	#datatable-gtinu thead tr,
+	#datatable-gtinu-2 thead tr,
+	#datatable-gtinu tbody tr,
+	#datatable-gtinu-2 tbody tr,
+	#datatable-gtinu_wrapper .dataTables_scrollHeadInner table thead tr,
+	#datatable-gtinu-2_wrapper .dataTables_scrollHeadInner table thead tr {
+		display: table-row;
+		width: 100% !important;
+	}
+
+	/* Target: Initially hidden new GTIN rows <tr id="rowNewGtin"> and <tr id="rowNewGtin2"> */
+	#datatable-gtinu tbody tr#rowNewGtin,
+	#datatable-gtinu-2 tbody tr#rowNewGtin2 {
+		display: none;
+	}
+
+	/* Target: Overlay panel main content section <section id="panelContent"> (hidden until progress bar finishes) */
+	#panelContent {
+		display: none;
+	}
+
+	/* Target: Dismiss action button <a id="closeCustomPanel"> inside #customOverlayPanel header */
+	#closeCustomPanel {
+		font-size: x-large;
+	}
+
+	/* Target: Unit of Measure heading <h2 class="card-title gtin-overlay-uom-title"> ("KG") inside #customOverlayPanel */
+	.gtin-overlay-uom-title {
+		font-size: xx-large;
+	}
+
+	/* Target: Supplier header badge <span class="badge badge-info ... gtin-supplier-badge"> above GTIN tables in #gtinCarousel */
+	.gtin-supplier-badge {
+		font-size: large;
+		width: 100%;
+		opacity: 0.8;
+	}
+
+	/* Target: Table header <thead class="gtin-table-thead"> inside #datatable-gtinu and #datatable-gtinu-2 */
+	.gtin-table-thead,
+	#datatable-gtinu_wrapper .dataTables_scrollHeadInner table thead,
+	#datatable-gtinu-2_wrapper .dataTables_scrollHeadInner table thead {
+		background: snow;
+		font-size: x-small;
+	}
+
+	/* Target: "New" status button <button class="... btnGTINNew"> in #datatable-gtinu and #datatable-gtinu-2 */
+	.btnGTINNew {
+		color: darkblue;
+	}
+
+	/* Target: Existing row "New" status button <button class="... btnGTINNew gtin-btn-hidden"> hidden by default */
+	.gtin-btn-hidden {
+		display: none;
+	}
+
+	/* Target: "New main" status button <button class="... btnGTINMain"> in #datatable-gtinu and #datatable-gtinu-2 */
+	.btnGTINMain {
+		color: darkgreen;
+		display: none;
+	}
+
+	/* Target: "Old main" status button <button class="... btnGTINSec"> in #datatable-gtinu and #datatable-gtinu-2 */
+	.btnGTINSec {
+		color: darkorange;
+		display: none;
+	}
+
+	/* Target: "Delete" status button <button class="... btnGTINRemove"> in #datatable-gtinu and #datatable-gtinu-2 */
+	.btnGTINRemove {
+		color: darkred;
+		display: none;
+	}
+
+	/* Target: Info modal trigger button <a class="... gtin-info-modal-btn"> inside .tdExtra */
+	.gtin-info-modal-btn {
+		background: lightgray;
+		text-align: center;
+		font-size: small;
+	}
+
+	/* Target: Prepend calendar label button <a class="... gtin-main-date-label-btn"> ("Set as main on") inside #newMainGtinMode */
+	.gtin-main-date-label-btn {
+		background: snow;
+		text-align: center;
+		font-size: small;
+	}
+
+	/* Target: New main GTIN datepicker input group <div id="newMainGtinMode"> and <div id="newMainGtinMode2"> (hidden by default) */
+	#newMainGtinMode,
+	#newMainGtinMode2 {
+		display: none;
+	}
+
+	/* Target: Undo deletion link <a class="undo-row"> inside #datatable-gtinu and #datatable-gtinu-2 (hidden by default) */
+	#datatable-gtinu .undo-row,
+	#datatable-gtinu-2 .undo-row {
+		display: none;
+	}
+
+	/* Target: Invalid GTIN error message label <label id="gtinErrorMsge"> inside #modal_gtin (hidden by default) */
+	#gtinErrorMsge {
+		display: none;
+	}
+
+	/* Target: DataTables scrollBody container for #datatable-gtinu and #datatable-gtinu-2 to apply single beautify-scroll scrollbar */
+	#datatable-gtinu_wrapper .dataTables_scrollBody,
+	#datatable-gtinu-2_wrapper .dataTables_scrollBody {
+		overflow-y: auto !important;
+		overflow-x: hidden !important;
+		scrollbar-width: thin;
+		scrollbar-color: #adb5bd #f1f1f1;
+	}
+
+	#datatable-gtinu_wrapper .dataTables_scrollBody::-webkit-scrollbar,
+	#datatable-gtinu-2_wrapper .dataTables_scrollBody::-webkit-scrollbar {
+		width: 6px;
+		height: 6px;
+	}
+
+	#datatable-gtinu_wrapper .dataTables_scrollBody::-webkit-scrollbar-track,
+	#datatable-gtinu-2_wrapper .dataTables_scrollBody::-webkit-scrollbar-track {
+		background: #f1f1f1;
+		border-radius: 4px;
+	}
+
+	#datatable-gtinu_wrapper .dataTables_scrollBody::-webkit-scrollbar-thumb,
+	#datatable-gtinu-2_wrapper .dataTables_scrollBody::-webkit-scrollbar-thumb {
+		background-color: #adb5bd;
+		border-radius: 4px;
+	}
+
+	#datatable-gtinu_wrapper .dataTables_scrollBody::-webkit-scrollbar-thumb:hover,
+	#datatable-gtinu-2_wrapper .dataTables_scrollBody::-webkit-scrollbar-thumb:hover {
+		background-color: #6c757d;
+	}
+
+	/* Target: Column width enforcement (5%, 15%, 20%, 55%, 5%) across both scrollHead and scrollBody of #datatable-gtinu and #datatable-gtinu-2 */
+	#datatable-gtinu_wrapper .dataTables_scrollHeadInner table thead th:nth-child(1),
+	#datatable-gtinu-2_wrapper .dataTables_scrollHeadInner table thead th:nth-child(1),
+	#datatable-gtinu tbody td:nth-child(1),
+	#datatable-gtinu-2 tbody td:nth-child(1) {
+		width: 5% !important;
+		text-align: center;
+		vertical-align: middle;
+	}
+
+	#datatable-gtinu_wrapper .dataTables_scrollHeadInner table thead th:nth-child(2),
+	#datatable-gtinu-2_wrapper .dataTables_scrollHeadInner table thead th:nth-child(2),
+	#datatable-gtinu tbody td:nth-child(2),
+	#datatable-gtinu-2 tbody td:nth-child(2) {
+		width: 15% !important;
+		text-align: center;
+		vertical-align: middle;
+	}
+
+	#datatable-gtinu_wrapper .dataTables_scrollHeadInner table thead th:nth-child(3),
+	#datatable-gtinu-2_wrapper .dataTables_scrollHeadInner table thead th:nth-child(3),
+	#datatable-gtinu tbody td:nth-child(3),
+	#datatable-gtinu-2 tbody td:nth-child(3) {
+		width: 20% !important;
+		vertical-align: middle;
+	}
+
+	#datatable-gtinu_wrapper .dataTables_scrollHeadInner table thead th:nth-child(4),
+	#datatable-gtinu-2_wrapper .dataTables_scrollHeadInner table thead th:nth-child(4),
+	#datatable-gtinu tbody td:nth-child(4),
+	#datatable-gtinu-2 tbody td:nth-child(4) {
+		width: 55% !important;
+		vertical-align: middle;
+	}
+
+	#datatable-gtinu_wrapper .dataTables_scrollHeadInner table thead th:nth-child(5),
+	#datatable-gtinu-2_wrapper .dataTables_scrollHeadInner table thead th:nth-child(5),
+	#datatable-gtinu tbody td:nth-child(5),
+	#datatable-gtinu-2 tbody td:nth-child(5) {
+		width: 5% !important;
+		text-align: center;
+		vertical-align: middle;
+	}
 </style>
+<script>
+	/**
+	* Initialize GTIN input tables in overlay panel
+	*/
+	function datatableGtinInputInit() {
+		var $tables = $('#datatable-gtinu, #datatable-gtinu-2');
+		if (!$tables.length || !$.fn.dataTable) {
+			return;
+		}
+
+		$tables.each(function () {
+			if ($.fn.DataTable.isDataTable(this)) {
+				return;
+			}
+			$(this).dataTable({
+				dom: '<"row"<"col-lg-6"l><"col-lg-6"f>><"table-responsive"t>p',
+				aaSorting: [],
+				aoColumns: [
+					{ "bSortable": false }, // First column (index 0) - not sortable
+					{ "bSortable": true },  // Second column (index 1) - sortable
+					{ "bSortable": false }, // Third column (index 2) - not sortable
+					{ "bSortable": false }, // Fourth column (index 3) - not sortable
+					{ "bSortable": false }  // Fifth column (index 4) - not sortable
+				],
+				"paging": false,
+				"info": false,
+				"lengthChange": false,
+				"scrollY": "300px",
+				"scrollCollapse": true,
+				"autoWidth": false,
+				"columnDefs": [
+					{ "width": "5%", "targets": 0, "className": "text-center", "orderable": false },
+					{ "width": "15%", "targets": 1, "className": "gtinValue text-center" },
+					{ "width": "20%", "targets": 2, "className": "gtinAction", "orderable": false },
+					{ "width": "55%", "targets": 3, "className": "gtinReason", "orderable": false },
+					{ "width": "5%", "targets": 4, "className": "gtinAction text-center", "orderable": false }
+				]
+			});
+		});
+
+		$('#datatable-gtinu_wrapper .dataTables_scrollBody, #datatable-gtinu-2_wrapper .dataTables_scrollBody').addClass('beautify-scroll');
+	}
+</script>
 
 <!-- Start - Subpanel - Measurement Data -->
 <div id="section1" class="row">
@@ -19,7 +319,7 @@
 				<p class="card-subtitle"></p>
 			</header>
 			<div class="card-body">
-				<div class="row base-uom">
+				<div class="row new-uom">
 					<div class="col-lg-10 offset-lg-1">
 						<section class="card card-featured card-featured-success mb-4">
 							<header class="card-header">
@@ -27,31 +327,37 @@
 									<span class="badge badge-success" data-toggle="tooltip" data-placement="bottom"
 										title="Flag indicating which Unit of Measure (UoM) is used as the base UoM that will be used as the stock keeping unit. It must always be the smallest UoM of that product. Is expressed in EA (Each) or KG (Kilogram).">Base
 										UoM</span>
+									<!-- <a href="#" class="card-action card-action-toggle" data-card-toggle></a> -->
 								</div>
+
 								<h2 class="card-title">EA</h2>
+								<!-- <p class="card-subtitle">Base UoM</p> -->
 							</header>
 							<div class="card-body pl-3 pb-1 pt-0 pr-3">
-
 								<!-- Start: ID and GTIN values -->
 								<div class="row" style="background: linen;">
-									<div class="col-lg-4 pl-1 p-0">
+									<div class="col-lg-3 pl-1 p-0 offset-lg-2">
 										<div class="form-group p-2 text-center">
-											<label class="m-0 uom-field-label">GTIN</label>
-											<div class="input-group input-group-sm">
-												<input type="text" class="form-control form-control-sm text-center"
-													autocomplete="off" spellcheck="false" autocorrect="off"
-													value="1234567890231">
+											<label class="m-0 uom-field-label">Main GTIN</label>
+											<div class="input-group">
+												<select id="f13" class="form-control form-control-sm mb-0 text-center">
+													<option value="1234567890231" selected>1234567890231
+													</option>
+													<option value="1234567265623">1234567265623</option>
+													<option value="1234564515225">1234564515225</option>
+													<option value="1234561227859">1234561227859</option>
+													<option value="1234561965468">1234561965468</option>
+												</select>
 												<span class="input-group-append">
-													<a class="btn-tertiary openCustomPanel text-center uom-field-label"
-														data-original-title="" title="Open GTIN details per Supplier"
-														href="#" tabindex="-1">
-														<i class="fas fa-users"></i>
-													</a>
+													<a class="btn-tertiary openCustomPanel text-center"
+														data-original-title="" title="Open GTIN details" href="#"
+														onclick="App.FVUom.openOverlayPanel(0); return false;"><i
+															class="fas fa-users"></i></a>
 												</span>
 											</div>
 										</div>
 									</div>
-									<div class="col-lg-4 pl-1 p-0">
+									<div class="col-lg-3 pl-1 p-0">
 										<div class="form-group p-2 text-center">
 											<label class="m-0 uom-field-label">Nbr of lower
 												levels</label>
@@ -60,7 +366,7 @@
 												value="1232,000">
 										</div>
 									</div>
-									<div class="col-lg-4 pl-1 p-0">
+									<div class="col-lg-3 pl-1 p-0">
 										<div class="form-group p-2 text-center">
 											<label class="m-0 uom-field-label">Hope code</label>
 											<input type="text" class="form-control form-control-sm text-center"
@@ -69,7 +375,6 @@
 									</div>
 								</div>
 								<!-- End: ID and GTIN values -->
-
 								<!-- Start: Flags -->
 								<div class="row">
 									<div class="col-lg-12 pl-1" style="background: ghostwhite;">
@@ -94,7 +399,6 @@
 									</div>
 								</div>
 								<!-- End: Flags -->
-
 								<div class="row">
 									<!-- Start: Weight and volume -->
 									<div class="col-lg-6 p-4">
@@ -233,13 +537,12 @@
 										</table>
 									</div>
 									<!-- End: Dimensions -->
-
 								</div>
 							</div>
 						</section>
 					</div>
 				</div>
-				<div class="row alt-uom">
+				<div class="row new-uom">
 					<div class="col-lg-10 offset-lg-1">
 						<section class="card card-featured mb-4">
 							<header class="card-header">
@@ -247,32 +550,38 @@
 									<span class="badge badge-info" data-toggle="tooltip" data-placement="bottom"
 										title="Unit of measure that can be entered alternatively to the base unit of measure and represents the different levels of the product hierarchy (case, layer, pallet, ...)">Alt.
 										UoM: EA</span>
+									<!-- <a href="#" class="card-action card-action-toggle" data-card-toggle></a> -->
 								</div>
 
 								<h2 class="card-title">CV</h2>
+								<!-- <p class="card-subtitle">Base UoM</p> -->
 							</header>
 							<div class="card-body pl-3 pb-1 pt-0 pr-3">
-
 								<!-- Start: ID and GTIN values -->
 								<div class="row" style="background: linen;">
-									<div class="col-lg-4 pl-1 p-0">
+									<div class="col-lg-3 pl-1 p-0 offset-lg-2">
 										<div class="form-group p-2 text-center">
-											<label class="m-0 uom-field-label">GTIN</label>
-											<div class="input-group input-group-sm">
-												<input type="text" class="form-control form-control-sm text-center"
-													autocomplete="off" spellcheck="false" autocorrect="off"
-													value="1234567890231">
+											<label class="m-0 uom-field-label">Main GTIN</label>
+											<div class="input-group">
+												<select class="form-control form-control-sm mb-0 text-center">
+													<option value="1234567890231">1234567890231
+													</option>
+													<option value="1234567890231">1234567265623</option>
+													<option value="1234567890231">1234564515225</option>
+													<option value="1234567890231" selected>1234561227859
+													</option>
+													<option value="1234567890231">1234561965468</option>
+												</select>
 												<span class="input-group-append">
-													<a class="btn-tertiary openCustomPanel text-center uom-field-label"
-														data-original-title="" title="Open GTIN details per Supplier"
-														href="#" tabindex="-1">
-														<i class="fas fa-users"></i>
-													</a>
+													<a class="btn-tertiary openCustomPanel text-center"
+														data-original-title="" title="Open GTIN details" href="#"
+														onclick="App.FVUom.openOverlayPanel(0); return false;"><i
+															class="fas fa-users"></i></a>
 												</span>
 											</div>
 										</div>
 									</div>
-									<div class="col-lg-4 pl-1 p-0">
+									<div class="col-lg-3 pl-1 p-0">
 										<div class="form-group p-2 text-center">
 											<label class="m-0 uom-field-label">Nbr of lower
 												levels</label>
@@ -281,7 +590,7 @@
 												value="1232,000">
 										</div>
 									</div>
-									<div class="col-lg-4 pl-1 p-0">
+									<div class="col-lg-3 pl-1 p-0">
 										<div class="form-group p-2 text-center">
 											<label class="m-0 uom-field-label">Hope code</label>
 											<input type="text" class="form-control form-control-sm text-center"
@@ -290,7 +599,6 @@
 									</div>
 								</div>
 								<!-- End: ID and GTIN values -->
-
 								<!-- Start: Flags -->
 								<div class="row">
 									<div class="col-lg-12 pl-1" style="background: ghostwhite;">
@@ -315,7 +623,6 @@
 									</div>
 								</div>
 								<!-- End: Flags -->
-
 								<div class="row">
 									<!-- Start: Weight and volume -->
 									<div class="col-lg-6 p-4">
@@ -343,7 +650,7 @@
 														Net
 													</td>
 													<td>
-														<input id="f2" type="text" name="wnet"
+														<input type="text" name="wnet"
 															class="form-control form-control-sm text-right"
 															autocomplete="off" spellcheck="false" autocorrect="off"
 															value="2384,255">
@@ -454,7 +761,6 @@
 										</table>
 									</div>
 									<!-- End: Dimensions -->
-
 								</div>
 							</div>
 						</section>
@@ -465,3 +771,1386 @@
 	</div>
 </div>
 <!-- End - Subpanel - Measurement Data -->
+<!-- Start: overlay panel for GTIN details -->
+<div id="customOverlayPanel">
+	<div id="loadingIndicator" class="text-center p-4">
+		<div class="col-lg-6 offset-lg-3 gtin-overlay-progress-wrapper">
+			<div class="progress progress-md light m-2">
+				<div class="progress-bar progress-bar-primary progress-bar-striped progress-bar-animated gtin-overlay-progress-bar"
+					role="progressbar" aria-valuenow="100" aria-valuemin="0" aria-valuemax="100"></div>
+			</div>
+		</div>
+	</div>
+	<section class="card card-featured mb-4" id="panelContent">
+		<header class="card-header">
+			<div class="card-actions">
+				<!-- <a href="#" class="card-action card-action-toggle" data-card-toggle></a> -->
+				<a href="#" id="closeCustomPanel" class="card-action card-action-dismiss mt-3 mr-3"
+					onclick="App.FVUom.closeOverlayPanel(); return false;"></a>
+			</div>
+			<h2 class="card-title" id="overlayPanelTitle">GTINs per supplier</h2>
+			<p class="card-subtitle d-inline-block mb-0" id="overlayPanelSubtitle">Scroll through all suppliers using
+				the navigation buttons
+				or select a supplier with
+				the button on the right.</p>
+			<div class="btn-group dropleft ml-2 align-middle">
+				<button type="button" class="btn btn-default btn-xs dropdown-toggle" data-toggle="dropdown"><span
+						class="caret"></span></button>
+				<div class="dropdown-menu" role="menu">
+					<a class="dropdown-item text-1" href="#" onclick="App.FVUom.moveTo(0); return false;">0050013489
+						-
+						Coca-Cola Company</a>
+					<a class="dropdown-item text-1" href="#" onclick="App.FVUom.moveTo(1); return false;">0051185194
+						-
+						Unilever</a>
+				</div>
+			</div>
+		</header>
+		<div class="card-body pt-0">
+			<div class="row mt-3">
+				<div class="col-lg-12">
+					<section class="card mb-4">
+						<header class="card-header card-header-transparent text-center">
+							<h2 class="card-title gtin-overlay-uom-title">KG</h2>
+							<!-- <p class="card-subtitle">Scroll through all suppliers using the navigation buttons or select a supplier with the button on the right.</p> -->
+						</header>
+						<div class="card-body pt-0">
+							<div class="row">
+								<div class="col-sm-12">
+									<div id="gtinCarousel" class="owl-carousel owl-theme" data-plugin-carousel
+										data-plugin-options='{ "dots": false, "nav": true, "items": 1 }'>
+										<div class="item">
+											<div class="row mb-2">
+												<div class="col-lg-12 text-center">
+													<span
+														class="badge badge-info p-1 mt-1 gtin-supplier-badge">0050013489
+														- Coca-Cola Company</span>
+												</div>
+											</div>
+											<div class="row">
+												<div id="f11" class="col-lg-12">
+													<table class="table table-hover table-sm mb-0" id="datatable-gtinu">
+														<thead class="gtin-table-thead">
+															<tr>
+																<th class="text-center p-1" rel="tooltip"
+																	data-original-title=""
+																	title="Main GTIN for Supplier">Main</th>
+																<th class="gtinValue p-1 text-center">
+																	GTIN</th>
+																<th class="gtinAction p-1">
+																	Changes</th>
+																<th class="gtinReason p-1">
+																	Reason / Conditions</th>
+																<th class="gtinAction text-center p-1">
+																	<!-- Moves to table toolbar zone (before the local filter) upon table initialization process -->
+																	<a id="btnActionGTIN" href="#modal_gtin"
+																		class="btn btn-default modal-with-zoom-anim ws-normal"><i
+																			class="fas fa-plus mr-3"></i>Add new
+																		GTIN</a>
+																</th>
+															</tr>
+														</thead>
+														<tbody>
+															<tr id="rowNewGtin">
+																<td class="text-center">
+																	<div class="form-check form-check-inline">
+																		<input
+																			class="form-check-input radio-success gtinRadio"
+																			type="radio" name="main_1"
+																			id="6546776458654">
+																	</div>
+																</td>
+																<td class="text-center">
+																	6546776458654</td>
+																<td>
+																	<div class="btn-group" role="group"
+																		aria-label="Table row actions">
+																		<button
+																			class="btn btn-xs btn-transparent btnGTINNew"
+																			rel="tooltip" data-original-title=""
+																			title="New GTIN for supplier">New</button>
+																		<button
+																			class="btn btn-xs btn-transparent btnGTINMain"
+																			rel="tooltip" data-original-title=""
+																			title="Set as new main GTIN for supplier">New
+																			main</button>
+																		<button
+																			class="btn btn-xs btn-transparent btnGTINSec"
+																			rel="tooltip" data-original-title=""
+																			title="Set as secondary GTIN. Former main GTIN">Old
+																			main</button>
+																		<button
+																			class="btn btn-xs btn-transparent btnGTINRemove">Delete</button>
+																	</div>
+																</td>
+																<td class="tdExtra">
+																	<div class="input-group form-group mb-3">
+																		<select
+																			class="form-control form-control-sm gtinInputValues">
+																			<option selected>Change of weight < 25% (no
+																					variable weight)</option>
+																			<option>Change of weight on variable weight
+																				product (no colisage change)</option>
+																			<option>Change dimensions or gross weight or
+																				crate type</option>
+																			<option>Packaging change (layout) with no
+																				impact on allergens, Nutriscore or
+																				dimensions</option>
+																			<option>Recipe change with no impact on
+																				allergens</option>
+																			<option>Brand changes within private brands
+																			</option>
+																		</select>
+																		<span class="input-group-append">
+																			<a class="modal-basic btn btn-default btn-xs gtin-info-modal-btn"
+																				href="#modalInfoReason">
+																				<i class="fas fa-info"></i>
+																			</a>
+																		</span>
+																	</div>
+																	<div id="newMainGtinMode"
+																		class="input-group form-group mb-3">
+																		<span class="input-group-prepend">
+																			<a
+																				class="btn btn-default btn-xs gtin-main-date-label-btn">
+																				<i class="fas fa-calendar-alt"></i>
+																				Set as main on
+																			</a>
+																		</span>
+																		<input type="text" data-plugin-datepicker
+																			class="form-control form-control-sm gtinInputValues"
+																			autocomplete="off" value="30/12/2023">
+																		<span class="input-group-append">
+																			<a class="modal-basic btn btn-default btn-xs gtin-info-modal-btn"
+																				href="#modalInfoNewMainGtin">
+																				<i class="fas fa-info"></i>
+																			</a>
+																		</span>
+																	</div>
+																</td>
+																<td
+																	class="actions-hover actions-fade tCell-7 text-center">
+																	<a onclick="javascript:removeNew(this)"
+																		class="delete-row" data-original-title=""
+																		title="Remove new GTIN"><i
+																			class="far fa-trash-alt"></i></a>
+																</td>
+															</tr>
+															<tr class="gtinSelected gtinDefault">
+																<td class="text-center">
+																	<div class="form-check form-check-inline">
+																		<input
+																			class="form-check-input radio-success gtinRadio"
+																			type="radio" name="main_1"
+																			id="1234567890123" checked>
+																	</div>
+																</td>
+																<td class="text-center">
+																	1234567890123</td>
+																<td>
+																	<div class="btn-group" role="group"
+																		aria-label="Table row actions">
+																		<button
+																			class="btn btn-xs btn-transparent btnGTINNew gtin-btn-hidden"
+																			rel="tooltip" data-original-title=""
+																			title="New GTIN for supplier">New</button>
+																		<button
+																			class="btn btn-xs btn-transparent btnGTINMain"
+																			rel="tooltip" data-original-title=""
+																			title="Set as new main GTIN for supplier">New
+																			main</button>
+																		<button
+																			class="btn btn-xs btn-transparent btnGTINSec"
+																			rel="tooltip" data-original-title=""
+																			title="Set as secondary GTIN. Former main GTIN">Old
+																			main</button>
+																		<button
+																			class="btn btn-xs btn-transparent btnGTINRemove">Delete</button>
+																	</div>
+																</td>
+																<td class="tdExtra"></td>
+																<td
+																	class="actions-hover actions-fade tCell-7 text-center">
+																	<a onclick="javascript:markAsDeleted(this)"
+																		class="delete-row" data-original-title=""
+																		title="Mark for deletion"><i
+																			class="far fa-trash-alt"></i></a>
+																	<a onclick="javascript:undo(this)" class="undo-row"
+																		data-original-title="" title="Undo changes"><i
+																			class="fa fa-undo"></i></a>
+																</td>
+															</tr>
+															<tr>
+																<td class="text-center">
+																	<div class="form-check form-check-inline">
+																		<input
+																			class="form-check-input radio-success gtinRadio"
+																			type="radio" name="main_1"
+																			id="4321012398765" value="0">
+																	</div>
+																</td>
+																<td class="text-center">
+																	4321012398765</td>
+																<td>
+																	<div class="btn-group" role="group"
+																		aria-label="Table row actions">
+																		<button
+																			class="btn btn-xs btn-transparent btnGTINNew gtin-btn-hidden"
+																			rel="tooltip" data-original-title=""
+																			title="New GTIN for supplier">New</button>
+																		<button
+																			class="btn btn-xs btn-transparent btnGTINMain"
+																			rel="tooltip" data-original-title=""
+																			title="Set as new main GTIN for supplier">New
+																			main</button>
+																		<button
+																			class="btn btn-xs btn-transparent btnGTINSec"
+																			rel="tooltip" data-original-title=""
+																			title="Set as secondary GTIN. Former main GTIN">Old
+																			main</button>
+																		<button
+																			class="btn btn-xs btn-transparent btnGTINRemove">Delete</button>
+																	</div>
+																</td>
+																<td class="tdExtra"></td>
+																<td
+																	class="actions-hover actions-fade tCell-7 text-center">
+																	<a onclick="javascript:markAsDeleted(this)"
+																		class="delete-row" data-original-title=""
+																		title="Mark for deletion"><i
+																			class="far fa-trash-alt"></i></a>
+																	<a onclick="javascript:undo(this)" class="undo-row"
+																		data-original-title="" title="Undo changes"><i
+																			class="fa fa-undo"></i></a>
+																</td>
+															</tr>
+															<tr>
+																<td class="text-center">
+																	<div class="form-check form-check-inline">
+																		<input
+																			class="form-check-input radio-success gtinRadio"
+																			type="radio" name="main_1"
+																			id="4321876501239" value="0">
+																	</div>
+																</td>
+																<td class="text-center">
+																	4321876501239</td>
+																<td>
+																	<div class="btn-group" role="group"
+																		aria-label="Table row actions">
+																		<button
+																			class="btn btn-xs btn-transparent btnGTINNew gtin-btn-hidden"
+																			rel="tooltip" data-original-title=""
+																			title="New GTIN for supplier">New</button>
+																		<button
+																			class="btn btn-xs btn-transparent btnGTINMain"
+																			rel="tooltip" data-original-title=""
+																			title="Set as new main GTIN for supplier">New
+																			main</button>
+																		<button
+																			class="btn btn-xs btn-transparent btnGTINSec"
+																			rel="tooltip" data-original-title=""
+																			title="Set as secondary GTIN. Former main GTIN">Old
+																			main</button>
+																		<button
+																			class="btn btn-xs btn-transparent btnGTINRemove">Delete</button>
+																	</div>
+																</td>
+																<td class="tdExtra"></td>
+																<td
+																	class="actions-hover actions-fade tCell-7 text-center">
+																	<a onclick="javascript:markAsDeleted(this)"
+																		class="delete-row" data-original-title=""
+																		title="Mark for deletion"><i
+																			class="far fa-trash-alt"></i></a>
+																	<a onclick="javascript:undo(this)" class="undo-row"
+																		data-original-title="" title="Undo changes"><i
+																			class="fa fa-undo"></i></a>
+																</td>
+															</tr>
+															<tr>
+																<td class="text-center">
+																	<div class="form-check form-check-inline">
+																		<input
+																			class="form-check-input radio-success gtinRadio"
+																			type="radio" name="main_1"
+																			id="9876543210123" value="0">
+																	</div>
+																</td>
+																<td class="text-center">
+																	9876543210123</td>
+																<td>
+																	<div class="btn-group" role="group"
+																		aria-label="Table row actions">
+																		<button
+																			class="btn btn-xs btn-transparent btnGTINNew gtin-btn-hidden"
+																			rel="tooltip" data-original-title=""
+																			title="New GTIN for supplier">New</button>
+																		<button
+																			class="btn btn-xs btn-transparent btnGTINMain"
+																			rel="tooltip" data-original-title=""
+																			title="Set as new main GTIN for supplier">New
+																			main</button>
+																		<button
+																			class="btn btn-xs btn-transparent btnGTINSec"
+																			rel="tooltip" data-original-title=""
+																			title="Set as secondary GTIN. Former main GTIN">Old
+																			main</button>
+																		<button
+																			class="btn btn-xs btn-transparent btnGTINRemove">Delete</button>
+																	</div>
+																</td>
+																<td class="tdExtra"></td>
+																<td
+																	class="actions-hover actions-fade tCell-7 text-center">
+																	<a onclick="javascript:markAsDeleted(this)"
+																		class="delete-row" data-original-title=""
+																		title="Mark for deletion"><i
+																			class="far fa-trash-alt"></i></a>
+																	<a onclick="javascript:undo(this)" class="undo-row"
+																		data-original-title="" title="Undo changes"><i
+																			class="fa fa-undo"></i></a>
+																</td>
+															</tr>
+															<tr>
+																<td class="text-center">
+																	<div class="form-check form-check-inline">
+																		<input
+																			class="form-check-input radio-success gtinRadio"
+																			type="radio" name="main_1"
+																			id="4567891230121" value="0">
+																	</div>
+																</td>
+																<td class="text-center">
+																	4567891230121</td>
+																<td>
+																	<div class="btn-group" role="group"
+																		aria-label="Table row actions">
+																		<button
+																			class="btn btn-xs btn-transparent btnGTINNew gtin-btn-hidden"
+																			rel="tooltip" data-original-title=""
+																			title="New GTIN for supplier">New</button>
+																		<button
+																			class="btn btn-xs btn-transparent btnGTINMain"
+																			rel="tooltip" data-original-title=""
+																			title="Set as new main GTIN for supplier">New
+																			main</button>
+																		<button
+																			class="btn btn-xs btn-transparent btnGTINSec"
+																			rel="tooltip" data-original-title=""
+																			title="Set as secondary GTIN. Former main GTIN">Old
+																			main</button>
+																		<button
+																			class="btn btn-xs btn-transparent btnGTINRemove">Delete</button>
+																	</div>
+																</td>
+																<td class="tdExtra"></td>
+																<td
+																	class="actions-hover actions-fade tCell-7 text-center">
+																	<a onclick="javascript:markAsDeleted(this)"
+																		class="delete-row" data-original-title=""
+																		title="Mark for deletion"><i
+																			class="far fa-trash-alt"></i></a>
+																	<a onclick="javascript:undo(this)" class="undo-row"
+																		data-original-title="" title="Undo changes"><i
+																			class="fa fa-undo"></i></a>
+																</td>
+															</tr>
+															<tr>
+																<td class="text-center">
+																	<div class="form-check form-check-inline">
+																		<input
+																			class="form-check-input radio-success gtinRadio"
+																			type="radio" name="main_1"
+																			id="3214569877894" value="0">
+																	</div>
+																</td>
+																<td class="text-center">
+																	3214569877894</td>
+																<td>
+																	<div class="btn-group" role="group"
+																		aria-label="Table row actions">
+																		<button
+																			class="btn btn-xs btn-transparent btnGTINNew gtin-btn-hidden"
+																			rel="tooltip" data-original-title=""
+																			title="New GTIN for supplier">New</button>
+																		<button
+																			class="btn btn-xs btn-transparent btnGTINMain"
+																			rel="tooltip" data-original-title=""
+																			title="Set as new main GTIN for supplier">New
+																			main</button>
+																		<button
+																			class="btn btn-xs btn-transparent btnGTINSec"
+																			rel="tooltip" data-original-title=""
+																			title="Set as secondary GTIN. Former main GTIN">Old
+																			main</button>
+																		<button
+																			class="btn btn-xs btn-transparent btnGTINRemove">Delete</button>
+																	</div>
+																</td>
+																<td class="tdExtra"></td>
+																<td
+																	class="actions-hover actions-fade tCell-7 text-center">
+																	<a onclick="javascript:markAsDeleted(this)"
+																		class="delete-row" data-original-title=""
+																		title="Mark for deletion"><i
+																			class="far fa-trash-alt"></i></a>
+																	<a onclick="javascript:undo(this)" class="undo-row"
+																		data-original-title="" title="Undo changes"><i
+																			class="fa fa-undo"></i></a>
+																</td>
+															</tr>
+															<tr>
+																<td class="text-center">
+																	<div class="form-check form-check-inline">
+																		<input
+																			class="form-check-input radio-success gtinRadio"
+																			type="radio" name="main_1"
+																			id="1922526321543" value="0">
+																	</div>
+																</td>
+																<td class="text-center">
+																	1922526321543</td>
+																<td>
+																	<div class="btn-group" role="group"
+																		aria-label="Table row actions">
+																		<button
+																			class="btn btn-xs btn-transparent btnGTINNew gtin-btn-hidden"
+																			rel="tooltip" data-original-title=""
+																			title="New GTIN for supplier">New</button>
+																		<button
+																			class="btn btn-xs btn-transparent btnGTINMain"
+																			rel="tooltip" data-original-title=""
+																			title="Set as new main GTIN for supplier">New
+																			main</button>
+																		<button
+																			class="btn btn-xs btn-transparent btnGTINSec"
+																			rel="tooltip" data-original-title=""
+																			title="Set as secondary GTIN. Former main GTIN">Old
+																			main</button>
+																		<button
+																			class="btn btn-xs btn-transparent btnGTINRemove">Delete</button>
+																	</div>
+																</td>
+																<td class="tdExtra"></td>
+																<td
+																	class="actions-hover actions-fade tCell-7 text-center">
+																	<a onclick="javascript:markAsDeleted(this)"
+																		class="delete-row" data-original-title=""
+																		title="Mark for deletion"><i
+																			class="far fa-trash-alt"></i></a>
+																	<a onclick="javascript:undo(this)" class="undo-row"
+																		data-original-title="" title="Undo changes"><i
+																			class="fa fa-undo"></i></a>
+																</td>
+															</tr>
+															<tr>
+																<td class="text-center">
+																	<div class="form-check form-check-inline">
+																		<input
+																			class="form-check-input radio-success gtinRadio"
+																			type="radio" name="main_1"
+																			id="4565749816522" value="0">
+																	</div>
+																</td>
+																<td class="text-center">
+																	4565749816522</td>
+																<td>
+																	<div class="btn-group" role="group"
+																		aria-label="Table row actions">
+																		<button
+																			class="btn btn-xs btn-transparent btnGTINNew gtin-btn-hidden"
+																			rel="tooltip" data-original-title=""
+																			title="New GTIN for supplier">New</button>
+																		<button
+																			class="btn btn-xs btn-transparent btnGTINMain"
+																			rel="tooltip" data-original-title=""
+																			title="Set as new main GTIN for supplier">New
+																			main</button>
+																		<button
+																			class="btn btn-xs btn-transparent btnGTINSec"
+																			rel="tooltip" data-original-title=""
+																			title="Set as secondary GTIN. Former main GTIN">Old
+																			main</button>
+																		<button
+																			class="btn btn-xs btn-transparent btnGTINRemove">Delete</button>
+																	</div>
+																</td>
+																<td class="tdExtra"></td>
+																<td
+																	class="actions-hover actions-fade tCell-7 text-center">
+																	<a onclick="javascript:markAsDeleted(this)"
+																		class="delete-row" data-original-title=""
+																		title="Mark for deletion"><i
+																			class="far fa-trash-alt"></i></a>
+																	<a onclick="javascript:undo(this)" class="undo-row"
+																		data-original-title="" title="Undo changes"><i
+																			class="fa fa-undo"></i></a>
+																</td>
+															</tr>
+															<tr>
+																<td class="text-center">
+																	<div class="form-check form-check-inline">
+																		<input
+																			class="form-check-input radio-success gtinRadio"
+																			type="radio" name="main_1"
+																			id="1199854514212" value="0">
+																	</div>
+																</td>
+																<td class="text-center">
+																	1199854514212</td>
+																<td>
+																	<div class="btn-group" role="group"
+																		aria-label="Table row actions">
+																		<button
+																			class="btn btn-xs btn-transparent btnGTINNew gtin-btn-hidden"
+																			rel="tooltip" data-original-title=""
+																			title="New GTIN for supplier">New</button>
+																		<button
+																			class="btn btn-xs btn-transparent btnGTINMain"
+																			rel="tooltip" data-original-title=""
+																			title="Set as new main GTIN for supplier">New
+																			main</button>
+																		<button
+																			class="btn btn-xs btn-transparent btnGTINSec"
+																			rel="tooltip" data-original-title=""
+																			title="Set as secondary GTIN. Former main GTIN">Old
+																			main</button>
+																		<button
+																			class="btn btn-xs btn-transparent btnGTINRemove">Delete</button>
+																	</div>
+																</td>
+																<td class="tdExtra"></td>
+																<td
+																	class="actions-hover actions-fade tCell-7 text-center">
+																	<a onclick="javascript:markAsDeleted(this)"
+																		class="delete-row" data-original-title=""
+																		title="Mark for deletion"><i
+																			class="far fa-trash-alt"></i></a>
+																	<a onclick="javascript:undo(this)" class="undo-row"
+																		data-original-title="" title="Undo changes"><i
+																			class="fa fa-undo"></i></a>
+																</td>
+															</tr>
+															<tr>
+																<td class="text-center">
+																	<div class="form-check form-check-inline">
+																		<input
+																			class="form-check-input radio-success gtinRadio"
+																			type="radio" name="main_1"
+																			id="5956962654654" value="0">
+																	</div>
+																</td>
+																<td class="text-center">
+																	5956962654654</td>
+																<td>
+																	<div class="btn-group" role="group"
+																		aria-label="Table row actions">
+																		<button
+																			class="btn btn-xs btn-transparent btnGTINNew gtin-btn-hidden"
+																			rel="tooltip" data-original-title=""
+																			title="New GTIN for supplier">New</button>
+																		<button
+																			class="btn btn-xs btn-transparent btnGTINMain"
+																			rel="tooltip" data-original-title=""
+																			title="Set as new main GTIN for supplier">New
+																			main</button>
+																		<button
+																			class="btn btn-xs btn-transparent btnGTINSec"
+																			rel="tooltip" data-original-title=""
+																			title="Set as secondary GTIN. Former main GTIN">Old
+																			main</button>
+																		<button
+																			class="btn btn-xs btn-transparent btnGTINRemove">Delete</button>
+																	</div>
+																</td>
+																<td class="tdExtra"></td>
+																<td
+																	class="actions-hover actions-fade tCell-7 text-center">
+																	<a onclick="javascript:markAsDeleted(this)"
+																		class="delete-row" data-original-title=""
+																		title="Mark for deletion"><i
+																			class="far fa-trash-alt"></i></a>
+																	<a onclick="javascript:undo(this)" class="undo-row"
+																		data-original-title="" title="Undo changes"><i
+																			class="fa fa-undo"></i></a>
+																</td>
+															</tr>
+															<tr>
+																<td class="text-center">
+																	<div class="form-check form-check-inline">
+																		<input
+																			class="form-check-input radio-success gtinRadio"
+																			type="radio" name="main_1"
+																			id="6654546554452" value="0">
+																	</div>
+																</td>
+																<td class="text-center">
+																	6654546554452</td>
+																<td>
+																	<div class="btn-group" role="group"
+																		aria-label="Table row actions">
+																		<button
+																			class="btn btn-xs btn-transparent btnGTINNew gtin-btn-hidden"
+																			rel="tooltip" data-original-title=""
+																			title="New GTIN for supplier">New</button>
+																		<button
+																			class="btn btn-xs btn-transparent btnGTINMain"
+																			rel="tooltip" data-original-title=""
+																			title="Set as new main GTIN for supplier">New
+																			main</button>
+																		<button
+																			class="btn btn-xs btn-transparent btnGTINSec"
+																			rel="tooltip" data-original-title=""
+																			title="Set as secondary GTIN. Former main GTIN">Old
+																			main</button>
+																		<button
+																			class="btn btn-xs btn-transparent btnGTINRemove">Delete</button>
+																	</div>
+																</td>
+																<td class="tdExtra"></td>
+																<td
+																	class="actions-hover actions-fade tCell-7 text-center">
+																	<a onclick="javascript:markAsDeleted(this)"
+																		class="delete-row" data-original-title=""
+																		title="Mark for deletion"><i
+																			class="far fa-trash-alt"></i></a>
+																	<a onclick="javascript:undo(this)" class="undo-row"
+																		data-original-title="" title="Undo changes"><i
+																			class="fa fa-undo"></i></a>
+																</td>
+															</tr>
+															<tr>
+																<td class="text-center">
+																	<div class="form-check form-check-inline">
+																		<input
+																			class="form-check-input radio-success gtinRadio"
+																			type="radio" name="main_1"
+																			id="4657876984651" value="0">
+																	</div>
+																</td>
+																<td class="text-center">
+																	4657876984651</td>
+																<td>
+																	<div class="btn-group" role="group"
+																		aria-label="Table row actions">
+																		<button
+																			class="btn btn-xs btn-transparent btnGTINNew gtin-btn-hidden"
+																			rel="tooltip" data-original-title=""
+																			title="New GTIN for supplier">New</button>
+																		<button
+																			class="btn btn-xs btn-transparent btnGTINMain"
+																			rel="tooltip" data-original-title=""
+																			title="Set as new main GTIN for supplier">New
+																			main</button>
+																		<button
+																			class="btn btn-xs btn-transparent btnGTINSec"
+																			rel="tooltip" data-original-title=""
+																			title="Set as secondary GTIN. Former main GTIN">Old
+																			main</button>
+																		<button
+																			class="btn btn-xs btn-transparent btnGTINRemove">Delete</button>
+																	</div>
+																</td>
+																<td class="tdExtra"></td>
+																<td
+																	class="actions-hover actions-fade tCell-7 text-center">
+																	<a onclick="javascript:markAsDeleted(this)"
+																		class="delete-row" data-original-title=""
+																		title="Mark for deletion"><i
+																			class="far fa-trash-alt"></i></a>
+																	<a onclick="javascript:undo(this)" class="undo-row"
+																		data-original-title="" title="Undo changes"><i
+																			class="fa fa-undo"></i></a>
+																</td>
+															</tr>
+															<tr>
+																<td class="text-center">
+																	<div class="form-check form-check-inline">
+																		<input
+																			class="form-check-input radio-success gtinRadio"
+																			type="radio" name="main_1" id="116265145448"
+																			value="0">
+																	</div>
+																</td>
+																<td class="text-center">116265145448
+																</td>
+																<td>
+																	<div class="btn-group" role="group"
+																		aria-label="Table row actions">
+																		<button
+																			class="btn btn-xs btn-transparent btnGTINNew gtin-btn-hidden"
+																			rel="tooltip" data-original-title=""
+																			title="New GTIN for supplier">New</button>
+																		<button
+																			class="btn btn-xs btn-transparent btnGTINMain"
+																			rel="tooltip" data-original-title=""
+																			title="Set as new main GTIN for supplier">New
+																			main</button>
+																		<button
+																			class="btn btn-xs btn-transparent btnGTINSec"
+																			rel="tooltip" data-original-title=""
+																			title="Set as secondary GTIN. Former main GTIN">Old
+																			main</button>
+																		<button
+																			class="btn btn-xs btn-transparent btnGTINRemove">Delete</button>
+																	</div>
+																</td>
+																<td class="tdExtra"></td>
+																<td
+																	class="actions-hover actions-fade tCell-7 text-center">
+																	<a onclick="javascript:markAsDeleted(this)"
+																		class="delete-row" data-original-title=""
+																		title="Mark for deletion"><i
+																			class="far fa-trash-alt"></i></a>
+																	<a onclick="javascript:undo(this)" class="undo-row"
+																		data-original-title="" title="Undo changes"><i
+																			class="fa fa-undo"></i></a>
+																</td>
+															</tr>
+															<tr>
+																<td class="text-center">
+																	<div class="form-check form-check-inline">
+																		<input
+																			class="form-check-input radio-success gtinRadio"
+																			type="radio" name="main_1"
+																			id="7986584655201" value="0">
+																	</div>
+																</td>
+																<td class="text-center">
+																	7986584655201</td>
+																<td>
+																	<div class="btn-group" role="group"
+																		aria-label="Table row actions">
+																		<button
+																			class="btn btn-xs btn-transparent btnGTINNew gtin-btn-hidden"
+																			rel="tooltip" data-original-title=""
+																			title="New GTIN for supplier">New</button>
+																		<button
+																			class="btn btn-xs btn-transparent btnGTINMain"
+																			rel="tooltip" data-original-title=""
+																			title="Set as new main GTIN for supplier">New
+																			main</button>
+																		<button
+																			class="btn btn-xs btn-transparent btnGTINSec"
+																			rel="tooltip" data-original-title=""
+																			title="Set as secondary GTIN. Former main GTIN">Old
+																			main</button>
+																		<button
+																			class="btn btn-xs btn-transparent btnGTINRemove">Delete</button>
+																	</div>
+																</td>
+																<td class="tdExtra"></td>
+																<td
+																	class="actions-hover actions-fade tCell-7 text-center">
+																	<a onclick="javascript:markAsDeleted(this)"
+																		class="delete-row" data-original-title=""
+																		title="Mark for deletion"><i
+																			class="far fa-trash-alt"></i></a>
+																	<a onclick="javascript:undo(this)" class="undo-row"
+																		data-original-title="" title="Undo changes"><i
+																			class="fa fa-undo"></i></a>
+																</td>
+															</tr>
+															<tr>
+																<td class="text-center">
+																	<div class="form-check form-check-inline">
+																		<input
+																			class="form-check-input radio-success gtinRadio"
+																			type="radio" name="main_1" id="789694655645"
+																			value="0">
+																	</div>
+																</td>
+																<td class="text-center">789694655645
+																</td>
+																<td>
+																	<div class="btn-group" role="group"
+																		aria-label="Table row actions">
+																		<button
+																			class="btn btn-xs btn-transparent btnGTINNew gtin-btn-hidden"
+																			rel="tooltip" data-original-title=""
+																			title="New GTIN for supplier">New</button>
+																		<button
+																			class="btn btn-xs btn-transparent btnGTINMain"
+																			rel="tooltip" data-original-title=""
+																			title="Set as new main GTIN for supplier">New
+																			main</button>
+																		<button
+																			class="btn btn-xs btn-transparent btnGTINSec"
+																			rel="tooltip" data-original-title=""
+																			title="Set as secondary GTIN. Former main GTIN">Old
+																			main</button>
+																		<button
+																			class="btn btn-xs btn-transparent btnGTINRemove">Delete</button>
+																	</div>
+																</td>
+																<td class="tdExtra"></td>
+																<td
+																	class="actions-hover actions-fade tCell-7 text-center">
+																	<a onclick="javascript:markAsDeleted(this)"
+																		class="delete-row" data-original-title=""
+																		title="Mark for deletion"><i
+																			class="far fa-trash-alt"></i></a>
+																	<a onclick="javascript:undo(this)" class="undo-row"
+																		data-original-title="" title="Undo changes"><i
+																			class="fa fa-undo"></i></a>
+																</td>
+															</tr>
+															<tr>
+																<td class="text-center">
+																	<div class="form-check form-check-inline">
+																		<input
+																			class="form-check-input radio-success gtinRadio"
+																			type="radio" name="main_1" id="652650546545"
+																			value="0">
+																	</div>
+																</td>
+																<td class="text-center">652650546545
+																</td>
+																<td>
+																	<div class="btn-group" role="group"
+																		aria-label="Table row actions">
+																		<button
+																			class="btn btn-xs btn-transparent btnGTINNew gtin-btn-hidden"
+																			rel="tooltip" data-original-title=""
+																			title="New GTIN for supplier">New</button>
+																		<button
+																			class="btn btn-xs btn-transparent btnGTINMain"
+																			rel="tooltip" data-original-title=""
+																			title="Set as new main GTIN for supplier">New
+																			main</button>
+																		<button
+																			class="btn btn-xs btn-transparent btnGTINSec"
+																			rel="tooltip" data-original-title=""
+																			title="Set as secondary GTIN. Former main GTIN">Old
+																			main</button>
+																		<button
+																			class="btn btn-xs btn-transparent btnGTINRemove">Delete</button>
+																	</div>
+																</td>
+																<td class="tdExtra"></td>
+																<td
+																	class="actions-hover actions-fade tCell-7 text-center">
+																	<a onclick="javascript:markAsDeleted(this)"
+																		class="delete-row" data-original-title=""
+																		title="Mark for deletion"><i
+																			class="far fa-trash-alt"></i></a>
+																	<a onclick="javascript:undo(this)" class="undo-row"
+																		data-original-title="" title="Undo changes"><i
+																			class="fa fa-undo"></i></a>
+																</td>
+															</tr>
+															<tr>
+																<td class="text-center">
+																	<div class="form-check form-check-inline">
+																		<input
+																			class="form-check-input radio-success gtinRadio"
+																			type="radio" name="main_1"
+																			id="4478757847854" value="0">
+																	</div>
+																</td>
+																<td class="text-center">
+																	4478757847854</td>
+																<td>
+																	<div class="btn-group" role="group"
+																		aria-label="Table row actions">
+																		<button
+																			class="btn btn-xs btn-transparent btnGTINNew gtin-btn-hidden"
+																			rel="tooltip" data-original-title=""
+																			title="New GTIN for supplier">New</button>
+																		<button
+																			class="btn btn-xs btn-transparent btnGTINMain"
+																			rel="tooltip" data-original-title=""
+																			title="Set as new main GTIN for supplier">New
+																			main</button>
+																		<button
+																			class="btn btn-xs btn-transparent btnGTINSec"
+																			rel="tooltip" data-original-title=""
+																			title="Set as secondary GTIN. Former main GTIN">Old
+																			main</button>
+																		<button
+																			class="btn btn-xs btn-transparent btnGTINRemove">Delete</button>
+																	</div>
+																</td>
+																<td class="tdExtra"></td>
+																<td
+																	class="actions-hover actions-fade tCell-7 text-center">
+																	<a onclick="javascript:markAsDeleted(this)"
+																		class="delete-row" data-original-title=""
+																		title="Mark for deletion"><i
+																			class="far fa-trash-alt"></i></a>
+																	<a onclick="javascript:undo(this)" class="undo-row"
+																		data-original-title="" title="Undo changes"><i
+																			class="fa fa-undo"></i></a>
+																</td>
+															</tr>
+														</tbody>
+													</table>
+												</div>
+											</div>
+										</div>
+										<div class="item">
+											<div class="row mb-2">
+												<div class="col-lg-12 text-center">
+													<span
+														class="badge badge-info p-1 mt-1 gtin-supplier-badge">0051185194
+														- Unilever</span>
+												</div>
+											</div>
+											<div class="row">
+												<div id="f12" class="col-lg-12">
+													<table class="table table-hover table-sm mb-0"
+														id="datatable-gtinu-2">
+														<thead class="gtin-table-thead">
+															<tr>
+																<th class="text-center p-1" rel="tooltip"
+																	data-original-title=""
+																	title="Main GTIN for Supplier">Main</th>
+																<th class="gtinValue p-1 text-center">
+																	GTIN</th>
+																<th class="gtinAction p-1">
+																	Changes</th>
+																<th class="gtinReason p-1">
+																	Reason</th>
+																<th class="gtinAction text-center p-1">
+																	<!-- Moves to table toolbar zone (before the local filter) upon table initialization process -->
+																	<a id="btnActionGTIN2" href="#modal_gtin"
+																		class="btn btn-default modal-with-zoom-anim ws-normal"><i
+																			class="fas fa-plus mr-3"></i>Add new
+																		GTIN</a>
+																</th>
+															</tr>
+														</thead>
+														<tbody>
+															<tr id="rowNewGtin2">
+																<td class="text-center">
+																	<div class="form-check form-check-inline">
+																		<input
+																			class="form-check-input radio-success gtinRadio"
+																			type="radio" name="main_2"
+																			id="6546776458654_2">
+																	</div>
+																</td>
+																<td class="text-center">
+																	6546776458654</td>
+																<td>
+																	<div class="btn-group" role="group"
+																		aria-label="Table row actions">
+																		<button
+																			class="btn btn-xs btn-transparent btnGTINNew"
+																			rel="tooltip" data-original-title=""
+																			title="New GTIN for supplier">New</button>
+																		<button
+																			class="btn btn-xs btn-transparent btnGTINMain"
+																			rel="tooltip" data-original-title=""
+																			title="Set as new main GTIN for supplier">New
+																			main</button>
+																		<button
+																			class="btn btn-xs btn-transparent btnGTINSec"
+																			rel="tooltip" data-original-title=""
+																			title="Set as secondary GTIN. Former main GTIN">Old
+																			main</button>
+																		<button
+																			class="btn btn-xs btn-transparent btnGTINRemove">Delete</button>
+																	</div>
+																</td>
+																<td class="tdExtra">
+																	<div class="input-group form-group mb-3">
+																		<select
+																			class="form-control form-control-sm gtinInputValues">
+																			<option selected>Change of weight < 25% (no
+																					variable weight)</option>
+																			<option>Change of weight on variable weight
+																				product (no colisage change)</option>
+																			<option>Change dimensions or gross weight or
+																				crate type</option>
+																			<option>Packaging change (layout) with no
+																				impact on allergens, Nutriscore or
+																				dimensions</option>
+																			<option>Recipe change with no impact on
+																				allergens</option>
+																			<option>Brand changes within private brands
+																			</option>
+																		</select>
+																		<span class="input-group-append">
+																			<a class="modal-basic btn btn-default btn-xs gtin-info-modal-btn"
+																				href="#modalInfoReason">
+																				<i class="fas fa-info"></i>
+																			</a>
+																		</span>
+																	</div>
+																	<div id="newMainGtinMode2"
+																		class="input-group form-group mb-3">
+																		<span class="input-group-prepend">
+																			<a
+																				class="btn btn-default btn-xs gtin-main-date-label-btn">
+																				<i class="fas fa-calendar-alt"></i>
+																				Set as main on
+																			</a>
+																		</span>
+																		<input type="text" data-plugin-datepicker
+																			class="form-control form-control-sm gtinInputValues"
+																			autocomplete="off" value="30/12/2023">
+																		<span class="input-group-append">
+																			<a class="modal-basic btn btn-default btn-xs gtin-info-modal-btn"
+																				href="#modalInfoNewMainGtin">
+																				<i class="fas fa-info"></i>
+																			</a>
+																		</span>
+																	</div>
+																</td>
+																<td
+																	class="actions-hover actions-fade tCell-7 text-center">
+																	<a onclick="javascript:removeNew(this)"
+																		class="delete-row" data-original-title=""
+																		title="Remove new GTIN"><i
+																			class="far fa-trash-alt"></i></a>
+																</td>
+															</tr>
+															<tr class="gtinSelected gtinDefault">
+																<td class="text-center">
+																	<div class="form-check form-check-inline">
+																		<input
+																			class="form-check-input radio-success gtinRadio"
+																			type="radio" name="main_2"
+																			id="1234567890123" checked>
+																	</div>
+																</td>
+																<td class="text-center">
+																	1234567890123</td>
+																<td>
+																	<div class="btn-group" role="group"
+																		aria-label="Table row actions">
+																		<button
+																			class="btn btn-xs btn-transparent btnGTINNew gtin-btn-hidden"
+																			rel="tooltip" data-original-title=""
+																			title="New GTIN for supplier">New</button>
+																		<button
+																			class="btn btn-xs btn-transparent btnGTINMain"
+																			rel="tooltip" data-original-title=""
+																			title="Set as new main GTIN for supplier">New
+																			main</button>
+																		<button
+																			class="btn btn-xs btn-transparent btnGTINSec"
+																			rel="tooltip" data-original-title=""
+																			title="Set as secondary GTIN. Former main GTIN">Old
+																			main</button>
+																		<button
+																			class="btn btn-xs btn-transparent btnGTINRemove">Delete</button>
+																	</div>
+																</td>
+																<td class="tdExtra"></td>
+																<td
+																	class="actions-hover actions-fade tCell-7 text-center">
+																	<a onclick="javascript:markAsDeleted(this)"
+																		class="delete-row" data-original-title=""
+																		title="Mark for deletion"><i
+																			class="far fa-trash-alt"></i></a>
+																	<a onclick="javascript:undo(this)" class="undo-row"
+																		data-original-title="" title="Undo changes"><i
+																			class="fa fa-undo"></i></a>
+																</td>
+															</tr>
+															<tr>
+																<td class="text-center">
+																	<div class="form-check form-check-inline">
+																		<input
+																			class="form-check-input radio-success gtinRadio"
+																			type="radio" name="main_2"
+																			id="4321012398765" value="0">
+																	</div>
+																</td>
+																<td class="text-center">
+																	4321012398765</td>
+																<td>
+																	<div class="btn-group" role="group"
+																		aria-label="Table row actions">
+																		<button
+																			class="btn btn-xs btn-transparent btnGTINNew gtin-btn-hidden"
+																			rel="tooltip" data-original-title=""
+																			title="New GTIN for supplier">New</button>
+																		<button
+																			class="btn btn-xs btn-transparent btnGTINMain"
+																			rel="tooltip" data-original-title=""
+																			title="Set as new main GTIN for supplier">New
+																			main</button>
+																		<button
+																			class="btn btn-xs btn-transparent btnGTINSec"
+																			rel="tooltip" data-original-title=""
+																			title="Set as secondary GTIN. Former main GTIN">Old
+																			main</button>
+																		<button
+																			class="btn btn-xs btn-transparent btnGTINRemove">Delete</button>
+																	</div>
+																</td>
+																<td class="tdExtra"></td>
+																<td
+																	class="actions-hover actions-fade tCell-7 text-center">
+																	<a onclick="javascript:markAsDeleted(this)"
+																		class="delete-row" data-original-title=""
+																		title="Mark for deletion"><i
+																			class="far fa-trash-alt"></i></a>
+																	<a onclick="javascript:undo(this)" class="undo-row"
+																		data-original-title="" title="Undo changes"><i
+																			class="fa fa-undo"></i></a>
+																</td>
+															</tr>
+															<tr>
+																<td class="text-center">
+																	<div class="form-check form-check-inline">
+																		<input
+																			class="form-check-input radio-success gtinRadio"
+																			type="radio" name="main_2"
+																			id="4321876501239" value="0">
+																	</div>
+																</td>
+																<td class="text-center">
+																	4321876501239</td>
+																<td>
+																	<div class="btn-group" role="group"
+																		aria-label="Table row actions">
+																		<button
+																			class="btn btn-xs btn-transparent btnGTINNew gtin-btn-hidden"
+																			rel="tooltip" data-original-title=""
+																			title="New GTIN for supplier">New</button>
+																		<button
+																			class="btn btn-xs btn-transparent btnGTINMain"
+																			rel="tooltip" data-original-title=""
+																			title="Set as new main GTIN for supplier">New
+																			main</button>
+																		<button
+																			class="btn btn-xs btn-transparent btnGTINSec"
+																			rel="tooltip" data-original-title=""
+																			title="Set as secondary GTIN. Former main GTIN">Old
+																			main</button>
+																		<button
+																			class="btn btn-xs btn-transparent btnGTINRemove">Delete</button>
+																	</div>
+																</td>
+																<td class="tdExtra"></td>
+																<td
+																	class="actions-hover actions-fade tCell-7 text-center">
+																	<a onclick="javascript:markAsDeleted(this)"
+																		class="delete-row" data-original-title=""
+																		title="Mark for deletion"><i
+																			class="far fa-trash-alt"></i></a>
+																	<a onclick="javascript:undo(this)" class="undo-row"
+																		data-original-title="" title="Undo changes"><i
+																			class="fa fa-undo"></i></a>
+																</td>
+															</tr>
+															<tr>
+																<td class="text-center">
+																	<div class="form-check form-check-inline">
+																		<input
+																			class="form-check-input radio-success gtinRadio"
+																			type="radio" name="main_2"
+																			id="9876543210123" value="0">
+																	</div>
+																</td>
+																<td class="text-center">
+																	9876543210123</td>
+																<td>
+																	<div class="btn-group" role="group"
+																		aria-label="Table row actions">
+																		<button
+																			class="btn btn-xs btn-transparent btnGTINNew gtin-btn-hidden"
+																			rel="tooltip" data-original-title=""
+																			title="New GTIN for supplier">New</button>
+																		<button
+																			class="btn btn-xs btn-transparent btnGTINMain"
+																			rel="tooltip" data-original-title=""
+																			title="Set as new main GTIN for supplier">New
+																			main</button>
+																		<button
+																			class="btn btn-xs btn-transparent btnGTINSec"
+																			rel="tooltip" data-original-title=""
+																			title="Set as secondary GTIN. Former main GTIN">Old
+																			main</button>
+																		<button
+																			class="btn btn-xs btn-transparent btnGTINRemove">Delete</button>
+																	</div>
+																</td>
+																<td class="tdExtra"></td>
+																<td
+																	class="actions-hover actions-fade tCell-7 text-center">
+																	<a onclick="javascript:markAsDeleted(this)"
+																		class="delete-row" data-original-title=""
+																		title="Mark for deletion"><i
+																			class="far fa-trash-alt"></i></a>
+																	<a onclick="javascript:undo(this)" class="undo-row"
+																		data-original-title="" title="Undo changes"><i
+																			class="fa fa-undo"></i></a>
+																</td>
+															</tr>
+															<tr>
+																<td class="text-center">
+																	<div class="form-check form-check-inline">
+																		<input
+																			class="form-check-input radio-success gtinRadio"
+																			type="radio" name="main_2"
+																			id="4567891230121" value="0">
+																	</div>
+																</td>
+																<td class="text-center">
+																	4567891230121</td>
+																<td>
+																	<div class="btn-group" role="group"
+																		aria-label="Table row actions">
+																		<button
+																			class="btn btn-xs btn-transparent btnGTINNew gtin-btn-hidden"
+																			rel="tooltip" data-original-title=""
+																			title="New GTIN for supplier">New</button>
+																		<button
+																			class="btn btn-xs btn-transparent btnGTINMain"
+																			rel="tooltip" data-original-title=""
+																			title="Set as new main GTIN for supplier">New
+																			main</button>
+																		<button
+																			class="btn btn-xs btn-transparent btnGTINSec"
+																			rel="tooltip" data-original-title=""
+																			title="Set as secondary GTIN. Former main GTIN">Old
+																			main</button>
+																		<button
+																			class="btn btn-xs btn-transparent btnGTINRemove">Delete</button>
+																	</div>
+																</td>
+																<td class="tdExtra"></td>
+																<td
+																	class="actions-hover actions-fade tCell-7 text-center">
+																	<a onclick="javascript:markAsDeleted(this)"
+																		class="delete-row" data-original-title=""
+																		title="Mark for deletion"><i
+																			class="far fa-trash-alt"></i></a>
+																	<a onclick="javascript:undo(this)" class="undo-row"
+																		data-original-title="" title="Undo changes"><i
+																			class="fa fa-undo"></i></a>
+																</td>
+															</tr>
+														</tbody>
+													</table>
+												</div>
+											</div>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+					</section>
+				</div>
+			</div>
+		</div>
+	</section>
+</div>
+<!-- End: overlay panel for GTIN details -->
+<!-- Modal Info new Main GTIN -->
+<div id="modalInfoNewMainGtin" class="modal-block modal-block-info mfp-hide">
+	<section class="card">
+		<header class="card-header">
+			<h2 class="card-title">Information</h2>
+		</header>
+		<div class="card-body">
+			<div class="modal-wrapper">
+				<div class="modal-icon">
+					<i class="fas fa-info-circle"></i>
+				</div>
+				<div class="modal-text">
+					<h4>Set as new main GTIN strategy</h4>
+					<p>Select the date as from which the GTIN can be set as main for this product and unit of measure.
+						The selected date will be analyzed once the current update or reactivation process is finalized.
+					</p>
+					<p class="mt-3 mb-0"><u>Date in the past</u></p>
+					<p>It will become the main GTIN as soon as the updates are approved and confirmed by Delhaize teams
+					</p>
+					<p class="mt-3 mb-0"><u>Date is in the future</u></p>
+					<p>It will not become the main GTIN when the updates are approved and saved by Delhaize teams.
+						If this option is selected, the Replenishment team will be notified and one of it members will
+						decide when this GTIN will replace the old one as the new main GTIN.
+					</p>
+				</div>
+			</div>
+		</div>
+		<footer class="card-footer">
+			<div class="row">
+				<div class="col-md-12 text-right">
+					<button class="btn btn-info modal-dismiss">OK</button>
+				</div>
+			</div>
+		</footer>
+	</section>
+</div>
+<!-- End Modal Info new Main GTIN -->
+<!-- Modal Gtins -->
+<div id="modal_gtin" class="zoom-anim-dialog modal-block modal-block-lg mfp-hide">
+	<section class="card">
+		<header class="card-header">
+			<h2 class="card-title">Add new GTIN</h2>
+			<p class="card-subtitle">For KG and Coca-Cola company (0050013849)</p>
+
+			<div class="card-actions">
+				<a href="#" class="card-action card-action-dismiss modal-dismiss"></a>
+			</div>
+		</header>
+		<div class="card-body ">
+			<form id="form1" class="form-horizontal">
+				<div class="form-group row">
+					<label class="col-sm-4 control-label text-sm-right pt-2">New GTIN: </label>
+					<div class="col-sm-8">
+						<input id="newGtinInput" type="text" class="form-control gtinInputValues" autocomplete="off">
+						<label id="gtinErrorMsge" class="error">Invalid GTIN error
+							message</label>
+					</div>
+				</div>
+				<div class="form-group row">
+					<label class="col-sm-4 control-label text-sm-right pt-2">Reason: </label>
+					<div class="col-sm-8">
+						<select class="form-control gtinInputValues">
+							<option selected>Change of weight < 25% (no variable weight)</option>
+							<option>Change of weight on variable weight product (no colisage change)</option>
+							<option>Change dimensions or gross weight or crate type</option>
+							<option>Packaging change (layout) with no impact on allergens, Nutriscore or dimensions
+							</option>
+							<option>Recipe change with no impact on allergens</option>
+							<option>Brand changes within private brands</option>
+						</select>
+					</div>
+				</div>
+			</form>
+		</div>
+		<footer class="card-footer">
+			<div class="row">
+				<div class="col-md-12 text-right">
+					<button class="btn btn-primary" onclick="javascript:addNewGtin()">Add GTIN</button>
+				</div>
+			</div>
+		</footer>
+	</section>
+</div>
+<!-- End Modal Gtins -->
+<!-- Modal Info Reason -->
+<div id="modalInfoReason" class="modal-block modal-block-info mfp-hide">
+	<section class="card">
+		<header class="card-header">
+			<h2 class="card-title">Information</h2>
+		</header>
+		<div class="card-body">
+			<div class="modal-wrapper">
+				<div class="modal-icon">
+					<i class="fas fa-info-circle"></i>
+				</div>
+				<div class="modal-text">
+					<h4>Reason</h4>
+					<p>Specify the reason why you are providing a new GTIN for this Unit of Measure.</p>
+				</div>
+			</div>
+		</div>
+		<footer class="card-footer">
+			<div class="row">
+				<div class="col-md-12 text-right">
+					<button class="btn btn-info modal-dismiss">OK</button>
+				</div>
+			</div>
+		</footer>
+	</section>
+</div>
+<!-- End Modal Info Reason -->
