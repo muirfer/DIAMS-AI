@@ -1415,6 +1415,7 @@ p#txtRequired {
 /* Target: Table cells <td> inside <tbody class="assortment-table-body"> */
 .assortment-table-body tr td {
     vertical-align: middle !important;
+    padding: 5px;
 }
 
 /* Target: Column 1 <td class="assortment-type-cell ..."> assortment type cell */
@@ -1497,6 +1498,7 @@ p#txtRequired {
     width: 1px;
     color: darkgreen;
     font-size: smaller;
+    font-weight: bold;
 }
 
 /* Target: Expand/collapse icon <i class="... jda-expand-icon"> in JDA Planogram table */
@@ -1648,6 +1650,222 @@ p#txtRequired {
     background-color: lightyellow;
     vertical-align: middle;
     font-weight: bold;
+}
+
+/* Target: General vertical alignment for all table header and data cells inside #pPrices, #modal_pdate, and #modal_phistory */
+#pPrices table th,
+#pPrices table td,
+#modal_pdate table th,
+#modal_pdate table td,
+#modal_phistory table th,
+#modal_phistory table td {
+    vertical-align: middle;
+}
+
+/* Target: Filter bar container <div class="row ... prices-filter-bar"> in #pPrices Search criteria */
+.prices-filter-bar {
+    background: mintcream;
+}
+
+/* Target: Input group append trigger link <a class="btn-tertiary ... prices-input-addon-btn"> in #pPrices and #modal_phistory */
+.prices-input-addon-btn {
+    width: 40px;
+    opacity: 0.7;
+}
+
+/* Target: Column widths for Price structure tables inside #pPrices #section2 */
+.prices-str-col-type {
+    width: 10%;
+}
+
+.prices-str-col-desc {
+    width: 25%;
+}
+
+.prices-str-col-validity {
+    width: 20%;
+}
+
+.prices-str-col-perc {
+    width: 10%;
+}
+
+.prices-str-col-amount {
+    width: 15%;
+}
+
+.prices-str-col-action {
+    width: 10%;
+}
+
+/* Target: Summary row backgrounds in Price structure tables (PB00, ZPAF, ZDPI, ZDPR) */
+.prices-row-gross {
+    background: lightyellow;
+}
+
+.prices-row-invoice {
+    background: linen;
+}
+
+.prices-row-inventory {
+    background: aliceblue;
+}
+
+.prices-row-cost {
+    background: ghostwhite;
+}
+
+/* Target: Collapsible condition detail rows <tr class="c* prices-condition-row"> hidden by default in Price structure tables */
+.prices-condition-row {
+    display: none;
+}
+
+/* Target: Condition type code cell <td class="... prices-type-cell"> in Price structure tables */
+.prices-type-cell {
+    width: 1px;
+}
+
+/* Target: Child condition type code cell <td class="... prices-type-cell-sub"> in Price structure tables */
+.prices-type-cell-sub {
+    width: 1px;
+    font-weight: 600;
+}
+
+/* Target: Main condition description cell <td class="prices-desc-main"> in Price structure tables */
+.prices-desc-main {
+    font-size: larger;
+}
+
+/* Target: Validity date range cell <td class="... prices-validity-cell"> in Price structure tables */
+.prices-validity-cell {
+    color: darkgray;
+}
+
+/* Target: Positive percentage/amount value cell <td class="... prices-val-positive"> in #pPrices and #modal_phistory */
+.prices-val-positive {
+    color: darkgreen;
+}
+
+/* Target: Negative percentage/amount value cell <td class="... prices-val-negative"> in #pPrices and #modal_phistory */
+.prices-val-negative {
+    color: darkred;
+}
+
+/* Target: Main summary price amount cell <td class="... prices-amount-main"> in Price structure tables */
+.prices-amount-main {
+    color: darkslategray;
+    font-size: large;
+}
+
+/* Target: Secondary price amount and metric cell <td class="... prices-amount-sub"> in Price structure and Sales prices tables */
+.prices-amount-sub {
+    font-size: small;
+}
+
+/* Target: Expand/collapse chevron icon <i class="... prices-expand-icon"> in Price structure tables */
+.prices-expand-icon {
+    font-size: large;
+    color: darkgreen;
+}
+
+/* Target: Highlighted ZDPR purchase price value <span class="... prices-zdpr-value"> in Sales prices header */
+.prices-zdpr-value {
+    color: darkgreen;
+    font-size: larger;
+}
+
+/* Target: Column widths for Sales prices table <table id="datatable-psales"> */
+.prices-sales-col-tarif {
+    width: 10% !important;
+}
+
+.prices-sales-col-list {
+    width: 40% !important;
+}
+
+.prices-sales-col-price {
+    width: 10% !important;
+}
+
+.prices-sales-col-metric {
+    width: 10% !important;
+}
+
+/* Target: Tarif column cell <td class="... prices-tarif-cell"> in #datatable-psales */
+.prices-tarif-cell {
+    width: 1px;
+    background-color: lightyellow;
+    font-weight: bold;
+}
+
+/* Target: Tarif subtitle paragraph <p> inside <td class="... prices-tarif-cell"> */
+.prices-tarif-cell p {
+    font-size: x-small;
+    line-height: 15px;
+}
+
+/* Target: Price list <div class="prices-plist-title"> inside #datatable-psales */
+.prices-plist-title {
+    color: darkred;
+    font-style: italic;
+}
+
+/* Target: Price list subtitle <div class="prices-plist-title"> inside #datatable-psales */
+.prices-plist-subtitle {
+    font-size: smaller;
+}
+
+/* Target: Sales and wholesale price value cells <td class="... prices-sales-val"> in #datatable-psales */
+.prices-sales-val {
+    color: grey;
+    font-size: smaller;
+}
+
+/* Target: Table header cell <th id="headerPrices" class="... prices-date-header"> in #modal_pdate */
+.prices-date-header {
+    font-weight: 600;
+    background: aliceblue;
+}
+
+/* Target: Close button <button class="... prices-modal-close-btn"> inside #modal_phistory header */
+.prices-modal-close-btn {
+    margin-top: -35px;
+}
+
+/* Target: Filter bar container <div class="row prices-history-filter-bar"> inside #modal_phistory */
+.prices-history-filter-bar {
+    background: mintcream;
+}
+
+/* Target: Custom date range input group <div id="selSalesPriceHistoryDates"> inside #modal_phistory (hidden by default) */
+#selSalesPriceHistoryDates {
+    display: none;
+}
+
+/* Target: Sales price history results container and footer <... class="... h_details"> inside #modal_phistory (hidden by default) */
+.h_details {
+    display: none;
+}
+
+/* Target: Column widths for Sales price history table <table id="datatable-psalesh"> */
+.prices-history-col-date {
+    width: 20%;
+}
+
+.prices-history-col-metric {
+    width: 13%;
+}
+
+/* Target: Price value cells <td class="... prices-history-val"> in #datatable-psalesh */
+.prices-history-val {
+    color: gray;
+}
+
+/* Target: DC label in price grouping structure */
+.price-grouping-dc {
+    font-size: smaller !important;
+    background: snow;
+    width: 65px;
 }
 
 

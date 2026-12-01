@@ -17,7 +17,7 @@
         { id: "#pLogistics", sections: ["Logistics", "Distribution center", "Replenishment", "Replenishment for stores", "Replenishment for suppliers"] },
         { id: "#pPurchasing", sections: ["Purchasing data", "Reappro"] },
         { id: "#pLinks", sections: ["Links"] },
-        { id: "#pAssortment", sections: ["JDA driven", "No-JDA driven for Belgium", "No-JDA driven for Luxembourg", "Others"] },
+        { id: "#pAssortment", sections: ["JDA driven", "No-JDA driven for Belgium", "No-JDA driven for Luxembourg", "Planogram", "Non-Planogram", "Others"] },
         { id: "#pPrices", sections: ["Search criteria", "Price structure", "Sales prices", "Price grouping", "Others"] },
         { id: "#pPricesNew", sections: ["Information", "Price structure", "Sales prices"] }
     ];

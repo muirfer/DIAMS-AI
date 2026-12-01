@@ -383,7 +383,7 @@
                                         data-placement="left" title="Copy from original product"
                                         style="margin-top:10px;font-size: larger;"></i>
                                     <label
-                                        class="col-sm-1 control-label control-label-sm text-sm-right pt-1">Show</label>
+                                        class="col-sm-1 control-label control-label-sm text-sm-right pt-1">Filter</label>
                                     <div class="col-sm-3 text-center">
                                         <div class="btn-group d-flex" role="group">
                                             <a class="btn btn-primary btn-xs w-100 active" role="button"
@@ -392,9 +392,7 @@
                                                 id="btnSelected">Selected</a>
                                         </div>
                                     </div>
-                                    <label class="col-sm-1 control-label control-label-sm text-sm-right pt-1">for:
-                                    </label>
-                                    <div class="col-sm-3">
+                                    <div class="col-sm-4">
                                         <select id="belgiumAssortmentFilter"
                                             class="form-control form-control-sm mb-0 assFilter">
                                             <option value="all" selected>All</option>
@@ -405,7 +403,7 @@
                                         </select>
                                     </div>
                                     <div class="col-lg-3 text-right">
-                                        <button class="btn btn-link btn-sm" type="button">
+                                        <button class="btn btn-link btn-xs" type="button">
                                             <span class="fas fa-file-excel"></span> Download
                                             to Excel
                                         </button>
@@ -1231,11 +1229,11 @@
                         <!-- Assortments toolbar -->
                         <div class="row">
                             <div class="col-lg-10 offset-lg-1">
-                                <div class="row" style="padding:20px;background:mintcream;">
+                                <div class="row p-2" style="background:mintcream;">
                                     <i class="col-sm-1 fas fa-copy c-link i-link-c" data-toggle="tooltip"
                                         data-placement="left" title="Copy from original product"
                                         style="margin-top:10px;font-size: larger;"></i>
-                                    <label class="col-sm-1 control-label control-label-sm text-sm-right pt-1">Show:
+                                    <label class="col-sm-1 control-label control-label-sm text-sm-right pt-1">Filter:
                                     </label>
                                     <div class="col-sm-3 text-center">
                                         <div class="btn-group d-flex" role="group">
@@ -1245,9 +1243,7 @@
                                                 id="btnSelectedLu">Selected</a>
                                         </div>
                                     </div>
-                                    <label class="col-sm-1 control-label control-label-sm text-sm-right pt-1">for:
-                                    </label>
-                                    <div class="col-sm-3">
+                                    <div class="col-sm-4">
                                         <select id="luxembourgAssortmentFilter"
                                             class="form-control form-control-sm mb-0 assFilter">
                                             <option value="all" selected>All</option>
@@ -1256,7 +1252,7 @@
                                         </select>
                                     </div>
                                     <div class="col-lg-3 text-right">
-                                        <button class="btn btn-sm btn-link" type="button" onclick="addRow();">
+                                        <button class="btn btn-xs btn-link" type="button" onclick="addRow();">
                                             <span class="fas fa-file-excel"></span> Download
                                             to Excel
                                         </button>
@@ -1408,14 +1404,14 @@
                             <div class="col-lg-9 offset-lg-1">
                                 <!-- toolbar -->
                                 <div class="row p-2" style="background:mintcream;">
-                                    <div class="col-lg-9 ">
+                                    <div class="col-lg-8 ">
                                         <div class="checkbox-custom checkbox-default mt-2">
                                             <input type="checkbox" id="chkPlanogramNotReq"
                                                 onchange="App.FVAssortment.onDSPlanogramInfoNotRequested()">
                                             <label for="checkboxExample1">Planogram information not required</label>
                                         </div>
                                     </div>
-                                    <div class="col-lg-3 text-right">
+                                    <div class="col-lg-4 text-right">
                                         <div id="mBanners" class="input-group-append">
                                             <button tabindex="-1" class="btn btn-xs btn-link" type="button"><span
                                                     class="fa fa-plus"></span>&nbsp;&nbsp;Add Banner
@@ -1548,10 +1544,10 @@
                         <!-- Assortments toolbar -->
                         <div class="row">
                             <div class="col-lg-9 offset-lg-1">
-                                <div class="row p-3" style="background:mintcream;">
+                                <div class="row p-2" style="background:mintcream;">
                                     <label class="col-sm-2 control-label control-label-sm text-sm-right pt-2">Search:
                                     </label>
-                                    <div class="col-sm-6">
+                                    <div class="col-sm-6 mt-1">
                                         <select id="layoutModulesSelector" data-plugin-selectTwo
                                             class="form-control form-control-sm populate ctrl"
                                             data-plugin-options='{ "minimumInputLength": 3}'
@@ -1568,8 +1564,8 @@
                                                 KNJIGE 2</option>
                                         </select>
                                     </div>
-                                    <div class="col-sm-4 text-right">
-                                        <button class="btn btn-default" type="button"
+                                    <div class="col-sm-4 mt-1 text-right">
+                                        <button class="btn btn-xs btn-default" type="button"
                                             onclick="App.FVAssortment.pasteLMFromExcel()"><i
                                                 class="fas fa-paste"></i>&nbsp;Copy / Paste</button>
                                     </div>
@@ -1675,4 +1671,4 @@
         <!-- End - Subpanel - No Planogram - DS -->
     </div>
 </div>
-</div>
+<script>App.FVAssortment.initialize();</script>

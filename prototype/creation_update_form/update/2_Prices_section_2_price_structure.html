@@ -1,0 +1,704 @@
+<style>
+	/* Target: Column widths for Price structure tables inside #pPrices #section2 */
+	.prices-str-col-type {
+		width: 10%;
+	}
+
+	.prices-str-col-desc {
+		width: 25%;
+	}
+
+	.prices-str-col-validity {
+		width: 20%;
+	}
+
+	.prices-str-col-perc {
+		width: 10%;
+	}
+
+	.prices-str-col-amount {
+		width: 15%;
+	}
+
+	.prices-str-col-action {
+		width: 10%;
+	}
+
+	/* Target: Summary row backgrounds in Price structure tables (PB00, ZPAF, ZDPI, ZDPR) */
+	.prices-row-gross {
+		background: lightyellow;
+	}
+
+	.prices-row-invoice {
+		background: linen;
+	}
+
+	.prices-row-inventory {
+		background: aliceblue;
+	}
+
+	.prices-row-cost {
+		background: ghostwhite;
+	}
+
+	/* Target: Collapsible condition detail rows <tr class="c* prices-condition-row"> hidden by default in Price structure tables */
+	.prices-condition-row {
+		display: none;
+	}
+
+	/* Target: Condition type code cell <td class="... prices-type-cell"> in Price structure tables */
+	.prices-type-cell {
+		width: 1px;
+	}
+
+	/* Target: Child condition type code cell <td class="... prices-type-cell-sub"> in Price structure tables */
+	.prices-type-cell-sub {
+		width: 1px;
+		font-weight: 600;
+	}
+
+	/* Target: Main condition description cell <td class="prices-desc-main"> in Price structure tables */
+	.prices-desc-main {
+		font-size: larger;
+	}
+
+	/* Target: Validity date range cell <td class="... prices-validity-cell"> in Price structure tables */
+	.prices-validity-cell {
+		color: darkgray;
+	}
+
+	/* Target: Positive percentage/amount value cell <td class="... prices-val-positive"> in #pPrices and #modal_phistory */
+	.prices-val-positive {
+		color: darkgreen;
+	}
+
+	/* Target: Negative percentage/amount value cell <td class="... prices-val-negative"> in #pPrices and #modal_phistory */
+	.prices-val-negative {
+		color: darkred;
+	}
+
+	/* Target: Main summary price amount cell <td class="... prices-amount-main"> in Price structure tables */
+	.prices-amount-main {
+		color: darkslategray;
+		font-size: large;
+	}
+
+	/* Target: Secondary price amount and metric cell <td class="... prices-amount-sub"> in Price structure and Sales prices tables */
+	.prices-amount-sub {
+		font-size: small;
+	}
+
+	/* Target: Expand/collapse chevron icon <i class="... prices-expand-icon"> in Price structure tables */
+	.prices-expand-icon {
+		font-size: large;
+		color: darkgreen;
+	}
+</style>
+
+<!-- Start - Subpanel - Price structure -->
+<div id="section2" class="row mt-5">
+	<div class="col-lg-12">
+		<section class="card card-transparent mb-4">
+			<header class="card-header">
+				<h2 class="card-title">Price structure</h2>
+				<p class="card-subtitle">For <code>Belgium</code> and on
+					<code>12/07/2024</code>. Amounts are in <code>Euros (EUR)</code> and
+					per <code>EA/Kg</code>
+				</p>
+			</header>
+			<div class="card-body">
+				<div class="row mt-3">
+					<div class="col-lg-11">
+						<div class="owl-carousel owl-theme" data-plugin-carousel
+							data-plugin-options='{ "dots": false, "nav": true, "items": 1 }'>
+							<div class="item">
+								<div class="row">
+									<div class="col-lg-12 text-center">
+										<div class="row">
+											<div class="col-lg-12 text-center">
+												<span class="badge badge-info section-col-badge">0050013489
+													- Coca-Cola Company</span>
+											</div>
+											<div class="col-lg-1 offset-lg-5 text-center p-1">
+												<div class="checkbox-custom checkbox-default mb-0 ml-4">
+													<input type="checkbox" checked id="checkboxReg2">
+													<label for="checkboxReg2">Regular</label>
+												</div>
+											</div>
+										</div>
+									</div>
+								</div>
+								<div class="row">
+									<div class="col-lg-10 offset-lg-1">
+										<table class="table table-responsive-md table-hover mb-3 mt-3">
+											<thead>
+												<tr>
+													<th class="text-center prices-str-col-type">
+														Type</th>
+													<th class="prices-str-col-desc">Description
+													</th>
+													<th class="text-center prices-str-col-validity">
+														Validity</th>
+													<th class="text-right prices-str-col-perc">
+														%</th>
+													<th class="text-right prices-str-col-amount">
+														Amount</th>
+													<th class="text-center prices-str-col-action">
+													</th>
+												</tr>
+											</thead>
+											<tbody id="tableBody">
+												<tr class="prices-row-gross">
+													<td id="cat" class="text-center prices-type-cell font-weight-bold">
+														PB00</td>
+													<td class="prices-desc-main">
+														Gross price</td>
+													<td class="text-center prices-validity-cell">
+														15/02/2024 - 07/05/2024
+													</td>
+													<td class="text-right prices-val-positive">
+													</td>
+													<td class="text-right prices-amount-main">
+														50,00
+													</td>
+													<td class="text-center">
+														<a href="#"
+															onclick="javascript:App.FVPrices.showMoreForPriceConditionType(1)"><i
+																id="expPsIcon1"
+																class="fas fa-solid fa-chevron-down prices-expand-icon"></i></a>
+													</td>
+												</tr>
+												<tr class="c1 prices-condition-row">
+													<td id="cat" class="text-center prices-type-cell-sub">
+														ZD01</td>
+													<td>
+														General Discount</td>
+													<td class="text-center prices-validity-cell">
+														12/03/2024 - 18/07/2024
+													</td>
+													<td class="text-right prices-val-negative">
+														-12,25
+													</td>
+													<td class="text-right prices-val-negative prices-amount-sub">
+														-6,13
+													</td>
+													<td class="text-center">
+													</td>
+												</tr>
+												<tr class="c1 prices-condition-row">
+													<td id="cat" class="text-center prices-type-cell-sub">
+														ZD15</td>
+													<td>
+														Synergy</td>
+													<td class="text-center prices-validity-cell">
+														12/03/2024 - 18/07/2024
+													</td>
+													<td class="text-right prices-val-negative">
+														-7,00
+													</td>
+													<td class="text-right prices-val-negative prices-amount-sub">
+														-3,50
+													</td>
+													<td class="text-center">
+													</td>
+												</tr>
+												<tr class="c1 prices-condition-row">
+													<td id="cat" class="text-center prices-type-cell-sub">
+														ZC18</td>
+													<td>
+														Transport</td>
+													<td class="text-center prices-validity-cell">
+														21/07/2024 - 19/11/2024
+													</td>
+													<td class="text-right prices-val-positive">
+													</td>
+													<td class="text-right prices-val-positive prices-amount-sub">
+														2,25
+													</td>
+													<td class="text-center">
+													</td>
+												</tr>
+												<tr class="c1 prices-condition-row">
+													<td id="cat" class="text-center prices-type-cell-sub">
+														ZC16</td>
+													<td>
+														Industrial</td>
+													<td class="text-center prices-validity-cell">
+														21/07/2024 - 19/11/2024
+													</td>
+													<td class="text-right prices-val-positive">
+													</td>
+													<td class="text-right prices-val-positive prices-amount-sub">
+														5,85
+													</td>
+													<td class="text-center">
+													</td>
+												</tr>
+												<tr class="c1 prices-condition-row">
+													<td id="cat" class="text-center prices-type-cell-sub">
+														ZT24</td>
+													<td>
+														Bebat</td>
+													<td class="text-center prices-validity-cell">
+														01/03/2024 - 20/12/2024
+													</td>
+													<td class="text-right prices-val-positive">
+													</td>
+													<td class="text-right prices-val-positive prices-amount-sub">
+														4,25
+													</td>
+													<td class="text-center">
+													</td>
+												</tr>
+												<tr class="c1 prices-condition-row">
+													<td id="cat" class="text-center prices-type-cell-sub">
+														ZT25</td>
+													<td>
+														Fairtrade</td>
+													<td class="text-center prices-validity-cell">
+														21/07/2024 - 19/11/2024
+													</td>
+													<td class="text-right prices-val-positive">
+													</td>
+													<td class="text-right prices-val-positive prices-amount-sub">
+														7,23
+													</td>
+													<td class="text-center">
+													</td>
+												</tr>
+												<tr class="c1 prices-condition-row">
+													<td id="cat" class="text-center prices-type-cell-sub">
+														ZT30</td>
+													<td>
+														Compensation tax value</td>
+													<td class="text-center prices-validity-cell">
+														08/05/2024 - 15/09/2024
+													</td>
+													<td class="text-right prices-val-negative">
+													</td>
+													<td class="text-right prices-val-negative prices-amount-sub">
+														-12,85
+													</td>
+													<td class="text-center">
+													</td>
+												</tr>
+												<tr class="prices-row-invoice">
+													<td id="cat" class="text-center prices-type-cell font-weight-bold">
+														ZPAF</td>
+													<td class="prices-desc-main">
+														Purchase price on invoice</td>
+													<td class="text-center prices-validity-cell">
+														17/09/2024 - 07/12/2024
+													</td>
+													<td class="text-right prices-val-positive">
+
+													</td>
+													<td class="text-right prices-amount-main">
+														47,10
+													</td>
+													<td class="text-center">
+														<a href="#"
+															onclick="javascript:App.FVPrices.showMoreForPriceConditionType(2)"><i
+																id="expPsIcon2"
+																class="fas fa-solid fa-chevron-down prices-expand-icon"></i></a>
+													</td>
+												</tr>
+												<tr class="c2 prices-condition-row">
+													<td id="cat" class="text-center prices-type-cell-sub">
+														ZR41</td>
+													<td>
+														General Rebate</td>
+													<td class="text-center prices-validity-cell">
+														15/05/2024 - 21/09/2024
+													</td>
+													<td class="text-right prices-val-negative">
+														-13,55
+													</td>
+													<td class="text-right prices-val-negative prices-amount-sub">
+														-6,78
+													</td>
+													<td class="text-center">
+													</td>
+												</tr>
+												<tr class="c2 prices-condition-row">
+													<td id="cat" class="text-center prices-type-cell-sub">
+														ZR42</td>
+													<td>
+														Commercial Coop</td>
+													<td class="text-center prices-validity-cell">
+														18/07/2024 - 30/09/2024
+													</td>
+													<td class="text-right prices-val-negative">
+														-4,20
+													</td>
+													<td class="text-right prices-val-negative prices-amount-sub">
+														-2,10
+													</td>
+													<td class="text-center">
+													</td>
+												</tr>
+												<tr class="c2 prices-condition-row">
+													<td id="cat" class="text-center prices-type-cell-sub">
+														ZC18</td>
+													<td>
+														Transport</td>
+													<td class="text-center prices-validity-cell">
+														05/10/2024 - 01/03/2025
+													</td>
+													<td class="text-right prices-val-positive">
+													</td>
+													<td class="text-right prices-val-positive prices-amount-sub">
+														3,25
+													</td>
+													<td class="text-center">
+													</td>
+												</tr>
+												<tr class="prices-row-inventory">
+													<td id="cat" class="text-center prices-type-cell font-weight-bold">
+														ZDPI</td>
+													<td class="prices-desc-main">
+														Inventory price</td>
+													<td class="text-center prices-validity-cell">
+														05/06/2024 - 28/09/2024
+													</td>
+													<td class="text-right prices-val-positive">
+													</td>
+													<td class="text-right prices-amount-main">
+														41,48
+													</td>
+													<td class="text-center">
+														<a href="#"
+															onclick="javascript:App.FVPrices.showMoreForPriceConditionType(3)"><i
+																id="expPsIcon3"
+																class="fas fa-solid fa-chevron-down prices-expand-icon"></i></a>
+													</td>
+												</tr>
+												<tr class="c3 prices-condition-row">
+													<td id="cat" class="text-center prices-type-cell-sub">
+														ZC18</td>
+													<td>
+														Auvibel</td>
+													<td class="text-center prices-validity-cell">
+														09/01/2024 - 01/03/2025
+													</td>
+													<td class="text-right prices-val-positive">
+													</td>
+													<td class="text-right prices-val-positive prices-amount-sub">
+														5,58
+													</td>
+													<td class="text-center">
+													</td>
+												</tr>
+												<tr class="c3 prices-condition-row">
+													<td id="cat" class="text-center prices-type-cell-sub">
+														ZT24</td>
+													<td>
+														Bebat</td>
+													<td class="text-center prices-validity-cell">
+														08/02/2024 - 14/08/2024
+													</td>
+													<td class="text-right prices-val-positive">
+													</td>
+													<td class="text-right prices-val-positive prices-amount-sub">
+														6,35
+													</td>
+													<td class="text-center">
+													</td>
+												</tr>
+												<tr class="c3 prices-condition-row">
+													<td id="cat" class="text-center prices-type-cell-sub">
+														ZT20</td>
+													<td>
+														Ecotax</td>
+													<td class="text-center prices-validity-cell">
+														17/09/2024 - 23/12/2024
+													</td>
+													<td class="text-right prices-val-positive">
+													</td>
+													<td class="text-right prices-val-positive prices-amount-sub">
+														7,50
+													</td>
+													<td class="text-center">
+													</td>
+												</tr>
+												<tr class="prices-row-cost">
+													<td id="cat" class="text-center prices-type-cell font-weight-bold">
+														ZDPR</td>
+													<td class="prices-desc-main">
+														Cost price</td>
+													<td class="text-center prices-validity-cell">
+														18/04/2024 - 13/12/2024
+													</td>
+													<td class="text-right prices-val-positive">
+													</td>
+													<td class="text-right prices-amount-main">
+														60,91
+													</td>
+													<td class="text-center">
+													</td>
+												</tr>
+											</tbody>
+										</table>
+									</div>
+								</div>
+
+							</div>
+							<div class="item">
+								<div class="row">
+									<div class="col-lg-12 text-center">
+										<div class="row">
+											<div class="col-lg-12 text-center">
+												<span class="badge badge-info section-col-badge">0010002878
+													- UNILEVER BELGUIM</span>
+											</div>
+											<div class="col-lg-1 offset-lg-5 text-center p-1">
+												<div class="checkbox-custom checkbox-default mb-0 ml-4">
+													<input type="checkbox" id="checkboxReg3">
+													<label for="checkboxReg3">Regular</label>
+												</div>
+											</div>
+										</div>
+									</div>
+								</div>
+								<div class="row">
+									<div class="col-lg-10 offset-lg-1">
+										<table class="table table-responsive-md table-hover mb-3 mt-3">
+											<thead>
+												<tr>
+													<th class="text-center prices-str-col-type">
+														Type</th>
+													<th class="prices-str-col-desc">Description
+													</th>
+													<th class="text-center prices-str-col-validity">
+														Validity</th>
+													<th class="text-right prices-str-col-perc">
+														%</th>
+													<th class="text-right prices-str-col-amount">
+														Amount</th>
+													<th class="text-center prices-str-col-action">
+													</th>
+												</tr>
+											</thead>
+											<tbody id="tableBody">
+												<tr class="prices-row-gross">
+													<td id="cat" class="text-center prices-type-cell font-weight-bold">
+														PB00</td>
+													<td class="prices-desc-main">
+														Gross price</td>
+													<td class="text-center prices-validity-cell">
+														12/08/2024 - 15/12/2024
+													</td>
+													<td class="text-right prices-val-positive">
+
+													</td>
+													<td class="text-right prices-amount-main">
+														50,00
+													</td>
+													<td class="text-center">
+														<a href="#"
+															onclick="javascript:App.FVPrices.showMoreForPriceConditionType(11)"><i
+																id="expPsIcon11"
+																class="fas fa-solid fa-chevron-down prices-expand-icon"></i></a>
+													</td>
+												</tr>
+												<tr class="c11 prices-condition-row">
+													<td id="cat" class="text-center prices-type-cell-sub">
+														ZD12</td>
+													<td>
+														Introduction</td>
+													<td class="text-center prices-validity-cell">
+														12/03/2024 - 18/07/2024
+													</td>
+													<td class="text-right prices-val-negative">
+														-10,00
+													</td>
+													<td class="text-right prices-val-negative prices-amount-sub">
+														-5,00
+													</td>
+													<td class="text-center">
+													</td>
+												</tr>
+												<tr class="c11 prices-condition-row">
+													<td id="cat" class="text-center prices-type-cell-sub">
+														ZC13</td>
+													<td>
+														Others</td>
+													<td class="text-center prices-validity-cell">
+														21/07/2024 - 19/11/2024
+													</td>
+													<td class="text-right prices-val-positive">
+													</td>
+													<td class="text-right prices-val-positive prices-amount-sub">
+														2,55
+													</td>
+													<td class="text-center">
+													</td>
+												</tr>
+												<tr class="c11 prices-condition-row">
+													<td id="cat" class="text-center prices-type-cell-sub">
+														ZT29</td>
+													<td>
+														Excise</td>
+													<td class="text-center prices-validity-cell">
+														21/07/2024 - 19/11/2024
+													</td>
+													<td class="text-right prices-val-positive">
+													</td>
+													<td class="text-right prices-val-positive prices-amount-sub">
+														4,30
+													</td>
+													<td class="text-center">
+													</td>
+												</tr>
+												<tr class="c11 prices-condition-row">
+													<td id="cat" class="text-center prices-type-cell-sub">
+														ZT23</td>
+													<td>
+														Recupel</td>
+													<td class="text-center prices-validity-cell">
+														01/03/2024 - 20/12/2024
+													</td>
+													<td class="text-right prices-val-positive">
+													</td>
+													<td class="text-right prices-val-positive prices-amount-sub">
+														6,18
+													</td>
+													<td class="text-center">
+													</td>
+												</tr>
+												<tr class="prices-row-invoice">
+													<td id="cat" class="text-center prices-type-cell font-weight-bold">
+														ZPAF</td>
+													<td class="prices-desc-main">
+														Purchase price on invoice</td>
+													<td class="text-center prices-validity-cell">
+														15/03/2024 - 18/07/2024
+													</td>
+													<td class="text-right prices-val-positive">
+
+													</td>
+													<td class="text-right prices-amount-main">
+														58,03
+													</td>
+													<td class="text-center">
+														<a href="#"
+															onclick="javascript:App.FVPrices.showMoreForPriceConditionType(22)"><i
+																id="expPsIcon22"
+																class="fas fa-solid fa-chevron-down prices-expand-icon"></i></a>
+													</td>
+												</tr>
+												<tr class="c22 prices-condition-row">
+													<td id="cat" class="text-center prices-type-cell-sub">
+														ZR81</td>
+													<td>
+														Syngergy</td>
+													<td class="text-center prices-validity-cell">
+														15/05/2024 - 21/09/2024
+													</td>
+													<td class="text-right prices-val-negative">
+														-1,50
+													</td>
+													<td class="text-right prices-val-negative prices-amount-sub">
+														-0,75
+													</td>
+													<td class="text-center">
+													</td>
+												</tr>
+												<tr class="c22 prices-condition-row">
+													<td id="cat" class="text-center prices-type-cell-sub">
+														ZR91</td>
+													<td>
+														Logistical Rebate</td>
+													<td class="text-center prices-validity-cell">
+														18/07/2024 - 30/09/2024
+													</td>
+													<td class="text-right prices-val-negative">
+														-3,65
+													</td>
+													<td class="text-right prices-val-negative prices-amount-sub">
+														-1,82
+													</td>
+													<td class="text-center">
+													</td>
+												</tr>
+												<tr class="prices-row-inventory">
+													<td id="cat" class="text-center prices-type-cell font-weight-bold">
+														ZDPI</td>
+													<td class="prices-desc-main">
+														Inventory price</td>
+													<td class="text-center prices-validity-cell">
+														18/09/2024 - 28/03/2025
+													</td>
+													<td class="text-right prices-val-positive">
+													</td>
+													<td class="text-right prices-amount-main">
+														55,45
+													</td>
+													<td class="text-center">
+														<a href="#"
+															onclick="javascript:App.FVPrices.showMoreForPriceConditionType(33)"><i
+																id="expPsIcon33"
+																class="fas fa-solid fa-chevron-down prices-expand-icon"></i></a>
+													</td>
+												</tr>
+												<tr class="c33 prices-condition-row">
+													<td id="cat" class="text-center prices-type-cell-sub">
+														ZT25</td>
+													<td>
+														Fost+</td>
+													<td class="text-center prices-validity-cell">
+														09/01/2024 - 01/03/2025
+													</td>
+													<td class="text-right prices-val-positive">
+													</td>
+													<td class="text-right prices-val-positive prices-amount-sub">
+														2,25
+													</td>
+													<td class="text-center">
+													</td>
+												</tr>
+												<tr class="c33 prices-condition-row">
+													<td id="cat" class="text-center prices-type-cell-sub">
+														ZT23</td>
+													<td>
+														Recupel</td>
+													<td class="text-center prices-validity-cell">
+														08/02/2024 - 14/08/2024
+													</td>
+													<td class="text-right prices-val-positive">
+													</td>
+													<td class="text-right prices-val-positive prices-amount-sub">
+														1,10
+													</td>
+													<td class="text-center">
+													</td>
+												</tr>
+												<tr class="prices-row-cost">
+													<td id="cat" class="text-center prices-type-cell font-weight-bold">
+														ZDPR</td>
+													<td class="prices-desc-main">
+														Cost price</td>
+													<td class="text-center prices-validity-cell">
+														05/08/2024 - 21/12/2024
+													</td>
+													<td class="text-right prices-val-positive">
+													</td>
+													<td class="text-right prices-amount-main">
+														58,80
+													</td>
+													<td class="text-center">
+													</td>
+												</tr>
+											</tbody>
+										</table>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</section>
+	</div>
+</div>
+<!-- End - Subpanel - Price structure -->

@@ -41,27 +41,48 @@
             $("[data-date='1722729600000']").addClass("hdate");
         },
         /**
-         * Initializes the DataTable for the Sales prices details table.
+         * Initializes the DataTables for the Sales prices details tables (EA and CV carousel items).
          * Handles table initialization, DOM manipulation, and DataTable configuration.
          */
         datatablePSalesInit: function () {
-            $('#datatable-psales').dataTable({
-                dom: '<"row"<"col-lg-6"l><"col-lg-6"f>><"table-responsive"t>p'
+            var salesTables = [
+                {
+                    tableId: '#datatable-psales',
+                    lengthId: '#datatable-psales_length',
+                    filterId: '#datatable-psales_filter',
+                    searchDivId: '#searchSalesDiv',
+                    colPrefix: '#psales_'
+                },
+                {
+                    tableId: '#datatable-psales-2',
+                    lengthId: '#datatable-psales-2_length',
+                    filterId: '#datatable-psales-2_filter',
+                    searchDivId: '#searchSalesDiv2',
+                    colPrefix: '#psales2_'
+                }
+            ];
+
+            salesTables.forEach(function (cfg) {
+                if (!$(cfg.tableId).length) {
+                    return;
+                }
+
+                $(cfg.tableId).dataTable({
+                    dom: '<"row"<"col-lg-6"l><"col-lg-6"f>><"table-responsive"t>p'
+                });
+
+                $(cfg.lengthId).parent().remove();
+                var element = $(cfg.filterId).detach();
+                $(cfg.searchDivId).append(element);
+
+                $(cfg.colPrefix + "t1").css("width", "10%");
+                $(cfg.colPrefix + "t2").css("width", "40%");
+                $(cfg.colPrefix + "t3").css("width", "10%");
+                $(cfg.colPrefix + "t3_1").css("width", "10%");
+                $(cfg.colPrefix + "t4").css("width", "10%");
+                $(cfg.colPrefix + "t5").css("width", "10%");
+                $(cfg.colPrefix + "t6").css("width", "10%");
             });
-
-            $("#datatable-psales_length").parent().remove();
-            //		$("#datatable-psales_filter").parent().remove();
-            var element = $('#datatable-psales_filter').detach();
-            $('#searchSalesDiv').append(element);
-
-
-            $("#psales_t1").css("width", "12%")
-            $("#psales_t2").css("width", "30%")
-            $("#psales_t3").css("width", "11%")
-            $("#psales_t3_1").css("width", "11%")
-            $("#psales_t4").css("width", "11%")
-            $("#psales_t5").css("width", "11%")
-            $("#psales_t6").css("width", "11%")
         },
         /**
          * Initializes the DataTable for the Sales prices history table.
@@ -114,13 +135,13 @@
          */
         switchSalesPriceDateInput: function () {
             $("#selSalesPriceHistoryRange").hide();
-            $("#selSalesPriceHistoryDates").show();
+            $("#selSalesPriceHistoryDates").css("display", "flex");
         },
         /**
          * Switches the sales price history input from dates to range.
          */
         switchToSalesPriceRange: function () {
-            $("#selSalesPriceHistoryRange").show();
+            $("#selSalesPriceHistoryRange").css("display", "flex");
             $("#selSalesPriceHistoryDates").hide();
         },
         /**
@@ -128,7 +149,11 @@
          * Displays the sales price history details with a smooth animation.
          */
         showSalesPriceHistory: function () {
-            $(".h_details").show(500);
+            var $rowDetails = $(".row.h_details");
+            if (!$rowDetails.is(":visible")) {
+                $rowDetails.css("display", "flex").hide().fadeIn(500);
+            }
+            $("footer.h_details").fadeIn(500);
         },
         /**
          * Show banner input element on table below

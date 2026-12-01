@@ -1,1502 +1,1667 @@
-						<!-- Start - Panel - Prices -->
-						<div id="pPrices" class="tab-pane scrollable main-panel" data-plugin-scrollable>
-							<div class="scrollable-content">
-								<!-- Start - Subpanel - Search criteria -->
-								<div id="section1" class="row">
-									<div class="col-lg-12">
-										<section class="card card-transparent mb-4">
-											<header class="card-header">
-												<div class="card-actions">
-													<a href="#" class="card-action card-action-toggle"
-														data-card-toggle></a>
-												</div>
-
-												<h2 class="card-title">Search criteria</h2>
-												<p class="card-subtitle">Price structure and Sales prices below will
-													adapt to the filters on this panel</p>
-											</header>
-											<div class="card-body">
-												<div class="form-group row"
-													style="background: mintcream;padding: 20px;">
-													<label
-														class="col-lg-1 offset-lg-1 control-label text-lg-right pt-2">Date:
-													</label>
-													<div class="col-lg-3">
-														<div class="input-group">
-															<span class="input-group-prepend">
-																<span class="input-group-text">
-																	<i class="fas fa-calendar-alt"></i>
-																</span>
-															</span>
-															<input type="text" style="text-align: center;"
-																data-plugin-datepicker
-																data-plugin-options='{ "startDate": "12/07/2024","format": "dd/mm/yyyy", "todayBtn": true, "todayHighlight": true, "weekStart":1,"orientation":"bottom"  }'
-																class="form-control" value="12/07/2024">
-															<span class="input-group-append">
-																<a href="#modal_pdate"
-																	class="btn-tertiary modal-with-zoom-anim ws-normal"
-																	style="width: 40px;text-align:center;opacity: 0.7;"><i
-																		class="fas fa-search"
-																		style="margin-top: 12px;"></i></a>
-															</span>
-														</div>
-													</div>
-													<label class="col-lg-2 control-label text-lg-right pt-2">Country:
-													</label>
-													<select class="col-lg-3 form-control mb-3 cust-select">
-														<option value="BE" selected>Belgium</option>
-														<option value="LU">Luxembourg</option>
-													</select>
-												</div>
-											</div>
-										</section>
-									</div>
-								</div>
-								<!-- End - Subpanel - Search criteria -->
-								<!-- Start - Subpanel - Price structure -->
-								<div id="section2" class="row" style="margin-top: 50px;">
-									<div class="col-lg-12">
-										<section class="card card-transparent mb-4">
-											<header class="card-header">
-												<div class="card-actions">
-													<a href="#" class="card-action card-action-toggle"
-														data-card-toggle></a>
-												</div>
-
-												<h2 class="card-title">Price structure</h2>
-												<p class="card-subtitle">For <code>Belgium</code> and on
-													<code>12/07/2024</code>. Amounts are in <code>Euros (EUR)</code> and
-													per <code>EA/Kg</code>
-												</p>
-											</header>
-											<div class="card-body">
-												<div class="row">
-													<div class="col-lg-11">
-														<div class="owl-carousel owl-theme" data-plugin-carousel
-															data-plugin-options='{ "dots": false, "nav": true, "items": 1 }'>
-															<div class="item">
-																<div class="row">
-																	<div class="col-lg-12" style="text-align: center;">
-																		<div class="row">
-																			<div class="col-lg-12"
-																				style="text-align: center;">
-																				<span
-																					class="badge badge-info sBadge-nm">0050013489
-																					- Coca-Cola Company</span>
-																			</div>
-																			<div class="col-lg-1 offset-lg-5"
-																				style="text-align: center;padding: 5px;">
-																				<div class="checkbox-custom checkbox-default"
-																					style="margin-bottom: 0;margin-left: 40px;">
-																					<input type="checkbox" checked
-																						id="checkboxReg2">
-																					<label
-																						for="checkboxReg2">Regular</label>
-																				</div>
-																			</div>
-																		</div>
-																	</div>
-																</div>
-																<div class="row">
-																	<div class="col-lg-10 offset-lg-1">
-																		<table
-																			class="table table-responsive-md table-hover mb-3"
-																			style="margin-top: 30px;">
-																			<thead>
-																				<tr>
-																					<th
-																						style="text-align: center;width: 10%;">
-																						Type</th>
-																					<th style="width: 25%;">Description
-																					</th>
-																					<th
-																						style="text-align: center;width: 20%;">
-																						Validity</th>
-																					<th
-																						style="text-align: right;width: 10%;">
-																						%</th>
-																					<th
-																						style="text-align: right;width: 15%;">
-																						Amount</th>
-																					<th
-																						style="text-align: center;width: 10%;">
-																					</th>
-																				</tr>
-																			</thead>
-																			<tbody id="tableBody">
-																				<tr style="background: lightyellow;">
-																					<td id="cat"
-																						style="text-align: center; width: 1px;vertical-align: middle;font-weight: bold;">
-																						PB00</td>
-																					<td
-																						style="vertical-align: middle;font-size: larger;">
-																						Gross price</td>
-																					<td
-																						style="text-align: center;vertical-align: middle;color: darkgray">
-																						15/02/2024 - 07/05/2024
-																					</td>
-																					<td
-																						style="text-align: right;vertical-align: middle;color: darkgreen;">
-
-																					</td>
-																					<td
-																						style="text-align: right;vertical-align: middle;color: darkslategray;font-size: x-large;">
-																						50,00
-																					</td>
-																					<td
-																						style="text-align: center;vertical-align: middle;">
-																						<a href="#"
-																							onclick="javascript:App.FVPrices.showMoreForPriceConditionType(1)"><i
-																								id="expPsIcon1"
-																								class="fas fa-solid fa-chevron-down"
-																								style="font-size: large;color: darkgreen;"></i></a>
-																					</td>
-																				</tr>
-																				<tr class="c1" style="display: none;">
-																					<td id="cat"
-																						style="text-align: center; width: 1px;vertical-align: middle;font-weight: 600;">
-																						ZD01</td>
-																					<td style="vertical-align: middle;">
-																						General Discount</td>
-																					<td
-																						style="text-align: center;vertical-align: middle;color: darkgray">
-																						12/03/2024 - 18/07/2024
-																					</td>
-																					<td
-																						style="text-align: right;vertical-align: middle;color: darkred;">
-																						-12,25
-																					</td>
-																					<td
-																						style="text-align: right;vertical-align: middle;color: darkred;font-size: large;">
-																						-6,13
-																					</td>
-																					<td
-																						style="text-align: center;vertical-align: middle;">
-																					</td>
-																				</tr>
-																				<tr class="c1" style="display: none;">
-																					<td id="cat"
-																						style="text-align: center; width: 1px;vertical-align: middle;font-weight: 600;">
-																						ZD15</td>
-																					<td style="vertical-align: middle;">
-																						Synergy</td>
-																					<td
-																						style="text-align: center;vertical-align: middle;color: darkgray">
-																						12/03/2024 - 18/07/2024
-																					</td>
-																					<td
-																						style="text-align: right;vertical-align: middle;color: darkred;">
-																						-7,00
-																					</td>
-																					<td
-																						style="text-align: right;vertical-align: middle;color: darkred;font-size: large;">
-																						-3,50
-																					</td>
-																					<td
-																						style="text-align: center;vertical-align: middle;">
-																					</td>
-																				</tr>
-																				<tr class="c1" style="display: none;">
-																					<td id="cat"
-																						style="text-align: center; width: 1px;vertical-align: middle;font-weight: 600;">
-																						ZC18</td>
-																					<td style="vertical-align: middle;">
-																						Transport</td>
-																					<td
-																						style="text-align: center;vertical-align: middle;color: darkgray">
-																						21/07/2024 - 19/11/2024
-																					</td>
-																					<td
-																						style="text-align: right;vertical-align: middle;color: darkgreen;">
-																					</td>
-																					<td
-																						style="text-align: right;vertical-align: middle;color: darkgreen;font-size: large;">
-																						2,25
-																					</td>
-																					<td
-																						style="text-align: center;vertical-align: middle;">
-																					</td>
-																				</tr>
-																				<tr class="c1" style="display: none;">
-																					<td id="cat"
-																						style="text-align: center; width: 1px;vertical-align: middle;font-weight: 600;">
-																						ZC16</td>
-																					<td style="vertical-align: middle;">
-																						Industrial</td>
-																					<td
-																						style="text-align: center;vertical-align: middle;color: darkgray">
-																						21/07/2024 - 19/11/2024
-																					</td>
-																					<td
-																						style="text-align: right;vertical-align: middle;color: darkgreen;">
-																					</td>
-																					<td
-																						style="text-align: right;vertical-align: middle;color: darkgreen;font-size: large;">
-																						5,85
-																					</td>
-																					<td
-																						style="text-align: center;vertical-align: middle;">
-																					</td>
-																				</tr>
-																				<tr class="c1" style="display: none;">
-																					<td id="cat"
-																						style="text-align: center; width: 1px;vertical-align: middle;font-weight: 600;">
-																						ZT24</td>
-																					<td style="vertical-align: middle;">
-																						Bebat</td>
-																					<td
-																						style="text-align: center;vertical-align: middle;color: darkgray">
-																						01/03/2024 - 20/12/2024
-																					</td>
-																					<td
-																						style="text-align: right;vertical-align: middle;color: darkgreen;">
-																					</td>
-																					<td
-																						style="text-align: right;vertical-align: middle;color: darkgreen;font-size: large;">
-																						4,25
-																					</td>
-																					<td
-																						style="text-align: center;vertical-align: middle;">
-																					</td>
-																				</tr>
-																				<tr class="c1" style="display: none;">
-																					<td id="cat"
-																						style="text-align: center; width: 1px;vertical-align: middle;font-weight: 600;">
-																						ZT25</td>
-																					<td style="vertical-align: middle;">
-																						Fairtrade</td>
-																					<td
-																						style="text-align: center;vertical-align: middle;color: darkgray">
-																						21/07/2024 - 19/11/2024
-																					</td>
-																					<td
-																						style="text-align: right;vertical-align: middle;color: darkgreen;">
-																					</td>
-																					<td
-																						style="text-align: right;vertical-align: middle;color: darkgreen;font-size: large;">
-																						7,23
-																					</td>
-																					<td
-																						style="text-align: center;vertical-align: middle;">
-																					</td>
-																				</tr>
-																				<tr class="c1" style="display: none;">
-																					<td id="cat"
-																						style="text-align: center; width: 1px;vertical-align: middle;font-weight: 600;">
-																						ZT30</td>
-																					<td style="vertical-align: middle;">
-																						Compensation tax value</td>
-																					<td
-																						style="text-align: center;vertical-align: middle;color: darkgray">
-																						08/05/2024 - 15/09/2024
-																					</td>
-																					<td
-																						style="text-align: right;vertical-align: middle;color: darkred;">
-																					</td>
-																					<td
-																						style="text-align: right;vertical-align: middle;color: darkred;font-size: large;">
-																						-12,85
-																					</td>
-																					<td
-																						style="text-align: center;vertical-align: middle;">
-																					</td>
-																				</tr>
-																				<tr style="background: linen;">
-																					<td id="cat"
-																						style="text-align: center; width: 1px;vertical-align: middle;font-weight: bold;">
-																						ZPAF</td>
-																					<td
-																						style="vertical-align: middle;font-size: larger;">
-																						Purchase price on invoice</td>
-																					<td
-																						style="text-align: center;vertical-align: middle;color: darkgray">
-																						17/09/2024 - 07/12/2024
-																					</td>
-																					<td
-																						style="text-align: right;vertical-align: middle;color: darkgreen;">
-
-																					</td>
-																					<td
-																						style="text-align: right;vertical-align: middle;color: darkslategray;font-size: x-large;">
-																						47,10
-																					</td>
-																					<td
-																						style="text-align: center;vertical-align: middle;">
-																						<a href="#"
-																							onclick="javascript:App.FVPrices.showMoreForPriceConditionType(2)"><i
-																								id="expPsIcon2"
-																								class="fas fa-solid fa-chevron-down"
-																								style="font-size: large;color: darkgreen;"></i></a>
-																					</td>
-																				</tr>
-																				<tr class="c2" style="display: none;">
-																					<td id="cat"
-																						style="text-align: center; width: 1px;vertical-align: middle;font-weight: 600;">
-																						ZR41</td>
-																					<td style="vertical-align: middle;">
-																						General Rebate</td>
-																					<td
-																						style="text-align: center;vertical-align: middle;color: darkgray">
-																						15/05/2024 - 21/09/2024
-																					</td>
-																					<td
-																						style="text-align: right;vertical-align: middle;color: darkred;">
-																						-13,55
-																					</td>
-																					<td
-																						style="text-align: right;vertical-align: middle;color: darkred;font-size: large;">
-																						-6,78
-																					</td>
-																					<td
-																						style="text-align: center;vertical-align: middle;">
-																					</td>
-																				</tr>
-																				<tr class="c2" style="display: none;">
-																					<td id="cat"
-																						style="text-align: center; width: 1px;vertical-align: middle;font-weight: 600;">
-																						ZR42</td>
-																					<td style="vertical-align: middle;">
-																						Commercial Coop</td>
-																					<td
-																						style="text-align: center;vertical-align: middle;color: darkgray">
-																						18/07/2024 - 30/09/2024
-																					</td>
-																					<td
-																						style="text-align: right;vertical-align: middle;color: darkred;">
-																						-4,20
-																					</td>
-																					<td
-																						style="text-align: right;vertical-align: middle;color: darkred;font-size: large;">
-																						-2,10
-																					</td>
-																					<td
-																						style="text-align: center;vertical-align: middle;">
-																					</td>
-																				</tr>
-																				<tr class="c2" style="display: none;">
-																					<td id="cat"
-																						style="text-align: center; width: 1px;vertical-align: middle;font-weight: 600;">
-																						ZC18</td>
-																					<td style="vertical-align: middle;">
-																						Transport</td>
-																					<td
-																						style="text-align: center;vertical-align: middle;color: darkgray">
-																						05/10/2024 - 01/03/2025
-																					</td>
-																					<td
-																						style="text-align: right;vertical-align: middle;color: darkgreen;">
-																					</td>
-																					<td
-																						style="text-align: right;vertical-align: middle;color: darkgreen;font-size: large;">
-																						3,25
-																					</td>
-																					<td
-																						style="text-align: center;vertical-align: middle;">
-																					</td>
-																				</tr>
-																				<tr style="background: aliceblue;">
-																					<td id="cat"
-																						style="text-align: center; width: 1px;vertical-align: middle;font-weight: bold;">
-																						ZDPI</td>
-																					<td
-																						style="vertical-align: middle;font-size: larger;">
-																						Inventory price</td>
-																					<td
-																						style="text-align: center;vertical-align: middle;color: darkgray">
-																						05/06/2024 - 28/09/2024
-																					</td>
-																					<td
-																						style="text-align: right;vertical-align: middle;color: darkgreen;">
-																					</td>
-																					<td
-																						style="text-align: right;vertical-align: middle;color: darkslategray;font-size: x-large;">
-																						41,48
-																					</td>
-																					<td
-																						style="text-align: center;vertical-align: middle;">
-																						<a href="#"
-																							onclick="javascript:App.FVPrices.showMoreForPriceConditionType(3)"><i
-																								id="expPsIcon3"
-																								class="fas fa-solid fa-chevron-down"
-																								style="font-size: large;color: darkgreen;"></i></a>
-																					</td>
-																				</tr>
-																				<tr class="c3" style="display: none;">
-																					<td id="cat"
-																						style="text-align: center; width: 1px;vertical-align: middle;font-weight: 600;">
-																						ZC18</td>
-																					<td style="vertical-align: middle;">
-																						Auvibel</td>
-																					<td
-																						style="text-align: center;vertical-align: middle;color: darkgray">
-																						09/01/2024 - 01/03/2025
-																					</td>
-																					<td
-																						style="text-align: right;vertical-align: middle;color: darkgreen;">
-																					</td>
-																					<td
-																						style="text-align: right;vertical-align: middle;color: darkgreen;font-size: large;">
-																						5,58
-																					</td>
-																					<td
-																						style="text-align: center;vertical-align: middle;">
-																					</td>
-																				</tr>
-																				<tr class="c3" style="display: none;">
-																					<td id="cat"
-																						style="text-align: center; width: 1px;vertical-align: middle;font-weight: 600;">
-																						ZT24</td>
-																					<td style="vertical-align: middle;">
-																						Bebat</td>
-																					<td
-																						style="text-align: center;vertical-align: middle;color: darkgray">
-																						08/02/2024 - 14/08/2024
-																					</td>
-																					<td
-																						style="text-align: right;vertical-align: middle;color: darkgreen;">
-																					</td>
-																					<td
-																						style="text-align: right;vertical-align: middle;color: darkgreen;font-size: large;">
-																						6,35
-																					</td>
-																					<td
-																						style="text-align: center;vertical-align: middle;">
-																					</td>
-																				</tr>
-																				<tr class="c3" style="display: none;">
-																					<td id="cat"
-																						style="text-align: center; width: 1px;vertical-align: middle;font-weight: 600;">
-																						ZT20</td>
-																					<td style="vertical-align: middle;">
-																						Ecotax</td>
-																					<td
-																						style="text-align: center;vertical-align: middle;color: darkgray">
-																						17/09/2024 - 23/12/2024
-																					</td>
-																					<td
-																						style="text-align: right;vertical-align: middle;color: darkgreen;">
-																					</td>
-																					<td
-																						style="text-align: right;vertical-align: middle;color: darkgreen;font-size: large;">
-																						7,50
-																					</td>
-																					<td
-																						style="text-align: center;vertical-align: middle;">
-																					</td>
-																				</tr>
-																				<tr style="background: ghostwhite;">
-																					<td id="cat"
-																						style="text-align: center; width: 1px;vertical-align: middle;font-weight: bold;">
-																						ZDPR</td>
-																					<td
-																						style="vertical-align: middle;font-size: larger;">
-																						Cost price</td>
-																					<td
-																						style="text-align: center;vertical-align: middle;color: darkgray">
-																						18/04/2024 - 13/12/2024
-																					</td>
-																					<td
-																						style="text-align: right;vertical-align: middle;color: darkgreen;">
-																					</td>
-																					<td
-																						style="text-align: right;vertical-align: middle;color: darkslategray;font-size: x-large;">
-																						60,91
-																					</td>
-																					<td
-																						style="text-align: center;vertical-align: middle;">
-																					</td>
-																				</tr>
-																			</tbody>
-																		</table>
-																	</div>
-																</div>
-
-															</div>
-															<div class="item">
-																<div class="row">
-																	<div class="col-lg-12" style="text-align: center;">
-																		<div class="row">
-																			<div class="col-lg-12"
-																				style="text-align: center;">
-																				<span
-																					class="badge badge-info sBadge-nm">0010002878
-																					- UNILEVER BELGUIM</span>
-																			</div>
-																			<div class="col-lg-1 offset-lg-5"
-																				style="text-align: center;padding: 5px;">
-																				<div class="checkbox-custom checkbox-default"
-																					style="margin-bottom: 0;margin-left: 40px;">
-																					<input type="checkbox"
-																						id="checkboxReg2">
-																					<label
-																						for="checkboxReg2">Regular</label>
-																				</div>
-																			</div>
-																		</div>
-																	</div>
-																</div>
-																<div class="row">
-																	<div class="col-lg-10 offset-lg-1">
-																		<table
-																			class="table table-responsive-md table-hover mb-3"
-																			style="margin-top: 30px;">
-																			<thead>
-																				<tr>
-																					<th
-																						style="text-align: center;width: 10%;">
-																						Type</th>
-																					<th style="width: 25%;">Description
-																					</th>
-																					<th
-																						style="text-align: center;width: 20%;">
-																						Validity</th>
-																					<th
-																						style="text-align: right;width: 10%;">
-																						%</th>
-																					<th
-																						style="text-align: right;width: 15%;">
-																						Amount</th>
-																					<th
-																						style="text-align: center;width: 10%;">
-																					</th>
-																				</tr>
-																			</thead>
-																			<tbody id="tableBody">
-																				<tr style="background: lightyellow;">
-																					<td id="cat"
-																						style="text-align: center; width: 1px;vertical-align: middle;font-weight: bold;">
-																						PB00</td>
-																					<td
-																						style="vertical-align: middle;font-size: larger;">
-																						Gross price</td>
-																					<td
-																						style="text-align: center;vertical-align: middle;color: darkgray">
-																						12/08/2024 - 15/12/2024
-																					</td>
-																					<td
-																						style="text-align: right;vertical-align: middle;color: darkgreen;">
-
-																					</td>
-																					<td
-																						style="text-align: right;vertical-align: middle;color: darkslategray;font-size: x-large;">
-																						50,00
-																					</td>
-																					<td
-																						style="text-align: center;vertical-align: middle;">
-																						<a href="#"
-																							onclick="javascript:App.FVPrices.showMoreForPriceConditionType(11)"><i
-																								id="expPsIcon11"
-																								class="fas fa-solid fa-chevron-down"
-																								style="font-size: large;color: darkgreen;"></i></a>
-																					</td>
-																				</tr>
-																				<tr class="c11" style="display: none;">
-																					<td id="cat"
-																						style="text-align: center; width: 1px;vertical-align: middle;font-weight: 600;">
-																						ZD12</td>
-																					<td style="vertical-align: middle;">
-																						Introduction</td>
-																					<td
-																						style="text-align: center;vertical-align: middle;color: darkgray">
-																						12/03/2024 - 18/07/2024
-																					</td>
-																					<td
-																						style="text-align: right;vertical-align: middle;color: darkred;">
-																						-10,00
-																					</td>
-																					<td
-																						style="text-align: right;vertical-align: middle;color: darkred;font-size: large;">
-																						-5,00
-																					</td>
-																					<td
-																						style="text-align: center;vertical-align: middle;">
-																					</td>
-																				</tr>
-																				<tr class="c11" style="display: none;">
-																					<td id="cat"
-																						style="text-align: center; width: 1px;vertical-align: middle;font-weight: 600;">
-																						ZC13</td>
-																					<td style="vertical-align: middle;">
-																						Others</td>
-																					<td
-																						style="text-align: center;vertical-align: middle;color: darkgray">
-																						21/07/2024 - 19/11/2024
-																					</td>
-																					<td
-																						style="text-align: right;vertical-align: middle;color: darkgreen;">
-																					</td>
-																					<td
-																						style="text-align: right;vertical-align: middle;color: darkgreen;font-size: large;">
-																						2,55
-																					</td>
-																					<td
-																						style="text-align: center;vertical-align: middle;">
-																					</td>
-																				</tr>
-																				<tr class="c11" style="display: none;">
-																					<td id="cat"
-																						style="text-align: center; width: 1px;vertical-align: middle;font-weight: 600;">
-																						ZT29</td>
-																					<td style="vertical-align: middle;">
-																						Excise</td>
-																					<td
-																						style="text-align: center;vertical-align: middle;color: darkgray">
-																						21/07/2024 - 19/11/2024
-																					</td>
-																					<td
-																						style="text-align: right;vertical-align: middle;color: darkgreen;">
-																					</td>
-																					<td
-																						style="text-align: right;vertical-align: middle;color: darkgreen;font-size: large;">
-																						4,30
-																					</td>
-																					<td
-																						style="text-align: center;vertical-align: middle;">
-																					</td>
-																				</tr>
-																				<tr class="c11" style="display: none;">
-																					<td id="cat"
-																						style="text-align: center; width: 1px;vertical-align: middle;font-weight: 600;">
-																						ZT23</td>
-																					<td style="vertical-align: middle;">
-																						Recupel</td>
-																					<td
-																						style="text-align: center;vertical-align: middle;color: darkgray">
-																						01/03/2024 - 20/12/2024
-																					</td>
-																					<td
-																						style="text-align: right;vertical-align: middle;color: darkgreen;">
-																					</td>
-																					<td
-																						style="text-align: right;vertical-align: middle;color: darkgreen;font-size: large;">
-																						6,18
-																					</td>
-																					<td
-																						style="text-align: center;vertical-align: middle;">
-																					</td>
-																				</tr>
-																				<tr style="background: linen;">
-																					<td id="cat"
-																						style="text-align: center; width: 1px;vertical-align: middle;font-weight: bold;">
-																						ZPAF</td>
-																					<td
-																						style="vertical-align: middle;font-size: larger;">
-																						Purchase price on invoice</td>
-																					<td
-																						style="text-align: center;vertical-align: middle;color: darkgray">
-																						15/03/2024 - 18/07/2024
-																					</td>
-																					<td
-																						style="text-align: right;vertical-align: middle;color: darkgreen;">
-
-																					</td>
-																					<td
-																						style="text-align: right;vertical-align: middle;color: darkslategray;font-size: x-large;">
-																						58,03
-																					</td>
-																					<td
-																						style="text-align: center;vertical-align: middle;">
-																						<a href="#"
-																							onclick="javascript:App.FVPrices.showMoreForPriceConditionType(22)"><i
-																								id="expPsIcon22"
-																								class="fas fa-solid fa-chevron-down"
-																								style="font-size: large;color: darkgreen;"></i></a>
-																					</td>
-																				</tr>
-																				<tr class="c22" style="display: none;">
-																					<td id="cat"
-																						style="text-align: center; width: 1px;vertical-align: middle;font-weight: 600;">
-																						ZR81</td>
-																					<td style="vertical-align: middle;">
-																						Syngergy</td>
-																					<td
-																						style="text-align: center;vertical-align: middle;color: darkgray">
-																						15/05/2024 - 21/09/2024
-																					</td>
-																					<td
-																						style="text-align: right;vertical-align: middle;color: darkred;">
-																						-1,50
-																					</td>
-																					<td
-																						style="text-align: right;vertical-align: middle;color: darkred;font-size: large;">
-																						-0,75
-																					</td>
-																					<td
-																						style="text-align: center;vertical-align: middle;">
-																					</td>
-																				</tr>
-																				<tr class="c22" style="display: none;">
-																					<td id="cat"
-																						style="text-align: center; width: 1px;vertical-align: middle;font-weight: 600;">
-																						ZR91</td>
-																					<td style="vertical-align: middle;">
-																						Logistical Rebate</td>
-																					<td
-																						style="text-align: center;vertical-align: middle;color: darkgray">
-																						18/07/2024 - 30/09/2024
-																					</td>
-																					<td
-																						style="text-align: right;vertical-align: middle;color: darkred;">
-																						-3,65
-																					</td>
-																					<td
-																						style="text-align: right;vertical-align: middle;color: darkred;font-size: large;">
-																						-1,82
-																					</td>
-																					<td
-																						style="text-align: center;vertical-align: middle;">
-																					</td>
-																				</tr>
-																				<tr style="background: aliceblue;">
-																					<td id="cat"
-																						style="text-align: center; width: 1px;vertical-align: middle;font-weight: bold;">
-																						ZDPI</td>
-																					<td
-																						style="vertical-align: middle;font-size: larger;">
-																						Inventory price</td>
-																					<td
-																						style="text-align: center;vertical-align: middle;color: darkgray">
-																						18/09/2024 - 28/03/2025
-																					</td>
-																					<td
-																						style="text-align: right;vertical-align: middle;color: darkgreen;">
-																					</td>
-																					<td
-																						style="text-align: right;vertical-align: middle;color: darkslategray;font-size: x-large;">
-																						55,45
-																					</td>
-																					<td
-																						style="text-align: center;vertical-align: middle;">
-																						<a href="#"
-																							onclick="javascript:App.FVPrices.showMoreForPriceConditionType(33)"><i
-																								id="expPsIcon33"
-																								class="fas fa-solid fa-chevron-down"
-																								style="font-size: large;color: darkgreen;"></i></a>
-																					</td>
-																				</tr>
-																				<tr class="c33" style="display: none;">
-																					<td id="cat"
-																						style="text-align: center; width: 1px;vertical-align: middle;font-weight: 600;">
-																						ZT25</td>
-																					<td style="vertical-align: middle;">
-																						Fost+</td>
-																					<td
-																						style="text-align: center;vertical-align: middle;color: darkgray">
-																						09/01/2024 - 01/03/2025
-																					</td>
-																					<td
-																						style="text-align: right;vertical-align: middle;color: darkgreen;">
-																					</td>
-																					<td
-																						style="text-align: right;vertical-align: middle;color: darkgreen;font-size: large;">
-																						2,25
-																					</td>
-																					<td
-																						style="text-align: center;vertical-align: middle;">
-																					</td>
-																				</tr>
-																				<tr class="c33" style="display: none;">
-																					<td id="cat"
-																						style="text-align: center; width: 1px;vertical-align: middle;font-weight: 600;">
-																						ZT23</td>
-																					<td style="vertical-align: middle;">
-																						Recupel</td>
-																					<td
-																						style="text-align: center;vertical-align: middle;color: darkgray">
-																						08/02/2024 - 14/08/2024
-																					</td>
-																					<td
-																						style="text-align: right;vertical-align: middle;color: darkgreen;">
-																					</td>
-																					<td
-																						style="text-align: right;vertical-align: middle;color: darkgreen;font-size: large;">
-																						1,10
-																					</td>
-																					<td
-																						style="text-align: center;vertical-align: middle;">
-																					</td>
-																				</tr>
-																				<tr style="background: ghostwhite;">
-																					<td id="cat"
-																						style="text-align: center; width: 1px;vertical-align: middle;font-weight: bold;">
-																						ZDPR</td>
-																					<td
-																						style="vertical-align: middle;font-size: larger;">
-																						Cost price</td>
-																					<td
-																						style="text-align: center;vertical-align: middle;color: darkgray">
-																						05/08/2024 - 21/12/2024
-																					</td>
-																					<td
-																						style="text-align: right;vertical-align: middle;color: darkgreen;">
-																					</td>
-																					<td
-																						style="text-align: right;vertical-align: middle;color: darkslategray;font-size: x-large;">
-																						58,80
-																					</td>
-																					<td
-																						style="text-align: center;vertical-align: middle;">
-																					</td>
-																				</tr>
-																			</tbody>
-																		</table>
-																	</div>
-																</div>
-															</div>
-														</div>
-													</div>
-												</div>
-											</div>
-										</section>
-									</div>
-								</div>
-								<!-- End - Subpanel - Price structure -->
-								<!-- Start - Subpanel - Sales prices -->
-								<div id="section3" class="row" style="margin-top: 50px;">
-									<div class="col-lg-12">
-										<section class="card card-transparent mb-4">
-											<header class="card-header">
-												<div class="card-actions">
-													<a href="#" class="card-action card-action-toggle"
-														data-card-toggle></a>
-												</div>
-
-												<h2 class="card-title">Sales prices</h2>
-												<p class="card-subtitle">For <code>Belgium</code> and on
-													<code>12/07/2024</code>. Prices are in <code>Euros (EUR)</code>
-													(without VAT) and related to <code>EA</code>. Click to&nbsp;&nbsp;<a
-														href="#modal_phistory"
-														class="mb-1 mt-1 mr-1 modal-with-zoom-anim ws-normal">see
-														history</a>
-												</p>
-											</header>
-											<div class="card-body">
-												<div class="row" style="margin-bottom: 20px;">
-													<div class="col-lg-3 offset-lg-1">
-														<label class="col-form-label" for="formGroupExampleInput"
-															style="padding-top: 15px;">PR / Purchase price ZDPR:<span
-																style="color: darkgreen;font-size: larger;margin-left:15px">€
-																17,2585</span></label>
-													</div>
-													<div id="searchSalesDiv" class="col-lg-6 text-right">
-
-													</div>
-													<!-- <div class="col-lg-2 text-right">
-														<select class="form-control" multiple="multiple" data-plugin-multiselect data-plugin-options='{ "maxHeight": 200, "includeApp.FVAssortment.selectAllOption": true, "App.FVAssortment.selectAll": true }' id="visTarif" onchange="javascript:showTarif()">
-															<option value="03">03 - Supermarket</option>
-															<option value="04">04 - SM Schmiede</option>
-															<option value="05">05 - T05 Proxy Highly</option>
-															<option value="06">06 - Red Market</option>																
-														</select>
-													</div> -->
-												</div>
-												<div class="row">
-													<div class="col-lg-9 offset-lg-1">
-														<table class="table table-responsive-md table-hover mb-3"
-															id="datatable-psales">
-															<thead>
-																<tr>
-																	<th id="psales_t1"
-																		style="text-align: center;width: 12%!important;vertical-align: middle;">
-																		Tarif</th>
-																	<th id="psales_t2"
-																		style="width: 33%;vertical-align: middle;">Price
-																		list</th>
-																	<th id="psales_t3"
-																		style="text-align: center;vertical-align: middle;width: 11%;">
-																		Sales price <code>PV</code> </th>
-																	<th id="psales_t3_1"
-																		style="text-align: center;vertical-align: middle;width: 11%;">
-																		Wholesale price <code>PG</code></th>
-																	<th id="psales_t4"
-																		style="text-align: center;vertical-align: middle;width: 10%;">
-																		Markup <code>%</code></th>
-																	<th id="psales_t5"
-																		style="text-align: center;vertical-align: middle;width: 10%;">
-																		TAM <code>%</code></th>
-																	<th id="psales_t6"
-																		style="text-align: center;vertical-align: middle;width: 10%;">
-																		TMOP <code>%</code></th>
-																</tr>
-															</thead>
-															<tbody id="tableBody">
-																<tr id="rowt03">
-																	<td id="cat"
-																		style="text-align: center; width: 1px;background-color: lightyellow;vertical-align: middle;font-weight: bold;">
-																		03
-																		<p
-																			style="font-size: x-small;line-height: 15px;margin-bottom: 0;">
-																			Supermarket</p>
-																	</td>
-																	<td style="vertical-align: middle;">
-																		<div id="sapId" class="title-header">BS10-01-B1
-																			<span class="badge badge-warning">PV</span>
-																		</div>
-																		<div id="mainTitle">Belgium supermarket</div>
-																		<div id="sapId" class="title-header"
-																			style="margin-top: 15px;">BS90-01-B1 <span
-																				class="badge badge-success">PG</span>
-																		</div>
-																		<div id="mainTitle">Other description here</div>
-																	</td>
-																	<td
-																		style="text-align: center;vertical-align: middle;color: grey;font-size: larger;">
-																		15,9521
-																	</td>
-																	<td
-																		style="text-align: center;vertical-align: middle;color: grey;font-size: larger;">
-																		12,2524
-																	</td>
-																	<td
-																		style="text-align: center;vertical-align: middle;font-size:large;color: darkgreen;">
-																		3,00
-																	</td>
-																	<td
-																		style="text-align: center;vertical-align: middle;font-size:large;color: darkred;">
-																		-40,15
-																	</td>
-																	<td
-																		style="text-align: center;vertical-align: middle;font-size:large;color: darkgreen;">
-																		30,25
-																	</td>
-																</tr>
-																<tr id="rowt04">
-																	<td id="cat"
-																		style="text-align: center; width: 1px;background-color: lightyellow;vertical-align: middle;font-weight: bold;">
-																		04
-																		<p
-																			style="font-size: x-small;line-height: 15px;margin-bottom: 0;">
-																			SM Schmiede</p>
-																	</td>
-																	<td style="vertical-align: middle;">
-																		<div id="sapId" class="title-header">BS50-02-B5
-																			<span
-																				class="badge badge-warning">PV</span><span
-																				class="badge badge-success">PG</span>
-																		</div>
-																		<div id="mainTitle">Other price list type</div>
-																	</td>
-																	<td
-																		style="text-align: center;vertical-align: middle;color: grey;font-size: larger;">
-																		12,8012
-																	</td>
-																	<td
-																		style="text-align: center;vertical-align: middle;color: grey;font-size: larger;">
-																		7,5554
-																	</td>
-																	<td
-																		style="text-align: center;vertical-align: middle;font-size:large;color: darkgreen;">
-																		15,20
-																	</td>
-																	<td
-																		style="text-align: center;vertical-align: middle;font-size:large;color: darkgreen;">
-																		6,85
-																	</td>
-																	<td
-																		style="text-align: center;vertical-align: middle;font-size:large;color: darkred;">
-																		-2,25
-																	</td>
-																</tr>
-																<tr id="rowt05">
-																	<td id="cat"
-																		style="text-align: center; width: 1px;background-color: lightyellow;vertical-align: middle;font-weight: bold;">
-																		05
-																		<p
-																			style="font-size: x-small;line-height: 15px;margin-bottom: 0;">
-																			T05 Proxy Highly</p>
-																	</td>
-																	<td style="vertical-align: middle;">
-																		<div id="sapId" class="title-header">BS30-04-B8
-																			<span
-																				class="badge badge-warning">PV</span><span
-																				class="badge badge-success">PG</span>
-																		</div>
-																		<div id="mainTitle">Another one with longer
-																			description</div>
-																	</td>
-																	<td
-																		style="text-align: center;vertical-align: middle;color: grey;font-size: larger;">
-																		105,2021
-																	</td>
-																	<td
-																		style="text-align: center;vertical-align: middle;color: grey;font-size: larger;">
-																		215,2598
-																	</td>
-																	<td
-																		style="text-align: center;vertical-align: middle;font-size:large;color: darkred;">
-																		-5,95
-																	</td>
-																	<td
-																		style="text-align: center;vertical-align: middle;font-size:large;color: darkgreen;">
-																		18,35
-																	</td>
-																	<td
-																		style="text-align: center;vertical-align: middle;font-size:large;color: darkgreen;">
-																		10,72
-																	</td>
-																</tr>
-																<tr id="rowt06">
-																	<td id="cat"
-																		style="text-align: center; width: 1px;background-color: lightyellow;vertical-align: middle;font-weight: bold;">
-																		06
-																		<p
-																			style="font-size: x-small;line-height: 15px;margin-bottom: 0;">
-																			Red Market</p>
-																	</td>
-																	<td style="vertical-align: middle;">
-																		<div id="sapId" class="title-header">BS15-09-B6
-																			<span class="badge badge-warning">PV</span>
-																		</div>
-																		<div id="mainTitle">Another Belgium market</div>
-																		<div id="sapId" class="title-header"
-																			style="margin-top: 15px;">BS18-11-B2 <span
-																				class="badge badge-success">PG</span>
-																		</div>
-																		<div id="mainTitle">Supermarket Belgium n23
-																		</div>
-																	</td>
-																	<td
-																		style="text-align: center;vertical-align: middle;color: grey;font-size: larger;">
-																		98,1598
-																	</td>
-																	<td
-																		style="text-align: center;vertical-align: middle;color: grey;font-size: larger;">
-																		102,5576
-																	</td>
-																	<td
-																		style="text-align: center;vertical-align: middle;font-size:large;color: darkgreen;">
-																		10,20
-																	</td>
-																	<td
-																		style="text-align: center;vertical-align: middle;font-size:large;color: darkgreen;">
-																		15,25
-																	</td>
-																	<td
-																		style="text-align: center;vertical-align: middle;font-size:large;color: darkgreen;">
-																		28,32
-																	</td>
-																</tr>
-															</tbody>
-														</table>
-													</div>
-												</div>
-											</div>
-										</section>
-									</div>
-								</div>
-								<!-- End - Subpanel - Sales prices -->
-								<!-- Start - Subpanel - Others -->
-								<div id="section4" class="row" style="margin-top: 50px;">
-									<div class="col-lg-12">
-										<section class="card card-transparent mb-4">
-											<header class="card-header">
-												<div class="card-actions">
-													<a href="#" class="card-action card-action-toggle"
-														data-card-toggle></a>
-												</div>
-
-												<h2 class="card-title">Others</h2>
-												<p class="card-subtitle"></p>
-											</header>
-											<div class="card-body">
-												<!-- <div class="vTable">													
-													<div class="row">
-														<div class="col-lg-2 offset-lg-3" style="text-align: center;">																			
-															<span class="badge badge-info section-col-badge">EA</span>
-														</div>
-														<div class="col-lg-2" style="text-align: center;">																			
-															<span class="badge badge-info section-col-badge">IP</span>
-														</div>
-														<div class="col-lg-2" style="text-align: center;">																			
-															<span class="badge badge-info section-col-badge">CV</span>
-														</div>														
-													</div>	
-													<div class="form-group row">
-														<label class="col-sm-3 control-label text-sm-right pt-2">Introduction sales price (ISP): </label>
-														<div class="col-sm-2">
-															<input type="text" name="cupa1" class="form-control" autocomplete="off" style="text-align: center;" value="13235,2210">
-														</div>
-														<div class="col-sm-2">
-															<input type="text" name="cupa2" class="form-control" autocomplete="off" style="text-align: center;" value="72532,2251">
-														</div>
-														<div class="col-sm-2">
-															<input type="text" name="cupa3" class="form-control" autocomplete="off" style="text-align: center;" value="75143,9101">
-														</div>
-													</div>																									
-												</div>	
-												<div class="row">
-													<hr class="col-lg-8 dotted short" style="margin-bottom: 25px;margin-left: 5%;">
-												</div>	 -->
-												<div class="form-group row">
-													<label class="col-sm-3 control-label text-sm-right pt-2">Prepriced:
-													</label>
-													<div class="col-sm-5">
-														<div class="checkbox-custom" style="margin-top: 8px;">
-															<input type="checkbox" checked="" id="checkboxExample2">
-															<label for="checkboxExample2"></label>
-														</div>
-													</div>
-												</div>
-												<div class="form-group row">
-													<label class="col-sm-3 control-label text-sm-right pt-2">Admin fee:
-													</label>
-													<div class="col-sm-5">
-														<div class="checkbox-custom" style="margin-top: 8px;">
-															<input type="checkbox" id="checkboxExample2" checked>
-															<label for="checkboxExample2"></label>
-														</div>
-													</div>
-												</div>
-												<div class="form-group row">
-													<label class="col-sm-3 control-label text-sm-right pt-2">Petit lion:
-													</label>
-													<div class="col-sm-5">
-														<div class="checkbox-custom" style="margin-top: 8px;">
-															<input type="checkbox" id="checkboxExample2" checked>
-															<label for="checkboxExample2"></label>
-														</div>
-													</div>
-												</div>
-												<div class="row">
-													<hr class="col-lg-8 dotted short"
-														style="margin-bottom: 25px;margin-left: 5%;">
-												</div>
-												<div class="form-group row">
-													<label class="col-sm-3 control-label text-sm-right pt-2">Price type:
-													</label>
-													<div class="col-sm-5">
-														<select class="form-control mb-3 cust-select">
-															<option value=""></option>
-															<option>0 - Critical</option>
-															<option>1 - KVI</option>
-															<option>2 - Background</option>
-															<option>3 - Foreground</option>
-															<option selected>4 - First place</option>
-														</select>
-													</div>
-												</div>
-											</div>
-										</section>
-									</div>
-								</div>
-								<!-- End - Subpanel - Others-->
+<!-- Start - Panel - Prices -->
+<div id="pPrices" class="tab-pane scrollable main-panel" data-plugin-scrollable>
+	<div class="scrollable-content">
+		<!-- Start - Subpanel - Search criteria -->
+		<div id="section1" class="row">
+			<div class="col-lg-12">
+				<section class="card card-transparent mb-0">
+					<header class="card-header">
+						<h2 class="card-title">Search criteria</h2>
+						<p class="card-subtitle">Price structure and Sales prices below will
+							adapt to the filters on this panel</p>
+					</header>
+					<div class="card-body">
+						<div class="row p-2 prices-filter-bar">
+							<div class="col-lg-1 offset-lg-1">
+								<label class="control-label control-label-sm text-sm-right pt-1 mt-1">Date:</label>
 							</div>
-						</div>
-						<!-- End - Panel - Prices  -->
-		<!-- Modal pdate -->
-		<div id="modal_pdate" class="zoom-anim-dialog modal-block modal-block-lg mfp-hide">
-			<section class="card">
-				<header class="card-header">
-					<h2 class="card-title">Select date</h2>
-					<p class="card-subtitle">See changes expected on the purchase price.</p>
-				</header>
-				<div class="card-body ">
-					<div class="row ">
-						<div class="col-lg-6 offset-lg-1">
-							<div id="pDatePicker" data-plugin-datepicker data-plugin-skin="primary"
-								data-plugin-options='{ "startDate": "12/07/2024","format": "dd/mm/yyyy", "todayBtn": true, "weekStart":1  }'>
-							</div>
-						</div>
-						<div class="col-lg-4 offset-lg-1">
-							<table class="table table-responsive table-sm table-hover mb-0" id="datatable-pdate">
-								<thead>
-									<tr>
-										<th id="headerPrices"
-											style="text-align: center;font-weight: 600;background: aliceblue;">Purchase
-											price changes on</th>
-									</tr>
-								</thead>
-								<tbody>
-									<tr data-item-id="1"
-										onclick="javascript:App.FVPrices.setPriceDateSelected('1721260800000')">
-										<td style="text-align: center;"><span>20240718</span>18/07/2024</td>
-									</tr>
-									<tr data-item-id="1"
-										onclick="javascript:App.FVPrices.setPriceDateSelected('1721692800000')">
-										<td style="text-align: center;"><span>20240723</span>23/07/2024</td>
-									</tr>
-									<tr data-item-id="1"
-										onclick="javascript:App.FVPrices.setPriceDateSelected('1722124800000')">
-										<td style="text-align: center;"><span>20240728</span>28/07/2024</td>
-									</tr>
-									<tr data-item-id="1"
-										onclick="javascript:App.FVPrices.setPriceDateSelected('1722384000000')">
-										<td style="text-align: center;"><span>20240731</span>31/07/2024</td>
-									</tr>
-									<tr data-item-id="1"
-										onclick="javascript:App.FVPrices.setPriceDateSelected('1722729600000')">
-										<td style="text-align: center;"><span>20240804</span>04/08/2024</td>
-									</tr>
-									<tr data-item-id="1">
-										<td style="text-align: center;"><span>20240810</span>10/08/2024</td>
-									</tr>
-									<tr data-item-id="1">
-										<td style="text-align: center;"><span>20240815</span>15/08/2024</td>
-									</tr>
-								</tbody>
-							</table>
-						</div>
-					</div>
-
-				</div>
-				<footer class="card-footer">
-					<div class="row">
-						<div class="col-md-12 text-right">
-							<button class="btn btn-default modal-dismiss" onclick="onClosePriceDate()">Confirm</button>
-						</div>
-					</div>
-				</footer>
-			</section>
-		</div>
-		<!-- End Modal pdate -->
-		<!-- Modal price history -->
-		<div id="modal_phistory" class="zoom-anim-dialog modal-block modal-block-lg mfp-hide">
-			<section class="card">
-				<header class="card-header">
-					<h2 class="card-title">Sales price history</h2>
-					<p class="card-subtitle">Select tarif and date range to see the sales price history</p>
-					<button type="button" class="close modal-dismiss" data-dismiss="modal" aria-label="Close"
-						style="margin-top: -35px;">
-						<span aria-hidden="true">&times;</span>
-					</button>
-				</header>
-				<div class="card-body ">
-					<div class="form-group row" style="background: mintcream;padding: 20px;">
-						<label class="col-lg-1 control-label text-lg-right pt-2">Tarif: </label>
-						<select class="col-lg-3 form-control mb-3 cust-select">
-							<option value="01" selected>01 - Official</option>
-							<option value="02">02 - SM Local</option>
-							<option value="03">03 - Supermarket</option>
-							<option value="04">04 - SM Schemiede</option>
-							<option value="05">05 - T05 Proxy Highly</option>
-							<option value="06">06 - Red Market</option>
-						</select>
-						<label class="col-lg-1 control-label text-lg-right pt-2">From: </label>
-						<div class="col-lg-6">
-							<div id="selSalesPriceHistoryRange" class="input-group">
-								<select class="form-control" id="ms_example9">
-									<option value="o1">Last 15 days</option>
-									<option value="o2" selected>Last month</option>
-									<option value="o3">Last 3 months</option>
-									<option value="o4">Last 6 months</option>
-									<!-- <option value="o5">Last year</option>																				 -->
-								</select>
-								<span class="input-group-append">
-									<a href="#" onclick="javascript:App.FVPrices.switchSalesPriceDateInput()"
-										class="btn-tertiary" style="width: 40px;text-align:center;opacity: 0.7;"><i
-											class="fas fa-calendar" style="margin-top: 12px;"></i></a>
-								</span>
-							</div>
-							<div id="selSalesPriceHistoryDates" class="input-daterange input-group"
-								style="display: none;" data-plugin-datepicker
-								data-plugin-options='{ "endDate": "14/08/2024","format": "dd/mm/yyyy", "todayBtn": true, "todayHighlight": true, "weekStart":1,"orientation":"bottom"  }'>
-								<span class="input-group-prepend">
-									<span class="input-group-text">
-										<i class="fas fa-calendar-alt"></i>
+							<div class="col-lg-3">
+								<div class="input-group input-group-sm mt-1">
+									<span class="input-group-prepend">
+										<span class="input-group-text">
+											<i class="fas fa-calendar-alt"></i>
+										</span>
 									</span>
-								</span>
-								<input type="text" class="form-control" name="start" value="" autocomplete="off">
-								<span class="input-group-text border-left-0 border-right-0 rounded-0">
-									to
-								</span>
-								<input type="text" class="form-control" name="end" value="" autocomplete="off">
-								<span class="input-group-append">
-									<a href="#" onclick="javascript:App.FVPrices.switchToSalesPriceRange()"
-										class="btn-tertiary" style="width: 40px;text-align:center;opacity: 0.7;"><i
-											class="fas fa-list" style="margin-top: 12px;"></i></a>
-								</span>
+									<input type="text" class="form-control form-control-sm text-center"
+										data-plugin-datepicker
+										data-plugin-options='{ "startDate": "12/07/2024","format": "dd/mm/yyyy", "todayBtn": true, "todayHighlight": true, "weekStart":1,"orientation":"bottom"  }'
+										value="12/07/2024">
+									<span class="input-group-append">
+										<a href="#modal_pdate"
+											class="btn-tertiary modal-with-zoom-anim ws-normal text-center prices-input-addon-btn">
+											<i class="fas fa-search mt-2"></i>
+										</a>
+									</span>
+								</div>
+							</div>
+							<div class="col-lg-2 text-right">
+								<label class="control-label control-label-sm text-sm-right pt-1 mt-1">Country:</label>
+							</div>
+							<div class="col-lg-3">
+								<select class="form-control form-control-sm mb-0 mt-1">
+									<option value="BE" selected>Belgium</option>
+									<option value="LU">Luxembourg</option>
+								</select>
 							</div>
 						</div>
-						<button class="btn btn-default col-lg-1" onclick="showSalesPriceHistory()">Go</button>
 					</div>
-					<div class="row h_details" style="margin-top: 25px;display: none;">
-						<div class="col-lg-12">
-							<table class="table table-responsive-md table-sm mb-0 table-hover" id="datatable-psalesh">
-								<thead>
-									<tr>
-										<th style="vertical-align: middle;width: 20%;">Date</th>
-										<th style="text-align: center;vertical-align: middle;width: 13%;" rel="tooltip"
-											title="PR / Purchase price ZDPR">PR <br><code>ZDPR</code></th>
-										<th style="text-align: center;vertical-align: middle;width: 13%;" rel="tooltip"
-											title="PG / Wholesale price ZPR0">PG <br><code>ZPR0</code></th>
-										<th style="text-align: center;vertical-align: middle;width: 13%;" rel="tooltip"
-											title="PV VAT in / Sales price VKP0">PV <br><code>VKP0</code></th>
-										<th style="text-align: center;vertical-align: middle;width: 13%;">Markup
-											<br><code>%</code>
-										</th>
-										<th style="text-align: center;vertical-align: middle;width: 13%;">TAM
-											<br><code>%</code>
-										</th>
-										<th style="text-align: center;vertical-align: middle;width: 13%;">TMOP
-											<br><code>%</code>
-										</th>
-									</tr>
-								</thead>
-								<tbody>
-									<tr>
-										<td>01/08/2024</td>
-										<td style="text-align: center;color:gray">1,0012</td>
-										<td style="text-align: center;color:gray">1,1032</td>
-										<td style="text-align: center;color:gray">1,4043</td>
-										<td style="text-align: center;color:darkgreen">9,09</td>
-										<td style="text-align: center;color:darkgreen">16,71</td>
-										<td style="text-align: center;color:darkgreen">24,29</td>
-									</tr>
-									<tr>
-										<td>02/08/2024</td>
-										<td style="text-align: center;color:gray">1,0012</td>
-										<td style="text-align: center;color:gray">1,1032</td>
-										<td style="text-align: center;color:gray">1,4043</td>
-										<td style="text-align: center;color:darkgreen">9,09</td>
-										<td style="text-align: center;color:darkgreen">16,71</td>
-										<td style="text-align: center;color:darkgreen">24,29</td>
-									</tr>
-									<tr>
-										<td>03/08/2024</td>
-										<td style="text-align: center;color:gray">1,0111</td>
-										<td style="text-align: center;color:gray">1,1123</td>
-										<td style="text-align: center;color:gray">1,4543</td>
-										<td style="text-align: center;color:darkgreen">9,25</td>
-										<td style="text-align: center;color:darkgreen">16,80</td>
-										<td style="text-align: center;color:darkgreen">24,50</td>
-									</tr>
-									<tr>
-										<td>04/08/2024</td>
-										<td style="text-align: center;color:gray">1,0154</td>
-										<td style="text-align: center;color:gray">1,1187</td>
-										<td style="text-align: center;color:gray">1,4556</td>
-										<td style="text-align: center;color:darkgreen">9,25</td>
-										<td style="text-align: center;color:darkgreen">16,80</td>
-										<td style="text-align: center;color:darkgreen">24,50</td>
-									</tr>
-									<tr>
-										<td>05/08/2024</td>
-										<td style="text-align: center;color:gray">1,0334</td>
-										<td style="text-align: center;color:gray">1,1454</td>
-										<td style="text-align: center;color:gray">1,5276</td>
-										<td style="text-align: center;color:darkgreen">9,31</td>
-										<td style="text-align: center;color:darkgreen">16,83</td>
-										<td style="text-align: center;color:darkgreen">24,15</td>
-									</tr>
-									<tr>
-										<td>06/08/2024</td>
-										<td style="text-align: center;color:gray">1,0332</td>
-										<td style="text-align: center;color:gray">1,1454</td>
-										<td style="text-align: center;color:gray">1,5265</td>
-										<td style="text-align: center;color:darkgreen">9,31</td>
-										<td style="text-align: center;color:darkgreen">16,83</td>
-										<td style="text-align: center;color:darkgreen">24,15</td>
-									</tr>
-									<tr>
-										<td>07/08/2024</td>
-										<td style="text-align: center;color:gray">1,0665</td>
-										<td style="text-align: center;color:gray">1,1845</td>
-										<td style="text-align: center;color:gray">1,5565</td>
-										<td style="text-align: center;color:darkred">-0,25</td>
-										<td style="text-align: center;color:darkgreen">16,33</td>
-										<td style="text-align: center;color:darkgreen">22,15</td>
-									</tr>
-									<tr>
-										<td>08/08/2024</td>
-										<td style="text-align: center;color:gray">1,0876</td>
-										<td style="text-align: center;color:gray">1,1556</td>
-										<td style="text-align: center;color:gray">1,5334</td>
-										<td style="text-align: center;color:darkgreen">0,28</td>
-										<td style="text-align: center;color:darkred">-3,25</td>
-										<td style="text-align: center;color:darkgreen">21,01</td>
-									</tr>
-									<tr>
-										<td>09/08/2024</td>
-										<td style="text-align: center;color:gray">1,1554</td>
-										<td style="text-align: center;color:gray">1,2565</td>
-										<td style="text-align: center;color:gray">1,8276</td>
-										<td style="text-align: center;color:darkgreen">5,29</td>
-										<td style="text-align: center;color:darkgreen">16,25</td>
-										<td style="text-align: center;color:darkgreen">22,05</td>
-									</tr>
-									<tr>
-										<td>10/08/2024</td>
-										<td style="text-align: center;color:gray">1,1587</td>
-										<td style="text-align: center;color:gray">1,2555</td>
-										<td style="text-align: center;color:gray">1,8243</td>
-										<td style="text-align: center;color:darkgreen">5,29</td>
-										<td style="text-align: center;color:darkgreen">16,25</td>
-										<td style="text-align: center;color:darkgreen">22,05</td>
-									</tr>
-									<tr>
-										<td>11/08/2024</td>
-										<td style="text-align: center;color:gray">1,1864</td>
-										<td style="text-align: center;color:gray">1,2984</td>
-										<td style="text-align: center;color:gray">1,9123</td>
-										<td style="text-align: center;color:darkgreen">10,31</td>
-										<td style="text-align: center;color:darkgreen">18,22</td>
-										<td style="text-align: center;color:darkgreen">23,09</td>
-									</tr>
-									<tr>
-										<td>12/08/2024</td>
-										<td style="text-align: center;color:gray">1,1887</td>
-										<td style="text-align: center;color:gray">1,2945</td>
-										<td style="text-align: center;color:gray">1,9174</td>
-										<td style="text-align: center;color:darkgreen">10,31</td>
-										<td style="text-align: center;color:darkgreen">18,22</td>
-										<td style="text-align: center;color:darkgreen">23,09</td>
-									</tr>
-									<tr>
-										<td>13/08/2024</td>
-										<td style="text-align: center;color:gray">1,1825</td>
-										<td style="text-align: center;color:gray">1,2978</td>
-										<td style="text-align: center;color:gray">1,9147</td>
-										<td style="text-align: center;color:darkgreen">10,31</td>
-										<td style="text-align: center;color:darkgreen">18,22</td>
-										<td style="text-align: center;color:darkgreen">23,09</td>
-									</tr>
-									<tr>
-										<td>14/08/2024</td>
-										<td style="text-align: center;color:gray">1,2234</td>
-										<td style="text-align: center;color:gray">1,5134</td>
-										<td style="text-align: center;color:gray">2,0176</td>
-										<td style="text-align: center;color:darkgreen">15,10</td>
-										<td style="text-align: center;color:darkgreen">22,01</td>
-										<td style="text-align: center;color:darkgreen">28,09</td>
-									</tr>
-									<tr>
-										<td>15/08/2024</td>
-										<td style="text-align: center;color:gray">1,2287</td>
-										<td style="text-align: center;color:gray">1,5123</td>
-										<td style="text-align: center;color:gray">2,0165</td>
-										<td style="text-align: center;color:darkgreen">15,10</td>
-										<td style="text-align: center;color:darkgreen">22,01</td>
-										<td style="text-align: center;color:darkgreen">28,09</td>
-									</tr>
-								</tbody>
-							</table>
-						</div>
-					</div>
-
-				</div>
-				<footer class="card-footer h_details" style="display: none;">
-					<div class="row">
-						<!-- <div class="col-lg-3">	
-							<ul class="simple-bullet-list mb-3" style="margin-bottom: 0px !important;margin-top: 5px;">								
-								<li class="darkcyan">
-									<span class="title">05/06/2023 - 15/10/2024</span>
-									<span class="description truncate">Validity period</span>
-								</li>																							
-							</ul>
-						</div>									 -->
-						<div class="col-lg-3">
-							<div id="sapId" class="title-header">BS10-01-B1 <span class="badge badge-warning">PV</span>
-							</div>
-							<div id="mainTitle">Belgium supermarket</div>
-						</div>
-						<div class="col-lg-3">
-							<div id="sapId" class="title-header">BS90-01-B1 <span class="badge badge-success">PG</span>
-							</div>
-							<div id="mainTitle">Other description here</div>
-						</div>
-					</div>
-				</footer>
-			</section>
+				</section>
+			</div>
 		</div>
-		<!-- End Modal price history -->
+		<!-- End - Subpanel - Search criteria -->
+		<!-- Start - Subpanel - Price structure -->
+		<div id="section2" class="row mt-5">
+			<div class="col-lg-12">
+				<section class="card card-transparent mb-4">
+					<header class="card-header">
+						<h2 class="card-title">Price structure</h2>
+						<p class="card-subtitle">For <code>Belgium</code> and on
+							<code>12/07/2024</code>. Amounts are in <code>Euros (EUR)</code> and
+							per <code>EA/Kg</code>
+						</p>
+					</header>
+					<div class="card-body">
+						<div class="row mt-3">
+							<div class="col-lg-11">
+								<div class="owl-carousel owl-theme" data-plugin-carousel
+									data-plugin-options='{ "dots": false, "nav": true, "items": 1 }'>
+									<div class="item">
+										<div class="row">
+											<div class="col-lg-12 text-center">
+												<div class="row">
+													<div class="col-lg-12 text-center">
+														<span class="badge badge-info section-col-badge">0050013489
+															- Coca-Cola Company</span>
+													</div>
+													<div class="col-lg-1 offset-lg-5 text-center p-1">
+														<div class="checkbox-custom checkbox-default mb-0 ml-4">
+															<input type="checkbox" checked id="checkboxReg2">
+															<label for="checkboxReg2">Regular</label>
+														</div>
+													</div>
+												</div>
+											</div>
+										</div>
+										<div class="row">
+											<div class="col-lg-10 offset-lg-1">
+												<table class="table table-responsive-md table-hover mb-3 mt-3">
+													<thead>
+														<tr>
+															<th class="text-center prices-str-col-type">
+																Type</th>
+															<th class="prices-str-col-desc">Description
+															</th>
+															<th class="text-center prices-str-col-validity">
+																Validity</th>
+															<th class="text-right prices-str-col-perc">
+																%</th>
+															<th class="text-right prices-str-col-amount">
+																Amount</th>
+															<th class="text-center prices-str-col-action">
+															</th>
+														</tr>
+													</thead>
+													<tbody id="tableBody">
+														<tr class="prices-row-gross">
+															<td id="cat"
+																class="text-center prices-type-cell font-weight-bold">
+																PB00</td>
+															<td class="prices-desc-main">
+																Gross price</td>
+															<td class="text-center prices-validity-cell">
+																15/02/2024 - 07/05/2024
+															</td>
+															<td class="text-right prices-val-positive">
+															</td>
+															<td class="text-right prices-amount-main">
+																50,00
+															</td>
+															<td class="text-center">
+																<a href="#"
+																	onclick="javascript:App.FVPrices.showMoreForPriceConditionType(1)"><i
+																		id="expPsIcon1"
+																		class="fas fa-solid fa-chevron-down prices-expand-icon"></i></a>
+															</td>
+														</tr>
+														<tr class="c1 prices-condition-row">
+															<td id="cat" class="text-center prices-type-cell-sub">
+																ZD01</td>
+															<td>
+																General Discount</td>
+															<td class="text-center prices-validity-cell">
+																12/03/2024 - 18/07/2024
+															</td>
+															<td class="text-right prices-val-negative">
+																-12,25
+															</td>
+															<td
+																class="text-right prices-val-negative prices-amount-sub">
+																-6,13
+															</td>
+															<td class="text-center">
+															</td>
+														</tr>
+														<tr class="c1 prices-condition-row">
+															<td id="cat" class="text-center prices-type-cell-sub">
+																ZD15</td>
+															<td>
+																Synergy</td>
+															<td class="text-center prices-validity-cell">
+																12/03/2024 - 18/07/2024
+															</td>
+															<td class="text-right prices-val-negative">
+																-7,00
+															</td>
+															<td
+																class="text-right prices-val-negative prices-amount-sub">
+																-3,50
+															</td>
+															<td class="text-center">
+															</td>
+														</tr>
+														<tr class="c1 prices-condition-row">
+															<td id="cat" class="text-center prices-type-cell-sub">
+																ZC18</td>
+															<td>
+																Transport</td>
+															<td class="text-center prices-validity-cell">
+																21/07/2024 - 19/11/2024
+															</td>
+															<td class="text-right prices-val-positive">
+															</td>
+															<td
+																class="text-right prices-val-positive prices-amount-sub">
+																2,25
+															</td>
+															<td class="text-center">
+															</td>
+														</tr>
+														<tr class="c1 prices-condition-row">
+															<td id="cat" class="text-center prices-type-cell-sub">
+																ZC16</td>
+															<td>
+																Industrial</td>
+															<td class="text-center prices-validity-cell">
+																21/07/2024 - 19/11/2024
+															</td>
+															<td class="text-right prices-val-positive">
+															</td>
+															<td
+																class="text-right prices-val-positive prices-amount-sub">
+																5,85
+															</td>
+															<td class="text-center">
+															</td>
+														</tr>
+														<tr class="c1 prices-condition-row">
+															<td id="cat" class="text-center prices-type-cell-sub">
+																ZT24</td>
+															<td>
+																Bebat</td>
+															<td class="text-center prices-validity-cell">
+																01/03/2024 - 20/12/2024
+															</td>
+															<td class="text-right prices-val-positive">
+															</td>
+															<td
+																class="text-right prices-val-positive prices-amount-sub">
+																4,25
+															</td>
+															<td class="text-center">
+															</td>
+														</tr>
+														<tr class="c1 prices-condition-row">
+															<td id="cat" class="text-center prices-type-cell-sub">
+																ZT25</td>
+															<td>
+																Fairtrade</td>
+															<td class="text-center prices-validity-cell">
+																21/07/2024 - 19/11/2024
+															</td>
+															<td class="text-right prices-val-positive">
+															</td>
+															<td
+																class="text-right prices-val-positive prices-amount-sub">
+																7,23
+															</td>
+															<td class="text-center">
+															</td>
+														</tr>
+														<tr class="c1 prices-condition-row">
+															<td id="cat" class="text-center prices-type-cell-sub">
+																ZT30</td>
+															<td>
+																Compensation tax value</td>
+															<td class="text-center prices-validity-cell">
+																08/05/2024 - 15/09/2024
+															</td>
+															<td class="text-right prices-val-negative">
+															</td>
+															<td
+																class="text-right prices-val-negative prices-amount-sub">
+																-12,85
+															</td>
+															<td class="text-center">
+															</td>
+														</tr>
+														<tr class="prices-row-invoice">
+															<td id="cat"
+																class="text-center prices-type-cell font-weight-bold">
+																ZPAF</td>
+															<td class="prices-desc-main">
+																Purchase price on invoice</td>
+															<td class="text-center prices-validity-cell">
+																17/09/2024 - 07/12/2024
+															</td>
+															<td class="text-right prices-val-positive">
+
+															</td>
+															<td class="text-right prices-amount-main">
+																47,10
+															</td>
+															<td class="text-center">
+																<a href="#"
+																	onclick="javascript:App.FVPrices.showMoreForPriceConditionType(2)"><i
+																		id="expPsIcon2"
+																		class="fas fa-solid fa-chevron-down prices-expand-icon"></i></a>
+															</td>
+														</tr>
+														<tr class="c2 prices-condition-row">
+															<td id="cat" class="text-center prices-type-cell-sub">
+																ZR41</td>
+															<td>
+																General Rebate</td>
+															<td class="text-center prices-validity-cell">
+																15/05/2024 - 21/09/2024
+															</td>
+															<td class="text-right prices-val-negative">
+																-13,55
+															</td>
+															<td
+																class="text-right prices-val-negative prices-amount-sub">
+																-6,78
+															</td>
+															<td class="text-center">
+															</td>
+														</tr>
+														<tr class="c2 prices-condition-row">
+															<td id="cat" class="text-center prices-type-cell-sub">
+																ZR42</td>
+															<td>
+																Commercial Coop</td>
+															<td class="text-center prices-validity-cell">
+																18/07/2024 - 30/09/2024
+															</td>
+															<td class="text-right prices-val-negative">
+																-4,20
+															</td>
+															<td
+																class="text-right prices-val-negative prices-amount-sub">
+																-2,10
+															</td>
+															<td class="text-center">
+															</td>
+														</tr>
+														<tr class="c2 prices-condition-row">
+															<td id="cat" class="text-center prices-type-cell-sub">
+																ZC18</td>
+															<td>
+																Transport</td>
+															<td class="text-center prices-validity-cell">
+																05/10/2024 - 01/03/2025
+															</td>
+															<td class="text-right prices-val-positive">
+															</td>
+															<td
+																class="text-right prices-val-positive prices-amount-sub">
+																3,25
+															</td>
+															<td class="text-center">
+															</td>
+														</tr>
+														<tr class="prices-row-inventory">
+															<td id="cat"
+																class="text-center prices-type-cell font-weight-bold">
+																ZDPI</td>
+															<td class="prices-desc-main">
+																Inventory price</td>
+															<td class="text-center prices-validity-cell">
+																05/06/2024 - 28/09/2024
+															</td>
+															<td class="text-right prices-val-positive">
+															</td>
+															<td class="text-right prices-amount-main">
+																41,48
+															</td>
+															<td class="text-center">
+																<a href="#"
+																	onclick="javascript:App.FVPrices.showMoreForPriceConditionType(3)"><i
+																		id="expPsIcon3"
+																		class="fas fa-solid fa-chevron-down prices-expand-icon"></i></a>
+															</td>
+														</tr>
+														<tr class="c3 prices-condition-row">
+															<td id="cat" class="text-center prices-type-cell-sub">
+																ZC18</td>
+															<td>
+																Auvibel</td>
+															<td class="text-center prices-validity-cell">
+																09/01/2024 - 01/03/2025
+															</td>
+															<td class="text-right prices-val-positive">
+															</td>
+															<td
+																class="text-right prices-val-positive prices-amount-sub">
+																5,58
+															</td>
+															<td class="text-center">
+															</td>
+														</tr>
+														<tr class="c3 prices-condition-row">
+															<td id="cat" class="text-center prices-type-cell-sub">
+																ZT24</td>
+															<td>
+																Bebat</td>
+															<td class="text-center prices-validity-cell">
+																08/02/2024 - 14/08/2024
+															</td>
+															<td class="text-right prices-val-positive">
+															</td>
+															<td
+																class="text-right prices-val-positive prices-amount-sub">
+																6,35
+															</td>
+															<td class="text-center">
+															</td>
+														</tr>
+														<tr class="c3 prices-condition-row">
+															<td id="cat" class="text-center prices-type-cell-sub">
+																ZT20</td>
+															<td>
+																Ecotax</td>
+															<td class="text-center prices-validity-cell">
+																17/09/2024 - 23/12/2024
+															</td>
+															<td class="text-right prices-val-positive">
+															</td>
+															<td
+																class="text-right prices-val-positive prices-amount-sub">
+																7,50
+															</td>
+															<td class="text-center">
+															</td>
+														</tr>
+														<tr class="prices-row-cost">
+															<td id="cat"
+																class="text-center prices-type-cell font-weight-bold">
+																ZDPR</td>
+															<td class="prices-desc-main">
+																Cost price</td>
+															<td class="text-center prices-validity-cell">
+																18/04/2024 - 13/12/2024
+															</td>
+															<td class="text-right prices-val-positive">
+															</td>
+															<td class="text-right prices-amount-main">
+																60,91
+															</td>
+															<td class="text-center">
+															</td>
+														</tr>
+													</tbody>
+												</table>
+											</div>
+										</div>
+
+									</div>
+									<div class="item">
+										<div class="row">
+											<div class="col-lg-12 text-center">
+												<div class="row">
+													<div class="col-lg-12 text-center">
+														<span class="badge badge-info section-col-badge">0010002878
+															- UNILEVER BELGUIM</span>
+													</div>
+													<div class="col-lg-1 offset-lg-5 text-center p-1">
+														<div class="checkbox-custom checkbox-default mb-0 ml-4">
+															<input type="checkbox" id="checkboxReg3">
+															<label for="checkboxReg3">Regular</label>
+														</div>
+													</div>
+												</div>
+											</div>
+										</div>
+										<div class="row">
+											<div class="col-lg-10 offset-lg-1">
+												<table class="table table-responsive-md table-hover mb-3 mt-3">
+													<thead>
+														<tr>
+															<th class="text-center prices-str-col-type">
+																Type</th>
+															<th class="prices-str-col-desc">Description
+															</th>
+															<th class="text-center prices-str-col-validity">
+																Validity</th>
+															<th class="text-right prices-str-col-perc">
+																%</th>
+															<th class="text-right prices-str-col-amount">
+																Amount</th>
+															<th class="text-center prices-str-col-action">
+															</th>
+														</tr>
+													</thead>
+													<tbody id="tableBody">
+														<tr class="prices-row-gross">
+															<td id="cat"
+																class="text-center prices-type-cell font-weight-bold">
+																PB00</td>
+															<td class="prices-desc-main">
+																Gross price</td>
+															<td class="text-center prices-validity-cell">
+																12/08/2024 - 15/12/2024
+															</td>
+															<td class="text-right prices-val-positive">
+
+															</td>
+															<td class="text-right prices-amount-main">
+																50,00
+															</td>
+															<td class="text-center">
+																<a href="#"
+																	onclick="javascript:App.FVPrices.showMoreForPriceConditionType(11)"><i
+																		id="expPsIcon11"
+																		class="fas fa-solid fa-chevron-down prices-expand-icon"></i></a>
+															</td>
+														</tr>
+														<tr class="c11 prices-condition-row">
+															<td id="cat" class="text-center prices-type-cell-sub">
+																ZD12</td>
+															<td>
+																Introduction</td>
+															<td class="text-center prices-validity-cell">
+																12/03/2024 - 18/07/2024
+															</td>
+															<td class="text-right prices-val-negative">
+																-10,00
+															</td>
+															<td
+																class="text-right prices-val-negative prices-amount-sub">
+																-5,00
+															</td>
+															<td class="text-center">
+															</td>
+														</tr>
+														<tr class="c11 prices-condition-row">
+															<td id="cat" class="text-center prices-type-cell-sub">
+																ZC13</td>
+															<td>
+																Others</td>
+															<td class="text-center prices-validity-cell">
+																21/07/2024 - 19/11/2024
+															</td>
+															<td class="text-right prices-val-positive">
+															</td>
+															<td
+																class="text-right prices-val-positive prices-amount-sub">
+																2,55
+															</td>
+															<td class="text-center">
+															</td>
+														</tr>
+														<tr class="c11 prices-condition-row">
+															<td id="cat" class="text-center prices-type-cell-sub">
+																ZT29</td>
+															<td>
+																Excise</td>
+															<td class="text-center prices-validity-cell">
+																21/07/2024 - 19/11/2024
+															</td>
+															<td class="text-right prices-val-positive">
+															</td>
+															<td
+																class="text-right prices-val-positive prices-amount-sub">
+																4,30
+															</td>
+															<td class="text-center">
+															</td>
+														</tr>
+														<tr class="c11 prices-condition-row">
+															<td id="cat" class="text-center prices-type-cell-sub">
+																ZT23</td>
+															<td>
+																Recupel</td>
+															<td class="text-center prices-validity-cell">
+																01/03/2024 - 20/12/2024
+															</td>
+															<td class="text-right prices-val-positive">
+															</td>
+															<td
+																class="text-right prices-val-positive prices-amount-sub">
+																6,18
+															</td>
+															<td class="text-center">
+															</td>
+														</tr>
+														<tr class="prices-row-invoice">
+															<td id="cat"
+																class="text-center prices-type-cell font-weight-bold">
+																ZPAF</td>
+															<td class="prices-desc-main">
+																Purchase price on invoice</td>
+															<td class="text-center prices-validity-cell">
+																15/03/2024 - 18/07/2024
+															</td>
+															<td class="text-right prices-val-positive">
+
+															</td>
+															<td class="text-right prices-amount-main">
+																58,03
+															</td>
+															<td class="text-center">
+																<a href="#"
+																	onclick="javascript:App.FVPrices.showMoreForPriceConditionType(22)"><i
+																		id="expPsIcon22"
+																		class="fas fa-solid fa-chevron-down prices-expand-icon"></i></a>
+															</td>
+														</tr>
+														<tr class="c22 prices-condition-row">
+															<td id="cat" class="text-center prices-type-cell-sub">
+																ZR81</td>
+															<td>
+																Syngergy</td>
+															<td class="text-center prices-validity-cell">
+																15/05/2024 - 21/09/2024
+															</td>
+															<td class="text-right prices-val-negative">
+																-1,50
+															</td>
+															<td
+																class="text-right prices-val-negative prices-amount-sub">
+																-0,75
+															</td>
+															<td class="text-center">
+															</td>
+														</tr>
+														<tr class="c22 prices-condition-row">
+															<td id="cat" class="text-center prices-type-cell-sub">
+																ZR91</td>
+															<td>
+																Logistical Rebate</td>
+															<td class="text-center prices-validity-cell">
+																18/07/2024 - 30/09/2024
+															</td>
+															<td class="text-right prices-val-negative">
+																-3,65
+															</td>
+															<td
+																class="text-right prices-val-negative prices-amount-sub">
+																-1,82
+															</td>
+															<td class="text-center">
+															</td>
+														</tr>
+														<tr class="prices-row-inventory">
+															<td id="cat"
+																class="text-center prices-type-cell font-weight-bold">
+																ZDPI</td>
+															<td class="prices-desc-main">
+																Inventory price</td>
+															<td class="text-center prices-validity-cell">
+																18/09/2024 - 28/03/2025
+															</td>
+															<td class="text-right prices-val-positive">
+															</td>
+															<td class="text-right prices-amount-main">
+																55,45
+															</td>
+															<td class="text-center">
+																<a href="#"
+																	onclick="javascript:App.FVPrices.showMoreForPriceConditionType(33)"><i
+																		id="expPsIcon33"
+																		class="fas fa-solid fa-chevron-down prices-expand-icon"></i></a>
+															</td>
+														</tr>
+														<tr class="c33 prices-condition-row">
+															<td id="cat" class="text-center prices-type-cell-sub">
+																ZT25</td>
+															<td>
+																Fost+</td>
+															<td class="text-center prices-validity-cell">
+																09/01/2024 - 01/03/2025
+															</td>
+															<td class="text-right prices-val-positive">
+															</td>
+															<td
+																class="text-right prices-val-positive prices-amount-sub">
+																2,25
+															</td>
+															<td class="text-center">
+															</td>
+														</tr>
+														<tr class="c33 prices-condition-row">
+															<td id="cat" class="text-center prices-type-cell-sub">
+																ZT23</td>
+															<td>
+																Recupel</td>
+															<td class="text-center prices-validity-cell">
+																08/02/2024 - 14/08/2024
+															</td>
+															<td class="text-right prices-val-positive">
+															</td>
+															<td
+																class="text-right prices-val-positive prices-amount-sub">
+																1,10
+															</td>
+															<td class="text-center">
+															</td>
+														</tr>
+														<tr class="prices-row-cost">
+															<td id="cat"
+																class="text-center prices-type-cell font-weight-bold">
+																ZDPR</td>
+															<td class="prices-desc-main">
+																Cost price</td>
+															<td class="text-center prices-validity-cell">
+																05/08/2024 - 21/12/2024
+															</td>
+															<td class="text-right prices-val-positive">
+															</td>
+															<td class="text-right prices-amount-main">
+																58,80
+															</td>
+															<td class="text-center">
+															</td>
+														</tr>
+													</tbody>
+												</table>
+											</div>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+				</section>
+			</div>
+		</div>
+		<!-- End - Subpanel - Price structure -->
+		<!-- Start - Subpanel - Sales prices -->
+		<div id="section3" class="row mt-5">
+			<div class="col-lg-12">
+				<section class="card card-transparent mb-4">
+					<header class="card-header">
+						<div class="card-actions">
+							<a href="#" class="card-action card-action-toggle" data-card-toggle></a>
+						</div>
+
+						<h2 class="card-title">Sales prices</h2>
+						<p class="card-subtitle">For <code>Belgium</code> and on
+							<code>12/07/2024</code>. Prices are in <code>Euros (EUR)</code>
+							(without VAT) and related to <code>EA</code>. Click to&nbsp;&nbsp;<a href="#modal_phistory"
+								class="mb-1 mt-1 mr-1 modal-with-zoom-anim ws-normal">see
+								history</a>
+						</p>
+					</header>
+					<div class="card-body">
+						<div class="row mt-3">
+							<div class="col-lg-11">
+								<div class="owl-carousel owl-theme" data-plugin-carousel
+									data-plugin-options='{ "dots": false, "nav": true, "items": 1 }'>
+									<div class="item">
+										<div class="row">
+											<div class="col-lg-12 text-center">
+												<div class="row">
+													<div class="col-lg-12 text-center">
+														<span class="badge badge-info section-col-badge">EA</span>
+													</div>
+												</div>
+											</div>
+										</div>
+										<div class="row mt-3 mb-3">
+											<div class="col-lg-5 offset-lg-1">
+												<label class="col-form-label pt-3" for="formGroupExampleInput">PR
+													/ Purchase price ZDPR:<span class="ml-3 prices-zdpr-value">€
+														17,2585</span></label>
+											</div>
+											<div id="searchSalesDiv" class="col-lg-5 text-right">
+
+											</div>
+										</div>
+										<div class="row">
+											<div class="col-lg-10 offset-lg-1">
+												<table class="table table-responsive-md table-hover mb-3"
+													id="datatable-psales">
+													<thead>
+														<tr>
+															<th id="psales_t1"
+																class="text-center prices-sales-col-tarif">
+																Tarif</th>
+															<th id="psales_t2" class="prices-sales-col-list">Price
+																list</th>
+															<th id="psales_t3"
+																class="text-center prices-sales-col-price">
+																Sales price <code>PV</code> </th>
+															<th id="psales_t3_1"
+																class="text-center prices-sales-col-price">
+																Wholesale price <code>PG</code></th>
+															<th id="psales_t4"
+																class="text-center prices-sales-col-metric">
+																Markup <code>%</code></th>
+															<th id="psales_t5"
+																class="text-center prices-sales-col-metric">
+																TAM <code>%</code></th>
+															<th id="psales_t6"
+																class="text-center prices-sales-col-metric">
+																TMOP <code>%</code></th>
+														</tr>
+													</thead>
+													<tbody id="tableBody">
+														<tr id="rowt03">
+															<td id="cat" class="text-center prices-tarif-cell">
+																03
+																<p class="mb-0">
+																	Supermarket</p>
+															</td>
+															<td>
+																<div id="sapId" class="prices-plist-title">BS10-01-B1
+																	<span class="badge badge-warning ml-1">PV</span>
+																</div>
+																<div class="prices-plist-subtitle">Belgium supermarket
+																</div>
+																<div id="sapId" class="prices-plist-title mt-3">
+																	BS90-01-B1 <span
+																		class="badge badge-success ml-1">PG</span>
+																</div>
+																<div class="prices-plist-subtitle">Other description
+																	here</div>
+															</td>
+															<td class="text-center prices-sales-val">
+																15,9521
+															</td>
+															<td class="text-center prices-sales-val">
+																12,2524
+															</td>
+															<td
+																class="text-center prices-val-positive prices-amount-sub">
+																3,00
+															</td>
+															<td
+																class="text-center prices-val-negative prices-amount-sub">
+																-40,15
+															</td>
+															<td
+																class="text-center prices-val-positive prices-amount-sub">
+																30,25
+															</td>
+														</tr>
+														<tr id="rowt04">
+															<td id="cat" class="text-center prices-tarif-cell">
+																04
+																<p class="mb-0">
+																	SM Schmiede</p>
+															</td>
+															<td>
+																<div id="sapId" class="prices-plist-title">BS50-02-B5
+																	<span
+																		class="badge badge-warning ml-1">PV</span><span
+																		class="badge badge-success ml-1">PG</span>
+																</div>
+																<div class="prices-plist-subtitle">Other price list type
+																</div>
+															</td>
+															<td class="text-center prices-sales-val">
+																12,8012
+															</td>
+															<td class="text-center prices-sales-val">
+																7,5554
+															</td>
+															<td
+																class="text-center prices-val-positive prices-amount-sub">
+																15,20
+															</td>
+															<td
+																class="text-center prices-val-positive prices-amount-sub">
+																6,85
+															</td>
+															<td
+																class="text-center prices-val-negative prices-amount-sub">
+																-2,25
+															</td>
+														</tr>
+														<tr id="rowt05">
+															<td id="cat" class="text-center prices-tarif-cell">
+																05
+																<p class="mb-0">
+																	T05 Proxy Highly</p>
+															</td>
+															<td>
+																<div id="sapId" class="prices-plist-title">BS30-04-B8
+																	<span
+																		class="badge badge-warning ml-1">PV</span><span
+																		class="badge badge-success ml-1">PG</span>
+																</div>
+																<div class="prices-plist-subtitle">Another one with
+																	longer
+																	description</div>
+															</td>
+															<td class="text-center prices-sales-val">
+																105,2021
+															</td>
+															<td class="text-center prices-sales-val">
+																215,2598
+															</td>
+															<td
+																class="text-center prices-val-negative prices-amount-sub">
+																-5,95
+															</td>
+															<td
+																class="text-center prices-val-positive prices-amount-sub">
+																18,35
+															</td>
+															<td
+																class="text-center prices-val-positive prices-amount-sub">
+																10,72
+															</td>
+														</tr>
+														<tr id="rowt06">
+															<td id="cat" class="text-center prices-tarif-cell">
+																06
+																<p class="mb-0">
+																	Red Market</p>
+															</td>
+															<td>
+																<div id="sapId" class="prices-plist-title">BS15-09-B6
+																	<span class="badge badge-warning ml-1">PV</span>
+																</div>
+																<div class="prices-plist-subtitle">Another Belgium
+																	market</div>
+																<div id="sapId" class="prices-plist-title mt-3">
+																	BS18-11-B2 <span
+																		class="badge badge-success ml-1">PG</span>
+																</div>
+																<div class="prices-plist-subtitle">Supermarket Belgium
+																	n23
+																</div>
+															</td>
+															<td class="text-center prices-sales-val">
+																98,1598
+															</td>
+															<td class="text-center prices-sales-val">
+																102,5576
+															</td>
+															<td
+																class="text-center prices-val-positive prices-amount-sub">
+																10,20
+															</td>
+															<td
+																class="text-center prices-val-positive prices-amount-sub">
+																15,25
+															</td>
+															<td
+																class="text-center prices-val-positive prices-amount-sub">
+																28,32
+															</td>
+														</tr>
+													</tbody>
+												</table>
+											</div>
+										</div>
+									</div>
+									<div class="item">
+										<div class="row">
+											<div class="col-lg-12 text-center">
+												<div class="row">
+													<div class="col-lg-12 text-center">
+														<span class="badge badge-info section-col-badge">CV</span>
+													</div>
+												</div>
+											</div>
+										</div>
+										<div class="row mt-3 mb-3">
+											<div class="col-lg-5 offset-lg-1">
+												<label class="col-form-label pt-3" for="formGroupExampleInput">PR
+													/ Purchase price ZDPR:<span class="ml-3 prices-zdpr-value">€
+														17,2585</span></label>
+											</div>
+											<div id="searchSalesDiv2" class="col-lg-5 text-right">
+
+											</div>
+										</div>
+										<div class="row">
+											<div class="col-lg-10 offset-lg-1">
+												<table class="table table-responsive-md table-hover mb-3"
+													id="datatable-psales-2">
+													<thead>
+														<tr>
+															<th id="psales2_t1"
+																class="text-center prices-sales-col-tarif">
+																Tarif</th>
+															<th id="psales2_t2" class="prices-sales-col-list">Price
+																list</th>
+															<th id="psales2_t3"
+																class="text-center prices-sales-col-price">
+																Sales price <code>PV</code> </th>
+															<th id="psales2_t3_1"
+																class="text-center prices-sales-col-price">
+																Wholesale price <code>PG</code></th>
+															<th id="psales2_t4"
+																class="text-center prices-sales-col-metric">
+																Markup <code>%</code></th>
+															<th id="psales2_t5"
+																class="text-center prices-sales-col-metric">
+																TAM <code>%</code></th>
+															<th id="psales2_t6"
+																class="text-center prices-sales-col-metric">
+																TMOP <code>%</code></th>
+														</tr>
+													</thead>
+													<tbody>
+														<tr id="rowt04_2">
+															<td class="text-center prices-tarif-cell">
+																04
+																<p class="mb-0">
+																	SM Schmiede</p>
+															</td>
+															<td>
+																<div class="prices-plist-title">BS50-02-B5
+																	<span
+																		class="badge badge-warning ml-1">PV</span><span
+																		class="badge badge-success ml-1">PG</span>
+																</div>
+																<div class="prices-plist-subtitle">Other price list type
+																</div>
+															</td>
+															<td class="text-center prices-sales-val">
+																12,8012
+															</td>
+															<td class="text-center prices-sales-val">
+																7,5554
+															</td>
+															<td
+																class="text-center prices-val-positive prices-amount-sub">
+																15,20
+															</td>
+															<td
+																class="text-center prices-val-positive prices-amount-sub">
+																6,85
+															</td>
+															<td
+																class="text-center prices-val-negative prices-amount-sub">
+																-2,25
+															</td>
+														</tr>
+														<tr id="rowt06_2">
+															<td class="text-center prices-tarif-cell">
+																06
+																<p class="mb-0">
+																	Red Market</p>
+															</td>
+															<td>
+																<div class="prices-plist-title">BS15-09-B6
+																	<span class="badge badge-warning ml-1">PV</span>
+																</div>
+																<div class="prices-plist-subtitle">Another Belgium
+																	market</div>
+																<div class="prices-plist-title mt-3">
+																	BS18-11-B2 <span
+																		class="badge badge-success ml-1">PG</span>
+																</div>
+																<div class="prices-plist-subtitle">Supermarket Belgium
+																	n23
+																</div>
+															</td>
+															<td class="text-center prices-sales-val">
+																98,1598
+															</td>
+															<td class="text-center prices-sales-val">
+																102,5576
+															</td>
+															<td
+																class="text-center prices-val-positive prices-amount-sub">
+																10,20
+															</td>
+															<td
+																class="text-center prices-val-positive prices-amount-sub">
+																15,25
+															</td>
+															<td
+																class="text-center prices-val-positive prices-amount-sub">
+																28,32
+															</td>
+														</tr>
+													</tbody>
+												</table>
+											</div>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+				</section>
+			</div>
+		</div>
+		<!-- End - Subpanel - Sales prices -->
+		<!-- Start - Subpanel - Price grouping -->
+		<div id="section4" class="row mt-5">
+			<div class="col-lg-12">
+				<section class="card card-transparent mb-4">
+					<header class="card-header">
+						<h2 class="card-title">Price grouping</h2>
+						<p class="card-subtitle"></p>
+					</header>
+					<div class="card-body">
+						<div class="row mb-2">
+							<div class="col-lg-4 text-center offset-lg-3">
+								<span class="badge badge-info section-col-badge">Belgium</span>
+							</div>
+							<div class="col-lg-4 text-center">
+								<span class="badge badge-info section-col-badge">Luxembourg</span>
+							</div>
+						</div>
+						<div class="row">
+							<label class="col-sm-3 control-label control-label-sm text-sm-right pt-1">Wholesales
+								AD: </label>
+							<div class="col-sm-4">
+								<div class="input-group input-group-sm">
+									<span class="input-group-prepend">
+										<button class="btn btn-sm btn-default price-grouping-dc"
+											type="button">BS10/03</button>
+									</span>
+									<select class="form-control form-control-sm mb-0">
+										<option value=""></option>
+										<option selected>D1 - DLL - DSD Coca-Cola</option>
+										<option>D2 - DLL - DSD zero markup</option>
+										<option>D3 - DLL - zero ZCOF retail</option>
+										<option>D4 - DLL - DSD Lorraine MU1</option>
+										<option>D5 - DLL - DSD Lorraine MU2</option>
+									</select>
+								</div>
+							</div>
+							<div class="col-sm-4">
+								<div class="input-group input-group-sm">
+									<span class="input-group-prepend">
+										<button class="btn btn-sm btn-default price-grouping-dc"
+											type="button">LS54/03</button>
+									</span>
+									<select class="form-control form-control-sm mb-0">
+										<option value=""></option>
+										<option>D1 - DLL - DSD Coca-Cola</option>
+										<option>D2 - DLL - DSD zero markup</option>
+										<option selected>D3 - DLL - zero ZCOF retail</option>
+										<option>D4 - DLL - DSD Lorraine MU1</option>
+										<option>D5 - DLL - DSD Lorraine MU2</option>
+									</select>
+								</div>
+							</div>
+						</div>
+						<div class="row">
+							<label class="col-sm-3 control-label control-label-sm text-sm-right pt-1">Wholesales
+								Proxy: </label>
+							<div class="col-sm-4">
+								<div class="input-group input-group-sm">
+									<span class="input-group-prepend">
+										<button class="btn btn-sm btn-default price-grouping-dc"
+											type="button">BS10/04</button>
+									</span>
+									<select class="form-control form-control-sm mb-0">
+										<option value=""></option>
+										<option>D1 - DLL - DSD Coca-Cola</option>
+										<option>D2 - DLL - DSD zero markup</option>
+										<option selected>D3 - DLL - zero ZCOF retail</option>
+										<option>D4 - DLL - DSD Lorraine MU1</option>
+										<option>D5 - DLL - DSD Lorraine MU2</option>
+									</select>
+								</div>
+							</div>
+							<div class="col-sm-4">
+								<div class="input-group input-group-sm">
+									<span class="input-group-prepend">
+										<button class="btn btn-sm btn-default price-grouping-dc"
+											type="button">LS54/04</button>
+									</span>
+									<select class="form-control form-control-sm mb-0">
+										<option value=""></option>
+										<option>D1 - DLL - DSD Coca-Cola</option>
+										<option>D2 - DLL - DSD zero markup</option>
+										<option>D3 - DLL - zero ZCOF retail</option>
+										<option selected>D4 - DLL - DSD Lorraine MU1</option>
+										<option>D5 - DLL - DSD Lorraine MU2</option>
+									</select>
+								</div>
+							</div>
+						</div>
+						<div class="row">
+							<label class="col-sm-3 control-label control-label-sm text-sm-right pt-1">Wholesales
+								Shop: </label>
+							<div class="col-sm-4">
+								<div class="input-group input-group-sm">
+									<span class="input-group-prepend">
+										<button class="btn btn-sm btn-default price-grouping-dc"
+											type="button">BS10/05</button>
+									</span>
+									<select class="form-control form-control-sm mb-0">
+										<option value=""></option>
+										<option>D1 - DLL - DSD Coca-Cola</option>
+										<option>D2 - DLL - DSD zero markup</option>
+										<option>D3 - DLL - zero ZCOF retail</option>
+										<option>D4 - DLL - DSD Lorraine MU1</option>
+										<option selected>D5 - DLL - DSD Lorraine MU2</option>
+									</select>
+								</div>
+							</div>
+							<div class="col-sm-4">
+								<div class="input-group input-group-sm">
+									<span class="input-group-prepend">
+										<button class="btn btn-sm btn-default price-grouping-dc"
+											type="button">LS54/05</button>
+									</span>
+									<select class="form-control form-control-sm mb-0">
+										<option value=""></option>
+										<option selected>D1 - DLL - DSD Coca-Cola</option>
+										<option>D2 - DLL - DSD zero markup</option>
+										<option>D3 - DLL - zero ZCOF retail</option>
+										<option>D4 - DLL - DSD Lorraine MU1</option>
+										<option>D5 - DLL - DSD Lorraine MU2</option>
+									</select>
+								</div>
+							</div>
+						</div>
+						<div class="row">
+							<hr class="col-lg-9 offset-lg-1 dotted mt-1 mb-2">
+						</div>
+						<div class="row">
+							<label class="col-sm-3 control-label control-label-sm text-sm-right pt-1">Retail AD:
+							</label>
+							<div class="col-sm-4">
+								<div class="input-group input-group-sm">
+									<span class="input-group-prepend">
+										<button class="btn btn-sm btn-default price-grouping-dc"
+											type="button">BS90/03</button>
+									</span>
+									<select class="form-control form-control-sm mb-0">
+										<option value=""></option>
+										<option>D1 - DLL - DSD Coca-Cola</option>
+										<option>D2 - DLL - DSD zero markup</option>
+										<option selected>D3 - DLL - zero ZCOF retail</option>
+										<option>D4 - DLL - DSD Lorraine MU1</option>
+										<option>D5 - DLL - DSD Lorraine MU2</option>
+									</select>
+								</div>
+							</div>
+							<div class="col-sm-4">
+								<div class="input-group input-group-sm">
+									<span class="input-group-prepend">
+										<button class="btn btn-sm btn-default price-grouping-dc"
+											type="button">LS90/03</button>
+									</span>
+									<select class="form-control form-control-sm mb-0">
+										<option value=""></option>
+										<option>D1 - DLL - DSD Coca-Cola</option>
+										<option>D2 - DLL - DSD zero markup</option>
+										<option>D3 - DLL - zero ZCOF retail</option>
+										<option selected>D4 - DLL - DSD Lorraine MU1</option>
+										<option>D5 - DLL - DSD Lorraine MU2</option>
+									</select>
+								</div>
+							</div>
+						</div>
+						<div class="row">
+							<label class="col-sm-3 control-label control-label-sm text-sm-right pt-1">Retail
+								Proxy: </label>
+							<div class="col-sm-4">
+								<div class="input-group input-group-sm">
+									<span class="input-group-prepend">
+										<button class="btn btn-sm btn-default price-grouping-dc"
+											type="button">BS90/04</button>
+									</span>
+									<select class="form-control form-control-sm mb-0">
+										<option value=""></option>
+										<option selected>D1 - DLL - DSD Coca-Cola</option>
+										<option>D2 - DLL - DSD zero markup</option>
+										<option>D3 - DLL - zero ZCOF retail</option>
+										<option>D4 - DLL - DSD Lorraine MU1</option>
+										<option>D5 - DLL - DSD Lorraine MU2</option>
+									</select>
+								</div>
+							</div>
+							<div class="col-sm-4">
+								<div class="input-group input-group-sm">
+									<span class="input-group-prepend">
+										<button class="btn btn-sm btn-default price-grouping-dc"
+											type="button">LS90/04</button>
+									</span>
+									<select class="form-control form-control-sm mb-0">
+										<option value=""></option>
+										<option>D1 - DLL - DSD Coca-Cola</option>
+										<option>D2 - DLL - DSD zero markup</option>
+										<option>D3 - DLL - zero ZCOF retail</option>
+										<option>D4 - DLL - DSD Lorraine MU1</option>
+										<option selected>D5 - DLL - DSD Lorraine MU2</option>
+									</select>
+								</div>
+							</div>
+						</div>
+						<div class="row">
+							<label class="col-sm-3 control-label control-label-sm text-sm-right pt-1">Retail
+								Shop: </label>
+							<div class="col-sm-4">
+								<div class="input-group input-group-sm">
+									<span class="input-group-prepend">
+										<button class="btn btn-sm btn-default price-grouping-dc"
+											type="button">BS90/05</button>
+									</span>
+									<select class="form-control form-control-sm mb-0">
+										<option value=""></option>
+										<option>D1 - DLL - DSD Coca-Cola</option>
+										<option>D2 - DLL - DSD zero markup</option>
+										<option>D3 - DLL - zero ZCOF retail</option>
+										<option selected>D4 - DLL - DSD Lorraine MU1</option>
+										<option>D5 - DLL - DSD Lorraine MU2</option>
+									</select>
+								</div>
+							</div>
+							<div class="col-sm-4">
+								<div class="input-group input-group-sm">
+									<span class="input-group-prepend">
+										<button class="btn btn-sm btn-default price-grouping-dc"
+											type="button">LS90/05</button>
+									</span>
+									<select class="form-control form-control-sm mb-0">
+										<option value=""></option>
+										<option>D1 - DLL - DSD Coca-Cola</option>
+										<option>D2 - DLL - DSD zero markup</option>
+										<option selected>D3 - DLL - zero ZCOF retail</option>
+										<option>D4 - DLL - DSD Lorraine MU1</option>
+										<option>D5 - DLL - DSD Lorraine MU2</option>
+									</select>
+								</div>
+							</div>
+						</div>
+					</div>
+				</section>
+			</div>
+		</div>
+		<!-- End - Subpanel - Price grouping -->
+		<!-- Start - Subpanel - Others -->
+		<div id="section5" class="row mt-5">
+			<div class="col-lg-12">
+				<section class="card card-transparent mb-4">
+					<header class="card-header">
+						<div class="card-actions">
+							<a href="#" class="card-action card-action-toggle" data-card-toggle></a>
+						</div>
+
+						<h2 class="card-title">Others</h2>
+						<p class="card-subtitle"></p>
+					</header>
+					<div class="card-body">
+						<div class="row">
+							<label class="col-sm-3 control-label control-label-sm text-sm-right pt-1">Prepriced:
+							</label>
+							<div class="col-sm-5">
+								<div class="checkbox-custom mt-1">
+									<input type="checkbox" checked="" id="checkboxExample2">
+									<label for="checkboxExample2"></label>
+								</div>
+							</div>
+						</div>
+						<div class="row">
+							<label class="col-sm-3 control-label control-label-sm text-sm-right pt-1">Admin fee:
+							</label>
+							<div class="col-sm-5">
+								<div class="checkbox-custom mt-1">
+									<input type="checkbox" id="checkboxExample2" checked>
+									<label for="checkboxExample2"></label>
+								</div>
+							</div>
+						</div>
+						<div class="row">
+							<label class="col-sm-3 control-label control-label-sm text-sm-right pt-1">Petit lion:
+							</label>
+							<div class="col-sm-5">
+								<div class="checkbox-custom mt-1">
+									<input type="checkbox" id="checkboxExample2" checked>
+									<label for="checkboxExample2"></label>
+								</div>
+							</div>
+						</div>
+						<div class="row">
+							<hr class="col-lg-8 dotted short prices-others-divider">
+						</div>
+						<div class="row">
+							<label class="col-sm-3 control-label control-label-sm text-sm-right pt-1">Price type:
+							</label>
+							<div class="col-sm-5">
+								<select class="form-control form-control-sm mb-0">
+									<option value=""></option>
+									<option>0 - Critical</option>
+									<option>1 - KVI</option>
+									<option>2 - Background</option>
+									<option>3 - Foreground</option>
+									<option selected>4 - First place</option>
+								</select>
+							</div>
+						</div>
+					</div>
+				</section>
+			</div>
+		</div>
+		<!-- End - Subpanel - Others-->
+	</div>
+</div>
+<!-- End - Panel - Prices  -->
+<!-- Modal pdate -->
+<div id="modal_pdate" class="zoom-anim-dialog modal-block modal-block-lg mfp-hide">
+	<section class="card">
+		<header class="card-header">
+			<h2 class="card-title">Select date</h2>
+			<p class="card-subtitle">See changes expected on the purchase price.</p>
+		</header>
+		<div class="card-body ">
+			<div class="row ">
+				<div class="col-lg-6 offset-lg-1">
+					<div class="mt-3" id="pDatePicker" data-plugin-datepicker data-plugin-skin="primary"
+						data-plugin-options='{ "startDate": "12/07/2024","format": "dd/mm/yyyy", "todayBtn": true, "weekStart":1  }'>
+					</div>
+				</div>
+				<div class="col-lg-4 offset-lg-1">
+					<table class="table table-responsive table-sm table-hover mb-0" id="datatable-pdate">
+						<thead>
+							<tr>
+								<th id="headerPrices" class="text-center prices-date-header">Purchase
+									price changes on</th>
+							</tr>
+						</thead>
+						<tbody>
+							<tr data-item-id="1"
+								onclick="javascript:App.FVPrices.setPriceDateSelected('1721260800000')">
+								<td class="text-center"><span>20240718</span>18/07/2024</td>
+							</tr>
+							<tr data-item-id="1"
+								onclick="javascript:App.FVPrices.setPriceDateSelected('1721692800000')">
+								<td class="text-center"><span>20240723</span>23/07/2024</td>
+							</tr>
+							<tr data-item-id="1"
+								onclick="javascript:App.FVPrices.setPriceDateSelected('1722124800000')">
+								<td class="text-center"><span>20240728</span>28/07/2024</td>
+							</tr>
+							<tr data-item-id="1"
+								onclick="javascript:App.FVPrices.setPriceDateSelected('1722384000000')">
+								<td class="text-center"><span>20240731</span>31/07/2024</td>
+							</tr>
+							<tr data-item-id="1"
+								onclick="javascript:App.FVPrices.setPriceDateSelected('1722729600000')">
+								<td class="text-center"><span>20240804</span>04/08/2024</td>
+							</tr>
+							<tr data-item-id="1">
+								<td class="text-center"><span>20240810</span>10/08/2024</td>
+							</tr>
+							<tr data-item-id="1">
+								<td class="text-center"><span>20240815</span>15/08/2024</td>
+							</tr>
+						</tbody>
+					</table>
+				</div>
+			</div>
+
+		</div>
+		<footer class="card-footer">
+			<div class="row">
+				<div class="col-md-12 text-right">
+					<button class="btn btn-default modal-dismiss" onclick="onClosePriceDate()">Confirm</button>
+				</div>
+			</div>
+		</footer>
+	</section>
+</div>
+<!-- End Modal pdate -->
+<!-- Modal price history -->
+<div id="modal_phistory" class="zoom-anim-dialog modal-block modal-block-lg mfp-hide">
+	<section class="card">
+		<header class="card-header pb-1">
+			<h2 class="card-title">Sales price history</h2>
+			<p class="card-subtitle">Select tarif and date range to see the sales price history</p>
+			<button type="button" class="close modal-dismiss prices-modal-close-btn" data-dismiss="modal"
+				aria-label="Close">
+				<span aria-hidden="true">&times;</span>
+			</button>
+		</header>
+		<div class="card-body pt-0">
+			<div class="row prices-history-filter-bar pt-3 pb-3 p-1 ">
+				<label class="col-lg-1 control-label text-lg-right pt-1">Tarif: </label>
+				<div class="col-lg-3">
+					<select class="form-control form-control-sm mb-0">
+						<option value="01" selected>01 - Official</option>
+						<option value="02">02 - SM Local</option>
+						<option value="03">03 - Supermarket</option>
+						<option value="04">04 - SM Schemiede</option>
+						<option value="05">05 - T05 Proxy Highly</option>
+						<option value="06">06 - Red Market</option>
+					</select>
+				</div>
+				<label class="col-lg-1 control-label text-lg-right pt-1">From: </label>
+				<div class="col-lg-6">
+					<div id="selSalesPriceHistoryRange" class="input-group input-group-sm">
+						<select class="form-control form-control-sm" id="ms_example9">
+							<option value="o1">Last 15 days</option>
+							<option value="o2" selected>Last month</option>
+							<option value="o3">Last 3 months</option>
+							<option value="o4">Last 6 months</option>
+							<!-- <option value="o5">Last year</option> -->
+						</select>
+						<span class="input-group-append">
+							<a href="#" onclick="javascript:App.FVPrices.switchSalesPriceDateInput()"
+								class="btn-tertiary text-center prices-input-addon-btn"><i
+									class="fas fa-calendar prices-history-addon-icon mt-2"></i></a>
+						</span>
+					</div>
+					<div id="selSalesPriceHistoryDates" class="input-daterange input-group input-group-sm"
+						data-plugin-datepicker
+						data-plugin-options='{ "endDate": "14/08/2024","format": "dd/mm/yyyy", "todayBtn": true, "todayHighlight": true, "weekStart":1,"orientation":"bottom"  }'>
+						<span class="input-group-prepend">
+							<span class="input-group-text input-group-addon-sm" tabindex="-1">
+								<i class="fas fa-calendar-alt"></i>
+							</span>
+						</span>
+						<input type="text" class="form-control form-control-sm" name="start" value="" autocomplete="off"
+							autocorrect="off" spellcheck="false">
+						<span class="input-group-text input-group-addon-sm border-left-0 border-right-0 rounded-0">
+							to
+						</span>
+						<input type="text" class="form-control form-control-sm" name="end" value="" autocomplete="off"
+							autocorrect="off" spellcheck="false">
+						<span class="input-group-append">
+							<a href="#" onclick="javascript:App.FVPrices.switchToSalesPriceRange()"
+								class="btn-tertiary text-center prices-input-addon-btn"><i
+									class="fas fa-list prices-history-addon-icon mt-2"></i></a>
+						</span>
+					</div>
+				</div>
+				<div class="col-lg-1">
+					<button class="btn btn-xs btn-default" onclick="App.FVPrices.showSalesPriceHistory()">Go</button>
+				</div>
+			</div>
+			<div class="row h_details">
+				<div class="col-lg-12">
+					<table class="table table-responsive-md table-sm mb-0 table-hover" id="datatable-psalesh">
+						<thead>
+							<tr>
+								<th class="prices-history-col-date">Date</th>
+								<th class="text-center prices-history-col-metric" rel="tooltip"
+									title="PR / Purchase price ZDPR">PR <br><code>ZDPR</code></th>
+								<th class="text-center prices-history-col-metric" rel="tooltip"
+									title="PG / Wholesale price ZPR0">PG <br><code>ZPR0</code></th>
+								<th class="text-center prices-history-col-metric" rel="tooltip"
+									title="PV VAT in / Sales price VKP0">PV <br><code>VKP0</code></th>
+								<th class="text-center prices-history-col-metric">Markup
+									<br><code>%</code>
+								</th>
+								<th class="text-center prices-history-col-metric">TAM
+									<br><code>%</code>
+								</th>
+								<th class="text-center prices-history-col-metric">TMOP
+									<br><code>%</code>
+								</th>
+							</tr>
+						</thead>
+						<tbody>
+							<tr>
+								<td>01/08/2024</td>
+								<td class="text-center prices-history-val">1,0012</td>
+								<td class="text-center prices-history-val">1,1032</td>
+								<td class="text-center prices-history-val">1,4043</td>
+								<td class="text-center prices-val-positive">9,09</td>
+								<td class="text-center prices-val-positive">16,71</td>
+								<td class="text-center prices-val-positive">24,29</td>
+							</tr>
+							<tr>
+								<td>02/08/2024</td>
+								<td class="text-center prices-history-val">1,0012</td>
+								<td class="text-center prices-history-val">1,1032</td>
+								<td class="text-center prices-history-val">1,4043</td>
+								<td class="text-center prices-val-positive">9,09</td>
+								<td class="text-center prices-val-positive">16,71</td>
+								<td class="text-center prices-val-positive">24,29</td>
+							</tr>
+							<tr>
+								<td>03/08/2024</td>
+								<td class="text-center prices-history-val">1,0111</td>
+								<td class="text-center prices-history-val">1,1123</td>
+								<td class="text-center prices-history-val">1,4543</td>
+								<td class="text-center prices-val-positive">9,25</td>
+								<td class="text-center prices-val-positive">16,80</td>
+								<td class="text-center prices-val-positive">24,50</td>
+							</tr>
+							<tr>
+								<td>04/08/2024</td>
+								<td class="text-center prices-history-val">1,0154</td>
+								<td class="text-center prices-history-val">1,1187</td>
+								<td class="text-center prices-history-val">1,4556</td>
+								<td class="text-center prices-val-positive">9,25</td>
+								<td class="text-center prices-val-positive">16,80</td>
+								<td class="text-center prices-val-positive">24,50</td>
+							</tr>
+							<tr>
+								<td>05/08/2024</td>
+								<td class="text-center prices-history-val">1,0334</td>
+								<td class="text-center prices-history-val">1,1454</td>
+								<td class="text-center prices-history-val">1,5276</td>
+								<td class="text-center prices-val-positive">9,31</td>
+								<td class="text-center prices-val-positive">16,83</td>
+								<td class="text-center prices-val-positive">24,15</td>
+							</tr>
+							<tr>
+								<td>06/08/2024</td>
+								<td class="text-center prices-history-val">1,0332</td>
+								<td class="text-center prices-history-val">1,1454</td>
+								<td class="text-center prices-history-val">1,5265</td>
+								<td class="text-center prices-val-positive">9,31</td>
+								<td class="text-center prices-val-positive">16,83</td>
+								<td class="text-center prices-val-positive">24,15</td>
+							</tr>
+							<tr>
+								<td>07/08/2024</td>
+								<td class="text-center prices-history-val">1,0665</td>
+								<td class="text-center prices-history-val">1,1845</td>
+								<td class="text-center prices-history-val">1,5565</td>
+								<td class="text-center prices-val-negative">-0,25</td>
+								<td class="text-center prices-val-positive">16,33</td>
+								<td class="text-center prices-val-positive">22,15</td>
+							</tr>
+							<tr>
+								<td>08/08/2024</td>
+								<td class="text-center prices-history-val">1,0876</td>
+								<td class="text-center prices-history-val">1,1556</td>
+								<td class="text-center prices-history-val">1,5334</td>
+								<td class="text-center prices-val-positive">0,28</td>
+								<td class="text-center prices-val-negative">-3,25</td>
+								<td class="text-center prices-val-positive">21,01</td>
+							</tr>
+							<tr>
+								<td>09/08/2024</td>
+								<td class="text-center prices-history-val">1,1554</td>
+								<td class="text-center prices-history-val">1,2565</td>
+								<td class="text-center prices-history-val">1,8276</td>
+								<td class="text-center prices-val-positive">5,29</td>
+								<td class="text-center prices-val-positive">16,25</td>
+								<td class="text-center prices-val-positive">22,05</td>
+							</tr>
+							<tr>
+								<td>10/08/2024</td>
+								<td class="text-center prices-history-val">1,1587</td>
+								<td class="text-center prices-history-val">1,2555</td>
+								<td class="text-center prices-history-val">1,8243</td>
+								<td class="text-center prices-val-positive">5,29</td>
+								<td class="text-center prices-val-positive">16,25</td>
+								<td class="text-center prices-val-positive">22,05</td>
+							</tr>
+							<tr>
+								<td>11/08/2024</td>
+								<td class="text-center prices-history-val">1,1864</td>
+								<td class="text-center prices-history-val">1,2984</td>
+								<td class="text-center prices-history-val">1,9123</td>
+								<td class="text-center prices-val-positive">10,31</td>
+								<td class="text-center prices-val-positive">18,22</td>
+								<td class="text-center prices-val-positive">23,09</td>
+							</tr>
+							<tr>
+								<td>12/08/2024</td>
+								<td class="text-center prices-history-val">1,1887</td>
+								<td class="text-center prices-history-val">1,2945</td>
+								<td class="text-center prices-history-val">1,9174</td>
+								<td class="text-center prices-val-positive">10,31</td>
+								<td class="text-center prices-val-positive">18,22</td>
+								<td class="text-center prices-val-positive">23,09</td>
+							</tr>
+							<tr>
+								<td>13/08/2024</td>
+								<td class="text-center prices-history-val">1,1825</td>
+								<td class="text-center prices-history-val">1,2978</td>
+								<td class="text-center prices-history-val">1,9147</td>
+								<td class="text-center prices-val-positive">10,31</td>
+								<td class="text-center prices-val-positive">18,22</td>
+								<td class="text-center prices-val-positive">23,09</td>
+							</tr>
+							<tr>
+								<td>14/08/2024</td>
+								<td class="text-center prices-history-val">1,2234</td>
+								<td class="text-center prices-history-val">1,5134</td>
+								<td class="text-center prices-history-val">2,0176</td>
+								<td class="text-center prices-val-positive">15,10</td>
+								<td class="text-center prices-val-positive">22,01</td>
+								<td class="text-center prices-val-positive">28,09</td>
+							</tr>
+							<tr>
+								<td>15/08/2024</td>
+								<td class="text-center prices-history-val">1,2287</td>
+								<td class="text-center prices-history-val">1,5123</td>
+								<td class="text-center prices-history-val">2,0165</td>
+								<td class="text-center prices-val-positive">15,10</td>
+								<td class="text-center prices-val-positive">22,01</td>
+								<td class="text-center prices-val-positive">28,09</td>
+							</tr>
+						</tbody>
+					</table>
+				</div>
+			</div>
+
+		</div>
+		<footer class="card-footer h_details">
+			<div class="row">
+				<div class="col-lg-3">
+					<div id="sapId" class="prices-plist-title">BS10-01-B1 <span class="badge badge-warning">PV</span>
+					</div>
+					<div class="prices-plist-subtitle">Belgium supermarket</div>
+				</div>
+				<div class="col-lg-3">
+					<div id="sapId" class="prices-plist-title">BS90-01-B1 <span class="badge badge-success">PG</span>
+					</div>
+					<div class="prices-plist-subtitle">Other description here</div>
+				</div>
+			</div>
+		</footer>
+	</section>
+</div>
+<!-- End Modal price history -->
 <script>App.FVPrices.initialize();</script>
