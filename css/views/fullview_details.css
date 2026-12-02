@@ -197,7 +197,7 @@ html.fixed .inner-wrapper {
 
 /* Target: Icon column container <div class="widget-summary-col widget-summary-col-icon summary-icon-col"> in left summary header */
 .summary-icon-col {
-    vertical-align: middle;
+    vertical-align: middle !important;
 }
 
 /* Target: GTIN / SAP ID summary value container <div class="gtin-summary-item"> value text */
@@ -383,6 +383,16 @@ p#txtRequired {
 #fActivation select {
     font-size: smaller;
     min-width: 17em;
+}
+
+/* Target: New prices first navigation level item (for product update reactivation)  */
+.pPricesNew {
+    background: darkorange;
+}
+
+/* Target: "New" badge for New prices first navigation level item (for product update reactivation)  */
+.pPricesNew a span {
+    font-size: xx-small !important;
 }
 
 /* Target: Second-level section breadcrumb navigation bar <nav class="second-level-nav"> */
