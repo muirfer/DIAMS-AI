@@ -40,22 +40,33 @@
 		<section class="card card-transparent mb-4">
 			<header class="card-header">
 				<h2 class="card-title">Links</h2>
-				<p class="card-subtitle">Click to<a href="#" class="mb-1 mt-1 mr-1 ml-2" style="font-size: larger;"><i
-							class="fas fa-file-excel mr-1"></i>download below content
-						to Excel</a></p>
+				<p class="card-subtitle"></p>
 			</header>
 			<div class="card-body">
+				<div class="row">
+					<div class="col-lg-11 offset-lg-1">
+						<!-- Links toolbar -->
+						<div class="form-group row p-2" style="background:mintcream;">
+							<div class="col-lg-12 text-right">
+								<button class="btn btn-sm btn-link" type="button" onclick="addRow();">
+									<span class="fas fa-file-excel"></span> Download
+									to Excel
+								</button>
+							</div>
+						</div>
+					</div>
+				</div>
 				<div class="row">
 					<div class="col-lg-11 offset-lg-1">
 						<table class="table table-responsive-md table-hover mb-3">
 							<thead>
 								<tr class="links-table-thead">
 									<th class="text-center" style="width: 10%;">Type</th>
-									<th style="width: 30%;">Component SAP ID & Description</th>
-									<th class="text-center" style="width: 13%;">Component UoM</th>
-									<th class="text-center" style="width: 17%;">Number of components</th>
-									<th class="text-center" style="width: 22%;">Free quantity</th>
-									<th class="text-center" style="width: 7%;"></th>
+									<th style="width: 40%;">Component SAP ID & Description</th>
+									<th class="text-center" style="width: 12%;">Component UoM</th>
+									<th class="text-center" style="width: 16%;">Number of components</th>
+									<th class="text-center" style="width: 16%;">Free quantity</th>
+									<th class="text-center" style="width: 6%;"></th>
 								</tr>
 							</thead>
 							<tbody id="tableBody">
@@ -79,14 +90,14 @@
 									</td>
 									<td class="text-center">
 										<div class="row">
-											<input type="text" value="315"
+											<input id="f5" type="text" value="315"
 												class="form-control form-control-sm col-lg-8 offset-lg-2 text-center"
 												autocomplete="off" autocorrect="off" spellcheck="false">
 										</div>
 									</td>
 									<td class="text-center">
 										<div class="row">
-											<input type="text" value=""
+											<input type="text" value="125"
 												class="form-control form-control-sm col-lg-8 offset-lg-2 text-center"
 												autocomplete="off" autocorrect="off" spellcheck="false">
 										</div>
@@ -103,7 +114,8 @@
 										<div class="links-sap-id">
 											98765432
 										</div>
-										<div class="links-desc-title">Other Off links description</div>
+										<div class="links-desc-title">Other Off
+											links description</div>
 									</td>
 									<td class="text-center">
 										<div class="row">
@@ -121,7 +133,7 @@
 									</td>
 									<td class="text-center">
 										<div class="row">
-											<input type="text" value="25,52"
+											<input type="text" value="9"
 												class="form-control form-control-sm col-lg-8 offset-lg-2 text-center"
 												autocomplete="off" autocorrect="off" spellcheck="false">
 										</div>
@@ -149,14 +161,14 @@
 									</td>
 									<td class="text-center">
 										<div class="row">
-											<input type="text" value="915"
+											<input id="f5" type="text" value="915"
 												class="form-control form-control-sm col-lg-8 offset-lg-2 text-center"
 												autocomplete="off" autocorrect="off" spellcheck="false">
 										</div>
 									</td>
 									<td class="text-center">
 										<div class="row">
-											<input type="text" value=""
+											<input type="text" value="22"
 												class="form-control form-control-sm col-lg-8 offset-lg-2 text-center"
 												autocomplete="off" autocorrect="off" spellcheck="false">
 										</div>
@@ -185,14 +197,14 @@
 									</td>
 									<td class="text-center">
 										<div class="row">
-											<input type="text" value="128"
+											<input id="f5" type="text" value="128"
 												class="form-control form-control-sm col-lg-8 offset-lg-2 text-center"
 												autocomplete="off" autocorrect="off" spellcheck="false">
 										</div>
 									</td>
 									<td class="text-center">
 										<div class="row">
-											<input type="text" value=""
+											<input type="text" value="311"
 												class="form-control form-control-sm col-lg-8 offset-lg-2 text-center"
 												autocomplete="off" autocorrect="off" spellcheck="false">
 										</div>

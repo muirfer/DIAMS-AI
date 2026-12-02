@@ -1879,6 +1879,11 @@ p#txtRequired {
     background: snow;
 }
 
+/* Target: Centered checkbox <div class="checkbox-custom ... ed-dutyp-centered-checkbox"> in Excise duties */
+.ed-dutyp-centered-checkbox {
+    margin-left: 45%;
+}
+
 
 /* --------------------------------------------------------------------------
    2.9 Panel: Links (#pLinks)
