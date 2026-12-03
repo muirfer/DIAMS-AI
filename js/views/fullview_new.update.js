@@ -59,6 +59,7 @@
             if (!$('#datatable-purh').length) return;
             $('#datatable-purh').dataTable({
                 dom: '<"row"<"col-lg-6"l><"col-lg-6"f>><"table-responsive"t>p',
+                pageLength: 6,
                 aaSorting: [
                     [2, 'desc']
                 ]
@@ -68,16 +69,17 @@
             var element = $('#datatable-purh_filter').detach();
             $('#searchPurHistoryDiv').append(element);
             $('#searchPurHistoryDiv label').css("width", "100%");
+            $('#searchPurHistoryDiv input').addClass("form-control-sm");
 
             $("#purh_t1").css("width", "22%");
             //$("#purh_t2").css("width","15%")
-            $("#purh_t3").css("width", "10%");
-            $("#purh_t4").css("width", "5%");
-            $("#purh_t5").css("width", "5%");
-            $("#purh_t6").css("width", "7%");
-            $("#purh_t7").css("width", "7%");
-            $("#purh_t8").css("width", "22%");
-            $("#purh_t9").css("width", "22%");
+            $("#purh_t3").css("width", "11%");
+            $("#purh_t4").css("width", "6%");
+            $("#purh_t5").css("width", "9%");
+            $("#purh_t6").css("width", "6%");
+            $("#purh_t7").css("width", "6%");
+            $("#purh_t8").css("width", "20%");
+            $("#purh_t9").css("width", "20%");
         },
         /**
          *  On load, store all fields original values

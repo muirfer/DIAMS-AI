@@ -1,76 +1,79 @@
 <style>
-	/* Target: <div class="col-lg-12 beautify-scroll ..."> scrollable wrapper inside #pChangeMain */
-	div#pChangeMain .beautify-scroll {
-		height: 20rem;
-	}
+    /* Target: <div class="col-lg-12 beautify-scroll ..."> scrollable wrapper inside #pChangeMain */
+    div#pChangeMain .beautify-scroll {
+        height: 20rem;
+    }
 
-	/* Target: <table id="tLog"> update requests summary table */
-	table#tLog {
-		width: 100% !important;
-		max-width: 100% !important;
-		font-size: smaller;
-	}
+    /* Target: <table id="tLog"> update requests summary table */
+    table#tLog {
+        width: 100% !important;
+        max-width: 100% !important;
+        font-size: smaller;
+    }
 
-	/* Target: <span class="badge ..."> action type badge ("UR", "U") in column 1 of table#tLog */
-	table#tLog tr td .badge {
-		font-size: small;
-	}
+    /* Target: <span class="badge ..."> action type badge ("UR", "U") in column 1 of table#tLog */
+    table#tLog tr td .badge {
+        font-size: small;
+    }
 
-	/* Target: <i> status icons in column 3 of table#tLog */
-	table#tLog tr td i {
-		font-size: larger;
-	}
+    /* Target: <i> status icons in column 3 of table#tLog */
+    table#tLog tr td i {
+        font-size: larger;
+    }
 
-	/* Target: <i class="... fa-plus"> new/pending status icon in column 3 of table#tLog */
-	table#tLog tr td i.fa-plus {
-		color: darkgray;
-	}
+    /* Target: <i class="... fa-plus"> new/pending status icon in column 3 of table#tLog */
+    table#tLog tr td i.fa-plus {
+        color: darkgray;
+    }
 
-	/* Target: <i class="... fa-check"> updated/approved L1 status icon in column 3 of table#tLog */
-	table#tLog tr td i.fa-check {
-		color: darkgreen;
-	}
+    /* Target: <i class="... fa-check"> updated/approved L1 status icon in column 3 of table#tLog */
+    table#tLog tr td i.fa-check {
+        color: darkgreen;
+    }
 
-	/* Target: <i class="... fa-check-double"> approved L2 status icon in column 3 of table#tLog */
-	table#tLog tr td i.fa-check-double {
-		color: darkblue;
-	}
+    /* Target: <i class="... fa-check-double"> approved L2 status icon in column 3 of table#tLog */
+    table#tLog tr td i.fa-check-double {
+        color: darkblue;
+    }
 
-	/* Target: <i class="... fa-ban"> rejected status icon in column 3 of table#tLog */
-	table#tLog tr td i.fa-ban {
-		color: darkred;
-	}
+    /* Target: <i class="... fa-ban"> rejected status icon in column 3 of table#tLog */
+    table#tLog tr td i.fa-ban {
+        color: darkred;
+    }
 </style>
 
 <div class="col-lg-12 beautify-scroll pl-1 pr-0">
     <table id="tLog" class=" table table-hover table-responsive-md table-sm mb-0">
         <tbody class="pr-0">
-            <tr id="rf2" onclick="javascript:App.CRUpdate.focusOnChange(this.id)">
+            <!-- Update Request (New) -->
+            <tr>
                 <td class="text-center" style="width: 10%;">
                     <span class="badge badge-warning" data-toggle="tooltip" data-placement="bottom"
                         title="Update Request">UR</span>
                 </td>
-                <td style="width: 75%;">Net weight (EA)</td>
+                <td style="width: 75%;">Field label</td>
+                <td class="text-center" style="width: 15%;">
+                    <i class="fas fa-plus" data-toggle="tooltip" data-placement="bottom" title="New"></i>
+                </td>
+            </tr>
+            <!-- Update Request (Updated) -->
+            <tr>
+                <td class="text-center" style="width: 10%;">
+                    <span class="badge badge-warning" data-toggle="tooltip" data-placement="bottom"
+                        title="Update Request">UR</span>
+                </td>
+                <td style="width: 75%;">Field label</td>
                 <td class="text-center" style="width: 15%;">
                     <i class="fas fa-check" data-toggle="tooltip" data-placement="bottom" title="Updated"></i>
                 </td>
             </tr>
-            <tr id="rf3" onclick="javascript:App.CRUpdate.focusOnChange(this.id)">
+            <!-- Update Request (Rejected) -->
+            <tr>
                 <td class="text-center" style="width: 10%;">
                     <span class="badge badge-warning" data-toggle="tooltip" data-placement="bottom"
                         title="Update Request">UR</span>
                 </td>
-                <td style="width: 75%;">Item set</td>
-                <td class="text-center" style="width: 15%;">
-                    <i class="fas fa-check" data-toggle="tooltip" data-placement="bottom" title="Updated"></i>
-                </td>
-            </tr>
-            <tr id="rf4" onclick="javascript:App.CRUpdate.focusOnChange(this.id)">
-                <td class="text-center" style="width: 10%;">
-                    <span class="badge badge-warning" data-toggle="tooltip" data-placement="bottom"
-                        title="Update Request">UR</span>
-                </td>
-                <td style="width: 75%;">Dangerous symbos (GHS)</td>
+                <td style="width: 75%;">Field label</td>
                 <td class="text-center" style="width: 15%;">
                     <i class="fas fa-ban" data-toggle="tooltip" data-placement="bottom" title="Rejected"></i>
                 </td>

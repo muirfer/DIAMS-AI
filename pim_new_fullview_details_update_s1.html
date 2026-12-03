@@ -155,7 +155,7 @@
 					<div id="pChange" class="card card-default" style="display: none;">
 						<div class="card-header">
 							<h4 class="card-title m-0">
-								<a id="titleDet" class="accordion-toggle acc-title" data-toggle="collapse"
+								<a id="titleDet" class="accordion-toggle accordion-header-title" data-toggle="collapse"
 									data-parent="#accordion3" href="#accChangeRequest">
 									<span id="actionBadge" class="badge badge-info" data-toggle="tooltip"
 										data-placement="left" title="Updated"
@@ -174,56 +174,52 @@
 								<div class="col-lg-12 beautify-scroll pl-1 pr-0">
 									<table id="tLog" class="table table-hover table-responsive-md table-sm mb-0">
 										<tbody class="pr-0">
-											<tr id="rf1" style="display: none;"
-												onclick="javascript:App.FVUpdate.focusOnChange(this.id)">
-												<td style="text-align: center;width: 10%;">
-													<span class="badge badge-info" style="font-size: larger;"
-														data-toggle="tooltip" data-placement="bottom"
-														title="Updated">U</span>
+											<tr id="rf1" onclick="javascript:App.FVUpdate.focusOnChange(this.id)"
+												style="display:none">
+												<td class="text-center" style="width: 10%;">
+													<span class="badge badge-info" data-toggle="tooltip"
+														data-placement="bottom" title="Updated">U</span>
 												</td>
 												<td style="width: 75%;">Product creation date</td>
-												<td style="text-align: right;width: 15%;">
-													<i class="fas fa-plus" style="color: darkgray;font-size: larger;"
-														data-toggle="tooltip" data-placement="bottom" title="New"></i>
+												<td class="text-center" style="width: 15%;">
+													<i class="fas fa-plus" data-toggle="tooltip" data-placement="bottom"
+														title="New"></i>
 												</td>
 											</tr>
-											<tr id="rf2" style="display: none;"
-												onclick="javascript:App.FVUpdate.focusOnChange(this.id)">
-												<td style="text-align: center;width: 10%;">
-													<span class="badge badge-info" style="font-size: larger;"
-														data-toggle="tooltip" data-placement="bottom"
-														title="Updated">U</span>
+											<tr id="rf2" onclick="javascript:App.FVUpdate.focusOnChange(this.id)"
+												style="display:none">
+												<td class="text-center" style="width: 10%;">
+													<span class="badge badge-info" data-toggle="tooltip"
+														data-placement="bottom" title="Updated">U</span>
 												</td>
 												<td style="width: 75%;">Net weight (EA)</td>
-												<td style="text-align: right;width: 15%;">
-													<i class="fas fa-plus" style="color: darkgray;font-size: larger;"
-														data-toggle="tooltip" data-placement="bottom" title="New"></i>
+												<td class="text-center" style="width: 15%;">
+													<i class="fas fa-plus" data-toggle="tooltip" data-placement="bottom"
+														title="New"></i>
 												</td>
 											</tr>
-											<tr id="rf3" style="display: none;"
-												onclick="javascript:App.FVUpdate.focusOnChange(this.id)">
-												<td style="text-align: center;width: 10%;">
-													<span class="badge badge-info" style="font-size: larger;"
-														data-toggle="tooltip" data-placement="bottom"
-														title="Updated">U</span>
+											<tr id="rf3" onclick="javascript:App.FVUpdate.focusOnChange(this.id)"
+												style="display:none">
+												<td class="text-center" style="width: 10%;">
+													<span class="badge badge-info" data-toggle="tooltip"
+														data-placement="bottom" title="Updated">U</span>
 												</td>
 												<td style="width: 75%;">Item set</td>
-												<td style="text-align: right;width: 15%;">
-													<i class="fas fa-plus" style="color: darkgray;font-size: larger;"
-														data-toggle="tooltip" data-placement="bottom" title="New"></i>
+												<td class="text-center" style="width: 15%;">
+													<i class="fas fa-plus" data-toggle="tooltip" data-placement="bottom"
+														title="New"></i>
 												</td>
 											</tr>
-											<tr id="rf4" style="display: none;"
-												onclick="javascript:App.FVUpdate.focusOnChange(this.id)">
-												<td style="text-align: center;width: 10%;">
-													<span class="badge badge-info" style="font-size: larger;"
-														data-toggle="tooltip" data-placement="bottom"
-														title="Updated">U</span>
+											<tr id="rf4" onclick="javascript:App.FVUpdate.focusOnChange(this.id)"
+												style="display:none">
+												<td class="text-center" style="width: 10%;">
+													<span class="badge badge-info" data-toggle="tooltip"
+														data-placement="bottom" title="Updated">U</span>
 												</td>
-												<td style="width: 75%;">Dangerous symbos (GHS)</td>
-												<td style="text-align: right;width: 15%;">
-													<i class="fas fa-plus" style="color: darkgray;font-size: larger;"
-														data-toggle="tooltip" data-placement="bottom" title="New"></i>
+												<td style="width: 75%;">Dangerous symbols (GHS)</td>
+												<td class="text-center" style="width: 15%;">
+													<i class="fas fa-plus" data-toggle="tooltip" data-placement="bottom"
+														title="New"></i>
 												</td>
 											</tr>
 										</tbody>
@@ -467,9 +463,11 @@
 						</div>
 						<div class="modal-text">
 							<h4>Submit a new update request</h4>
-							<p>Your input will be evaluated and confirmed by Delhaize teams.<br>Delhaize teams may
+							<p>Your input will be evaluated and confirmed by Delhaize
+								teams.<br>Delhaize teams may
 								include more updates and request others.</p>
-							<p><span style="font-size: larger;color: red;">Important: </span> note that the current
+							<p><span>Important: </span>
+								note that the current
 								product will remain blocked for edition until the update request is processed (completed
 								or rejected)</p>
 							<div class="row">
@@ -480,8 +478,9 @@
 							</div>
 							<div class="row">
 								<div class="col-md-12">
-									<textarea id="fComment" name="message-text" data-plugin-maxlength maxlength="200"
-										rows="4" style="width: 100%;"></textarea>
+									<textarea id="fComment" class="s-comment" name="message-text" data-plugin-maxlength
+										maxlength="200" rows="4" autocomplete="off" autocorrect="off"
+										spellcheck="false"></textarea>
 								</div>
 							</div>
 						</div>
@@ -506,20 +505,31 @@
 					<h2 class="card-title">Information for corrections and reviews</h2>
 				</header>
 				<div class="card-body">
-					<!-- Start - Description -->
 					<div class="row">
-						<div class="col-lg-12">
-							<p style="margin-bottom: 0;">Update product values and enter comments if required.</p>
+						<div class="col-lg-5">
+							<p class="mb-0">Update product values and enter comments if required.</p>
 							<ul>
 								<li>Submit to initiate the change request</li>
-								<li><a href="#" id="discardAllModal" class="modal-dismiss"
-										style="color: darkred;font-size: larger;"
-										onclick="javascript:App.FVUpdate.discardAll()">Discard all</a>: to
-									restore all original values.</li>
+								<li>Discard all to restore all original values.</li>
 							</ul>
 						</div>
+						<div class="col-lg-7">
+							<section class="card mb-0 update-details-history-card">
+								<header class="card-header py-2 px-3">
+									<h2 class="card-title update-details-history-title">Review history</h2>
+								</header>
+								<div class="card-body p-2 beautify-scroll update-details-history-body">
+									<div class="timeline timeline-simple mt-1 mb-1">
+										<div class="tm-body p-0">
+											<ol class="tm-items">
+
+											</ol>
+										</div>
+									</div>
+								</div>
+							</section>
+						</div>
 					</div>
-					<!-- End - Description -->
 				</div>
 				<footer class="card-footer">
 					<div class="row">
@@ -532,70 +542,74 @@
 		</div>
 		<!-- End Modal - Full view - details -->
 		<!-- Start Modal - Full view - history -->
-		<div id="modal_update_history" class="zoom-anim-dialog modal-block modal-block-lg mfp-hide"
-			style="max-width: 1300px !important;">
+		<div id="modal_update_history"
+			class="zoom-anim-dialog modal-block modal-block-lg mfp-hide update-history-modal">
 			<section class="card">
-				<header class="card-header">
+				<header class="card-header pb-1">
 					<h2 class="card-title">Product update history</h2>
 					<p class="card-subtitle">Check update history for changes done through DIAMS. Updates applied
 						directly in SAP are not reflected here.<br>Click on field, request number or involved users to
 						automatically filter on each value.</p>
-					<button type="button" class="close modal-dismiss" data-dismiss="modal" aria-label="Close"
-						style="margin-top: -35px;">
+					<button type="button" class="close modal-dismiss update-history-modal-close-btn"
+						data-dismiss="modal" aria-label="Close">
 						<span aria-hidden="true">&times;</span>
 					</button>
 				</header>
-				<div class="card-body">
-					<div class="row">
+				<div class="card-body pt-0">
+					<div class="row update-history-filter-bar pt-2 pb-2 p-1 align-items-center">
 						<div id="searchPurHistoryDiv" class="col-lg-4">
 						</div>
-						<div class="col-lg-4">
-							<div class="input-daterange input-group" data-plugin-datepicker
+
+						<div class="col-lg-5">
+							<div class="input-daterange input-group input-group-sm" data-plugin-datepicker
 								data-plugin-options='{ "endDate": "10/11/2024","format": "dd/mm/yyyy", "todayBtn": true, "todayHighlight": true, "weekStart":1,"orientation":"bottom"  }'>
 								<span class="input-group-prepend">
-									<span class="input-group-text">
+									<span class="input-group-text input-group-addon-sm" tabindex="-1">
 										<i class="fas fa-calendar-alt"></i>
 									</span>
 								</span>
-								<input type="text" class="form-control hDate cFilter" name="start" value=""
-									autocomplete="off" onchange="javascript:App.FVDetails.onDateHistoryEntered()">
-								<span class="input-group-text border-left-0 border-right-0 rounded-0">
+								<input type="text" class="form-control form-control-sm hDate cFilter" name="start"
+									value="" autocomplete="off"
+									onchange="javascript:App.FVDetails.onDateHistoryEntered()">
+								<span
+									class="input-group-text input-group-addon-sm border-left-0 border-right-0 rounded-0">
 									to
 								</span>
-								<input type="text" class="form-control hDate cFilter" name="end" value="10/11/2024"
-									autocomplete="off">
+								<input type="text" class="form-control form-control-sm hDate cFilter" name="end"
+									value="10/11/2024" autocomplete="off">
 								<span class="input-group-append">
 									<a href="#" onclick="javascript:App.FVDetails.resetDateHistoryFilter()"
-										class="btn-tertiary" style="width: 40px;text-align:center;opacity: 0.7;"><i
-											class="fas fa-undo" style="margin-top: 12px;"></i></a>
+										class="btn-tertiary text-center update-history-addon-btn"><i
+											class="fas fa-undo mt-2"></i></a>
 								</span>
 							</div>
 						</div>
-						<div class="col-lg-4 text-right">
-							<button class="btn btn-link"><i class="fas fa-file-excel"></i>&nbsp;Export to Excel</button>
+						<div class="col-lg-3 text-right">
+							<button class="btn btn-sm btn-link"><i class="fas fa-file-excel"></i>&nbsp;Export to
+								Excel</button>
 						</div>
 
 					</div>
-					<div class="row" style="margin-top: 20px;">
+					<div class="row mt-2">
 						<div class="col-lg-12">
 							<table class="table table-responsive-md table-sm mb-0 table-hover" id="datatable-purh">
 								<thead>
 									<tr>
-										<th id="purh_t1" style="vertical-align: middle;text-align: center;width:28%">
+										<th id="purh_t1" class="text-center update-history-col-field">
 											Field</th>
-										<th id="purh_t3" style="vertical-align: middle;text-align: center;width:10%">
+										<th id="purh_t3" class="text-center update-history-col-date">
 											Date/Time</th>
-										<th id="purh_t4" style="vertical-align: middle;text-align: center;width:5%">
+										<th id="purh_t4" class="text-center update-history-col-req">
 											Request number</th>
-										<th id="purh_t5" style="vertical-align: middle;text-align: center;width:5%">By
+										<th id="purh_t5" class="text-center update-history-col-by">By
 										</th>
-										<th id="purh_t6" style="vertical-align: middle;text-align: center;width:7%">CE
+										<th id="purh_t6" class="text-center update-history-col-approver">CE
 											Approver</th>
-										<th id="purh_t7" style="vertical-align: middle;text-align: center;width:7%">MD
+										<th id="purh_t7" class="text-center update-history-col-approver">MD
 											Approver</th>
-										<th id="purh_t8" style="vertical-align: middle;text-align: right;width:19%">Old
+										<th id="purh_t8" class="text-right update-history-col-val">Old
 											value</th>
-										<th id="purh_t9" style="vertical-align: middle;text-align: right;width:19%">New
+										<th id="purh_t9" class="text-right update-history-col-val">New
 											value</th>
 									</tr>
 								</thead>
@@ -603,254 +617,265 @@
 									<tr class="offDate">
 										<td>
 											<a href="#" onclick="javascript:App.FVDetails.filterFor(this.text)"
-												class="btn-link" style="color: inherit;">Net contents of Base UoM</a>
+												class="btn-link update-history-field-link">Net contents of Base UoM</a>
 										</td>
-										<td style="text-align: center;color:darkcyan">25/10/2024 15:31</td>
-										<td style="text-align: center;color:gray">
+										<td class="text-center update-history-date-cell">25/10/2024 15:31</td>
+										<td class="text-center update-history-muted-cell">
 											<a href="#" onclick="javascript:App.FVDetails.filterFor(this.text)"
-												class="btn-link" style="color: gray;">1234</a>
+												class="btn-link update-history-muted-link">1234</a>
 										</td>
-										<td style="text-align: center;color:gray" data-toggle="tooltip"
-											data-placement="bottom"
+										<td class="text-center update-history-muted-cell update-history-by-cell"
+											data-toggle="tooltip" data-placement="bottom"
 											title="Sofia Pedersen (00500113489 - Coca Cola Company)">
 											<a href="#" onclick="javascript:App.FVDetails.filterFor(this.text)"
-												class="btn-link" style="color: gray;">SPED</a><br><code>SUP</code>
+												class="btn-link update-history-muted-link">SPED</a><code
+												class="ml-1">SUP</code>
 										</td>
-										<td style="text-align: center;color:gray" data-toggle="tooltip"
+										<td class="text-center update-history-muted-cell" data-toggle="tooltip"
 											data-placement="bottom" title="Albert Mitslak">
 											<a href="#" onclick="javascript:App.FVDetails.filterFor(this.text)"
-												class="btn-link" style="color: gray;">AMIT</a>
+												class="btn-link update-history-muted-link">AMIT</a>
 										</td>
-										<td style="text-align: center;color:gray" data-toggle="tooltip"
+										<td class="text-center update-history-muted-cell" data-toggle="tooltip"
 											data-placement="bottom" title="Brenda Bulmar">
 											<a href="#" onclick="javascript:App.FVDetails.filterFor(this.text)"
-												class="btn-link" style="color: gray;">BBUL</a>
+												class="btn-link update-history-muted-link">BBUL</a>
 										</td>
-										<td style="text-align: right;color:darkred">16,71</td>
-										<td style="text-align: right;color:darkgreen">24,29</td>
+										<td class="text-right update-history-old-val">16,71</td>
+										<td class="text-right update-history-new-val">24,29</td>
 									</tr>
 									<tr class="offDate">
 										<td>
 											<a href="#" onclick="javascript:App.FVDetails.filterFor(this.text)"
-												class="btn-link" style="color: inherit;">Country of origin of the
+												class="btn-link update-history-field-link">Country of origin of the
 												product</a>
 										</td>
-										<td style="text-align: center;color:darkcyan">25/10/2024 15:31</td>
-										<td style="text-align: center;color:gray">
+										<td class="text-center update-history-date-cell">25/10/2024 15:31</td>
+										<td class="text-center update-history-muted-cell">
 											<a href="#" onclick="javascript:App.FVDetails.filterFor(this.text)"
-												class="btn-link" style="color: gray;">1234</a>
+												class="btn-link update-history-muted-link">1234</a>
 										</td>
-										<td style="text-align: center;color:gray" data-toggle="tooltip"
-											data-placement="bottom"
+										<td class="text-center update-history-muted-cell update-history-by-cell"
+											data-toggle="tooltip" data-placement="bottom"
 											title="Sofia Pedersen (00500113489 - Coca Cola Company)">
 											<a href="#" onclick="javascript:App.FVDetails.filterFor(this.text)"
-												class="btn-link" style="color: gray;">SPED</a><br><code>SUP</code>
+												class="btn-link update-history-muted-link">SPED</a><code
+												class="ml-1">SUP</code>
 										</td>
-										<td style="text-align: center;color:gray" data-toggle="tooltip"
+										<td class="text-center update-history-muted-cell" data-toggle="tooltip"
 											data-placement="bottom" title="Albert Mitslak">
 											<a href="#" onclick="javascript:App.FVDetails.filterFor(this.text)"
-												class="btn-link" style="color: gray;">AMIT</a>
+												class="btn-link update-history-muted-link">AMIT</a>
 										</td>
-										<td style="text-align: center;color:gray" data-toggle="tooltip"
+										<td class="text-center update-history-muted-cell" data-toggle="tooltip"
 											data-placement="bottom" title="Brenda Bulmar">
 											<a href="#" onclick="javascript:App.FVDetails.filterFor(this.text)"
-												class="btn-link" style="color: gray;">BBUL</a>
+												class="btn-link update-history-muted-link">BBUL</a>
 										</td>
-										<td style="text-align: right;color:darkred">BE, DE, FR</td>
-										<td style="text-align: right;color:darkgreen">BE, FR</td>
+										<td class="text-right update-history-old-val">BE, DE, FR</td>
+										<td class="text-right update-history-new-val">BE, FR</td>
 									</tr>
 									<tr class="offDate">
 										<td>
 											<a href="#" onclick="javascript:App.FVDetails.filterFor(this.text)"
-												class="btn-link" style="color: inherit;">IP - Product shelf description
+												class="btn-link update-history-field-link">IP - Product shelf
+												description
 												(English)</a>
 										</td>
-										<td style="text-align: center;color:darkcyan">25/10/2024 15:31</td>
-										<td style="text-align: center;color:gray">
+										<td class="text-center update-history-date-cell">25/10/2024 15:31</td>
+										<td class="text-center update-history-muted-cell">
 											<a href="#" onclick="javascript:App.FVDetails.filterFor(this.text)"
-												class="btn-link" style="color: gray;">1234</a>
+												class="btn-link update-history-muted-link">1234</a>
 										</td>
-										<td style="text-align: center;color:gray" data-toggle="tooltip"
-											data-placement="bottom"
+										<td class="text-center update-history-muted-cell update-history-by-cell"
+											data-toggle="tooltip" data-placement="bottom"
 											title="Sofia Pedersen (00500113489 - Coca Cola Company)">
 											<a href="#" onclick="javascript:App.FVDetails.filterFor(this.text)"
-												class="btn-link" style="color: gray;">SPED</a><br><code>SUP</code>
+												class="btn-link update-history-muted-link">SPED</a><code
+												class="ml-1">SUP</code>
 										</td>
-										<td style="text-align: center;color:gray" data-toggle="tooltip"
+										<td class="text-center update-history-muted-cell" data-toggle="tooltip"
 											data-placement="bottom" title="Albert Mitslak">
 											<a href="#" onclick="javascript:App.FVDetails.filterFor(this.text)"
-												class="btn-link" style="color: gray;">AMIT</a>
+												class="btn-link update-history-muted-link">AMIT</a>
 										</td>
-										<td style="text-align: center;color:gray" data-toggle="tooltip"
+										<td class="text-center update-history-muted-cell" data-toggle="tooltip"
 											data-placement="bottom" title="Brenda Bulmar">
 											<a href="#" onclick="javascript:App.FVDetails.filterFor(this.text)"
-												class="btn-link" style="color: gray;">BBUL</a>
+												class="btn-link update-history-muted-link">BBUL</a>
 										</td>
-										<td style="text-align: right;color:darkred">Rice Krispies Bag Pack 4x400g</td>
-										<td style="text-align: right;color:darkgreen">Rice Krispies Bag Pack 3x500g</td>
+										<td class="text-right update-history-old-val">Rice Krispies Bag Pack 4x400g</td>
+										<td class="text-right update-history-new-val">Rice Krispies Bag Pack 3x500g</td>
 									</tr>
 									<tr class="offDate">
 										<td>
 											<a href="#" onclick="javascript:App.FVDetails.filterFor(this.text)"
-												class="btn-link" style="color: inherit;">Item set</a>
+												class="btn-link update-history-field-link">Item set</a>
 										</td>
-										<td style="text-align: center;color:darkcyan">25/10/2024 15:31</td>
-										<td style="text-align: center;color:gray">
+										<td class="text-center update-history-date-cell">25/10/2024 15:31</td>
+										<td class="text-center update-history-muted-cell">
 											<a href="#" onclick="javascript:App.FVDetails.filterFor(this.text)"
-												class="btn-link" style="color: gray;">1234</a>
+												class="btn-link update-history-muted-link">1234</a>
 										</td>
-										<td style="text-align: center;color:gray" data-toggle="tooltip"
-											data-placement="bottom"
+										<td class="text-center update-history-muted-cell update-history-by-cell"
+											data-toggle="tooltip" data-placement="bottom"
 											title="Sofia Pedersen (00500113489 - Coca Cola Company)">
 											<a href="#" onclick="javascript:App.FVDetails.filterFor(this.text)"
-												class="btn-link" style="color: gray;">SPED</a><br><code>SUP</code>
+												class="btn-link update-history-muted-link">SPED</a><code
+												class="ml-1">SUP</code>
 										</td>
-										<td style="text-align: center;color:gray" data-toggle="tooltip"
+										<td class="text-center update-history-muted-cell" data-toggle="tooltip"
 											data-placement="bottom" title="Albert Mitslak">
 											<a href="#" onclick="javascript:App.FVDetails.filterFor(this.text)"
-												class="btn-link" style="color: gray;">AMIT</a>
+												class="btn-link update-history-muted-link">AMIT</a>
 										</td>
-										<td style="text-align: center;color:gray" data-toggle="tooltip"
+										<td class="text-center update-history-muted-cell" data-toggle="tooltip"
 											data-placement="bottom" title="Brenda Bulmar">
 											<a href="#" onclick="javascript:App.FVDetails.filterFor(this.text)"
-												class="btn-link" style="color: gray;">BBUL</a>
+												class="btn-link update-history-muted-link">BBUL</a>
 										</td>
-										<td style="text-align: right;color:darkred">314 - 0201 - Perfumery & Drugstore
+										<td class="text-right update-history-old-val">314 - 0201 - Perfumery & Drugstore
 											Ninove</td>
-										<td style="text-align: right;color:darkgreen">002 - Tabak zelfbediening en
+										<td class="text-right update-history-new-val">002 - Tabak zelfbediening en
 											Vensafe</td>
 									</tr>
 									<tr>
 										<td>
 											<a href="#" onclick="javascript:App.FVDetails.filterFor(this.text)"
-												class="btn-link" style="color: inherit;">Product number used by supplier
+												class="btn-link update-history-field-link">Product number used by
+												supplier
 												(00050013489)</a>
 										</td>
-										<td style="text-align: center;color:darkcyan">28/10/2024 09:42</td>
-										<td style="text-align: center;color:gray">
+										<td class="text-center update-history-date-cell">28/10/2024 09:42</td>
+										<td class="text-center update-history-muted-cell">
 											<a href="#" onclick="javascript:App.FVDetails.filterFor(this.text)"
-												class="btn-link" style="color: gray;">1544</a>
+												class="btn-link update-history-muted-link">1544</a>
 										</td>
-										<td style="text-align: center;color:gray" data-toggle="tooltip"
-											data-placement="bottom" title="John Lucas (CE)">
+										<td class="text-center update-history-muted-cell update-history-by-cell"
+											data-toggle="tooltip" data-placement="bottom" title="John Lucas (CE)">
 											<a href="#" onclick="javascript:App.FVDetails.filterFor(this.text)"
-												class="btn-link" style="color: gray;">JLUC</a><br><code>CE</code>
+												class="btn-link update-history-muted-link">JLUC</a><code
+												class="ml-1">CE</code>
 										</td>
-										<td style="text-align: center;color:gray"></td>
-										<td style="text-align: center;color:gray" data-toggle="tooltip"
+										<td class="text-center update-history-muted-cell"></td>
+										<td class="text-center update-history-muted-cell" data-toggle="tooltip"
 											data-placement="bottom" title="Brenda Bulmar">
 											<a href="#" onclick="javascript:App.FVDetails.filterFor(this.text)"
-												class="btn-link" style="color: gray;">BBUL</a>
+												class="btn-link update-history-muted-link">BBUL</a>
 										</td>
-										<td style="text-align: right;color:darkred">9876543210001263</td>
-										<td style="text-align: right;color:darkgreen">123543292251244</td>
+										<td class="text-right update-history-old-val">9876543210001263</td>
+										<td class="text-right update-history-new-val">123543292251244</td>
 									</tr>
 									<tr>
 										<td>
 											<a href="#" onclick="javascript:App.FVDetails.filterFor(this.text)"
-												class="btn-link" style="color: inherit;">Net - Weight (EA)</a>
+												class="btn-link update-history-field-link">Net - Weight (EA)</a>
 										</td>
-										<td style="text-align: center;color:darkcyan">28/10/2024 09:42</td>
-										<td style="text-align: center;color:gray">
+										<td class="text-center update-history-date-cell">28/10/2024 09:42</td>
+										<td class="text-center update-history-muted-cell">
 											<a href="#" onclick="javascript:App.FVDetails.filterFor(this.text)"
-												class="btn-link" style="color: gray;">1544</a>
+												class="btn-link update-history-muted-link">1544</a>
 										</td>
-										<td style="text-align: center;color:gray" data-toggle="tooltip"
-											data-placement="bottom" title="John Lucas (CE)">
+										<td class="text-center update-history-muted-cell update-history-by-cell"
+											data-toggle="tooltip" data-placement="bottom" title="John Lucas (CE)">
 											<a href="#" onclick="javascript:App.FVDetails.filterFor(this.text)"
-												class="btn-link" style="color: gray;">JLUC</a><br><code>CE</code>
+												class="btn-link update-history-muted-link">JLUC</a><code
+												class="ml-1">CE</code>
 										</td>
-										<td style="text-align: center;color:gray"></td>
-										<td style="text-align: center;color:gray" data-toggle="tooltip"
+										<td class="text-center update-history-muted-cell"></td>
+										<td class="text-center update-history-muted-cell" data-toggle="tooltip"
 											data-placement="bottom" title="Brenda Bulmar">
 											<a href="#" onclick="javascript:App.FVDetails.filterFor(this.text)"
-												class="btn-link" style="color: gray;">BBUL</a>
+												class="btn-link update-history-muted-link">BBUL</a>
 										</td>
-										<td style="text-align: right;color:darkred">4321,855</td>
-										<td style="text-align: right;color:darkgreen">175,320</td>
+										<td class="text-right update-history-old-val">4321,855</td>
+										<td class="text-right update-history-new-val">175,320</td>
 									</tr>
 									<tr>
 										<td>
 											<a href="#" onclick="javascript:App.FVDetails.filterFor(this.text)"
-												class="btn-link" style="color: inherit;">Red market (own brand)</a>
+												class="btn-link update-history-field-link">Red market (own brand)</a>
 										</td>
-										<td style="text-align: center;color:darkcyan">28/10/2024 09:42</td>
-										<td style="text-align: center;color:gray">
+										<td class="text-center update-history-date-cell">28/10/2024 09:42</td>
+										<td class="text-center update-history-muted-cell">
 											<a href="#" onclick="javascript:App.FVDetails.filterFor(this.text)"
-												class="btn-link" style="color: gray;">1544</a>
+												class="btn-link update-history-muted-link">1544</a>
 										</td>
-										<td style="text-align: center;color:gray" data-toggle="tooltip"
-											data-placement="bottom" title="John Lucas (CE)">
+										<td class="text-center update-history-muted-cell update-history-by-cell"
+											data-toggle="tooltip" data-placement="bottom" title="John Lucas (CE)">
 											<a href="#" onclick="javascript:App.FVDetails.filterFor(this.text)"
-												class="btn-link" style="color: gray;">JLUC</a><br><code>CE</code>
+												class="btn-link update-history-muted-link">JLUC</a><code
+												class="ml-1">CE</code>
 										</td>
-										<td style="text-align: center;color:gray"></td>
-										<td style="text-align: center;color:gray" data-toggle="tooltip"
+										<td class="text-center update-history-muted-cell"></td>
+										<td class="text-center update-history-muted-cell" data-toggle="tooltip"
 											data-placement="bottom" title="Brenda Bulmar">
 											<a href="#" onclick="javascript:App.FVDetails.filterFor(this.text)"
-												class="btn-link" style="color: gray;">BBUL</a>
+												class="btn-link update-history-muted-link">BBUL</a>
 										</td>
-										<td style="text-align: right;color:darkred">Yes</td>
-										<td style="text-align: right;color:darkgreen">No</td>
+										<td class="text-right update-history-old-val">Yes</td>
+										<td class="text-right update-history-new-val">No</td>
 									</tr>
 									<tr>
 										<td>
 											<a href="#" onclick="javascript:App.FVDetails.filterFor(this.text)"
-												class="btn-link" style="color: inherit;">Net contents of Base UoM</a>
+												class="btn-link update-history-field-link">Net contents of Base UoM</a>
 										</td>
-										<td style="text-align: center;color:darkcyan">28/10/2024 09:42</td>
-										<td style="text-align: center;color:gray">
+										<td class="text-center update-history-date-cell">28/10/2024 09:42</td>
+										<td class="text-center update-history-muted-cell">
 											<a href="#" onclick="javascript:App.FVDetails.filterFor(this.text)"
-												class="btn-link" style="color: gray;">1544</a>
+												class="btn-link update-history-muted-link">1544</a>
 										</td>
-										<td style="text-align: center;color:gray" data-toggle="tooltip"
-											data-placement="bottom" title="John Lucas (CE)">
+										<td class="text-center update-history-muted-cell update-history-by-cell"
+											data-toggle="tooltip" data-placement="bottom" title="John Lucas (CE)">
 											<a href="#" onclick="javascript:App.FVDetails.filterFor(this.text)"
-												class="btn-link" style="color: gray;">JLUC</a><br><code>CE</code>
+												class="btn-link update-history-muted-link">JLUC</a><code
+												class="ml-1">CE</code>
 										</td>
-										<td style="text-align: center;color:gray"></td>
-										<td style="text-align: center;color:gray" data-toggle="tooltip"
+										<td class="text-center update-history-muted-cell"></td>
+										<td class="text-center update-history-muted-cell" data-toggle="tooltip"
 											data-placement="bottom" title="Brenda Bulmar">
 											<a href="#" onclick="javascript:App.FVDetails.filterFor(this.text)"
-												class="btn-link" style="color: gray;">BBUL</a>
+												class="btn-link update-history-muted-link">BBUL</a>
 										</td>
-										<td style="text-align: right;color:darkred">24,29</td>
-										<td style="text-align: right;color:darkgreen">38,01</td>
+										<td class="text-right update-history-old-val">24,29</td>
+										<td class="text-right update-history-new-val">38,01</td>
 									</tr>
 									<tr>
 										<td>
 											<a href="#" onclick="javascript:App.FVDetails.filterFor(this.text)"
-												class="btn-link" style="color: inherit;">Implantation guidelines
+												class="btn-link update-history-field-link">Implantation guidelines
 												(French)</a>
 										</td>
-										<td style="text-align: center;color:darkcyan">03/11/2024 19:05</td>
-										<td style="text-align: center;color:gray">
+										<td class="text-center update-history-date-cell">03/11/2024 19:05</td>
+										<td class="text-center update-history-muted-cell">
 											<a href="#" onclick="javascript:App.FVDetails.filterFor(this.text)"
-												class="btn-link" style="color: gray;">1588</a>
+												class="btn-link update-history-muted-link">1588</a>
 										</td>
-										<td style="text-align: center;color:gray" data-toggle="tooltip"
-											data-placement="bottom"
+										<td class="text-center update-history-muted-cell update-history-by-cell"
+											data-toggle="tooltip" data-placement="bottom"
 											title="Julia Carlson (00630229175 - Unilever Belgium)">
 											<a href="#" onclick="javascript:App.FVDetails.filterFor(this.text)"
-												class="btn-link" style="color: gray;">JCAR</a><br><code>SUP</code>
+												class="btn-link update-history-muted-link">JCAR</a><code
+												class="ml-1">SUP</code>
 										</td>
-										<td style="text-align: center;color:gray" data-toggle="tooltip"
+										<td class="text-center update-history-muted-cell" data-toggle="tooltip"
 											data-placement="bottom" title="Adam Zuid">
 											<a href="#" onclick="javascript:App.FVDetails.filterFor(this.text)"
-												class="btn-link" style="color: gray;">AZUI</a>
+												class="btn-link update-history-muted-link">AZUI</a>
 										</td>
-										<td style="text-align: center;color:gray" data-toggle="tooltip"
+										<td class="text-center update-history-muted-cell" data-toggle="tooltip"
 											data-placement="bottom" title="Clara Rambito">
 											<a href="#" onclick="javascript:App.FVDetails.filterFor(this.text)"
-												class="btn-link" style="color: gray;">CRAM</a>
+												class="btn-link update-history-muted-link">CRAM</a>
 										</td>
-										<td style="text-align: right;color:darkred" data-toggle="tooltip"
+										<td class="text-right update-history-old-val" data-toggle="tooltip"
 											data-placement="bottom"
 											title="Les directives d'implantation pour notre produit de vente au dÃƒÆ’Ã‚Â©tail suggÃƒÆ’Ã‚Â¨rent un positionnement prÃƒÆ’Ã‚Â¨s des zones ÃƒÆ’Ã‚Â  fort trafic, ÃƒÆ’Ã‚Â  hauteur des yeux et le regroupement des articles complÃƒÆ’Ã‚Â©mentaires. ÃƒÆ’Ã¢â‚¬Â°valuez rÃƒÆ’Ã‚Â©guliÃƒÆ’Ã‚Â¨rement le comportement des clients">
 											Les directives d'implantation pour notre produit de vente au dÃƒÆ’Ã‚Â©tail
 											suggÃƒÆ’Ã‚Â¨rent un positionnement prÃƒÆ’Ã‚Â¨s des zones ÃƒÆ’Ã‚Â  fort
 											trafic...</td>
-										<td style="text-align: right;color:darkgreen" data-toggle="tooltip"
+										<td class="text-right update-history-new-val" data-toggle="tooltip"
 											data-placement="bottom"
 											title="New Les directives d'implantation pour notre produit de vente au dÃƒÆ’Ã‚Â©tail, ÃƒÆ’Ã‚Â  hauteur des yeux et le regroupement des articles complÃƒÆ’Ã‚Â©mentaires. ÃƒÆ’Ã¢â‚¬Â°valuez rÃƒÆ’Ã‚Â©guliÃƒÆ’Ã‚Â¨rement le comportement des clients">
 											New Les directives d'implantation pour notre produit de vente au
@@ -860,89 +885,95 @@
 									<tr>
 										<td>
 											<a href="#" onclick="javascript:App.FVDetails.filterFor(this.text)"
-												class="btn-link" style="color: inherit;">Store orderable days</a>
+												class="btn-link update-history-field-link">Store orderable days</a>
 										</td>
-										<td style="text-align: center;color:darkcyan">03/11/2024 19:05</td>
-										<td style="text-align: center;color:gray">
+										<td class="text-center update-history-date-cell">03/11/2024 19:05</td>
+										<td class="text-center update-history-muted-cell">
 											<a href="#" onclick="javascript:App.FVDetails.filterFor(this.text)"
-												class="btn-link" style="color: gray;">1588</a>
+												class="btn-link update-history-muted-link">1588</a>
 										</td>
-										<td style="text-align: center;color:gray" data-toggle="tooltip"
-											data-placement="bottom" title="Adam Zuid (CE)">
+										<td class="text-center update-history-muted-cell update-history-by-cell"
+											data-toggle="tooltip" data-placement="bottom" title="Adam Zuid (CE)">
 											<a href="#" onclick="javascript:App.FVDetails.filterFor(this.text)"
-												class="btn-link" style="color: gray;">AZUI</a><br><code>CE</code>
+												class="btn-link update-history-muted-link">AZUI</a><code
+												class="ml-1">CE</code>
 										</td>
-										<td style="text-align: center;color:gray"></td>
-										<td style="text-align: center;color:gray" data-toggle="tooltip"
+										<td class="text-center update-history-muted-cell"></td>
+										<td class="text-center update-history-muted-cell" data-toggle="tooltip"
 											data-placement="bottom" title="Clara Rambito">
 											<a href="#" onclick="javascript:App.FVDetails.filterFor(this.text)"
-												class="btn-link" style="color: gray;">CRAM</a>
+												class="btn-link update-history-muted-link">CRAM</a>
 										</td>
-										<td style="text-align: right;color:darkred">Monday, Tuesday, Friday</td>
-										<td style="text-align: right;color:darkgreen">Monday, Friday, Sunday</td>
+										<td class="text-right update-history-old-val">Monday, Tuesday, Friday</td>
+										<td class="text-right update-history-new-val">Monday, Friday, Sunday</td>
 									</tr>
 									<tr>
 										<td>
 											<a href="#" onclick="javascript:App.FVDetails.filterFor(this.text)"
-												class="btn-link" style="color: inherit;">Product type</a>
+												class="btn-link update-history-field-link">Product type</a>
 										</td>
-										<td style="text-align: center;color:darkcyan">03/11/2024 19:05</td>
-										<td style="text-align: center;color:gray">
+										<td class="text-center update-history-date-cell">03/11/2024 19:05</td>
+										<td class="text-center update-history-muted-cell">
 											<a href="#" onclick="javascript:App.FVDetails.filterFor(this.text)"
-												class="btn-link" style="color: gray;">1588</a>
+												class="btn-link update-history-muted-link">1588</a>
 										</td>
-										<td style="text-align: center;color:gray" data-toggle="tooltip"
-											data-placement="bottom" title="Clara Rambito (MDS)">
+										<td class="text-center update-history-muted-cell update-history-by-cell"
+											data-toggle="tooltip" data-placement="bottom" title="Clara Rambito (MDS)">
 											<a href="#" onclick="javascript:App.FVDetails.filterFor(this.text)"
-												class="btn-link" style="color: gray;">CRAM</a><br><code>MDS</code>
+												class="btn-link update-history-muted-link">CRAM</a><code
+												class="ml-1">MDS</code>
 										</td>
-										<td style="text-align: center;color:gray"></td>
-										<td style="text-align: center;color:gray"></td>
-										<td style="text-align: right;color:darkred">ZHAW - Trading Goods Retail</td>
-										<td style="text-align: right;color:darkgreen">ZIBF - Free Operating supplies
-										</td>
-									</tr>
-									<tr>
-										<td>
-											<a href="#" onclick="javascript:App.FVDetails.filterFor(this.text)"
-												class="btn-link" style="color: inherit;">Product type</a>
-										</td>
-										<td style="text-align: center;color:darkcyan">04/11/2024 14:34</td>
-										<td style="text-align: center;color:gray">
-											<a href="#" onclick="javascript:App.FVDetails.filterFor(this.text)"
-												class="btn-link" style="color: gray;">1601</a>
-										</td>
-										<td style="text-align: center;color:gray" data-toggle="tooltip"
-											data-placement="bottom" title="Matt Jefferson (Replenisher)">
-											<a href="#" onclick="javascript:App.FVDetails.filterFor(this.text)"
-												class="btn-link" style="color: gray;">MJEF</a><br><code>REP</code>
-										</td>
-										<td style="text-align: center;color:gray"></td>
-										<td style="text-align: center;color:gray"></td>
-										<td style="text-align: right;color:darkred">ZIBF - Free Operating supplies</td>
-										<td style="text-align: right;color:darkgreen">ZHAF - Free Trading Goods Retail
+										<td class="text-center update-history-muted-cell"></td>
+										<td class="text-center update-history-muted-cell"></td>
+										<td class="text-right update-history-old-val">ZHAW - Trading Goods Retail</td>
+										<td class="text-right update-history-new-val">ZIBF - Free Operating supplies
 										</td>
 									</tr>
 									<tr>
 										<td>
 											<a href="#" onclick="javascript:App.FVDetails.filterFor(this.text)"
-												class="btn-link" style="color: inherit;">Product type</a>
+												class="btn-link update-history-field-link">Product type</a>
 										</td>
-										<td style="text-align: center;color:darkcyan">08/11/2024 09:23</td>
-										<td style="text-align: center;color:gray">
+										<td class="text-center update-history-date-cell">04/11/2024 14:34</td>
+										<td class="text-center update-history-muted-cell">
 											<a href="#" onclick="javascript:App.FVDetails.filterFor(this.text)"
-												class="btn-link" style="color: gray;">1605</a>
+												class="btn-link update-history-muted-link">1601</a>
 										</td>
-										<td style="text-align: center;color:gray" data-toggle="tooltip"
-											data-placement="bottom" title="Brenda Bulmar (MDS)">
+										<td class="text-center update-history-muted-cell update-history-by-cell"
+											data-toggle="tooltip" data-placement="bottom"
+											title="Matt Jefferson (Replenisher)">
 											<a href="#" onclick="javascript:App.FVDetails.filterFor(this.text)"
-												class="btn-link" style="color: gray;">BBUL</a><br><code>MDS</code>
+												class="btn-link update-history-muted-link">MJEF</a><code
+												class="ml-1">REP</code>
 										</td>
-										<td style="text-align: center;color:gray"></td>
-										<td style="text-align: center;color:gray"></td>
-										<td style="text-align: right;color:darkred">ZHAF - Free Trading Goods Retail
+										<td class="text-center update-history-muted-cell"></td>
+										<td class="text-center update-history-muted-cell"></td>
+										<td class="text-right update-history-old-val">ZIBF - Free Operating supplies
 										</td>
-										<td style="text-align: right;color:darkgreen">ZVEF - Free Packaging MD</td>
+										<td class="text-right update-history-new-val">ZHAF - Free Trading Goods Retail
+										</td>
+									</tr>
+									<tr>
+										<td>
+											<a href="#" onclick="javascript:App.FVDetails.filterFor(this.text)"
+												class="btn-link update-history-field-link">Product type</a>
+										</td>
+										<td class="text-center update-history-date-cell">08/11/2024 09:23</td>
+										<td class="text-center update-history-muted-cell">
+											<a href="#" onclick="javascript:App.FVDetails.filterFor(this.text)"
+												class="btn-link update-history-muted-link">1605</a>
+										</td>
+										<td class="text-center update-history-muted-cell update-history-by-cell"
+											data-toggle="tooltip" data-placement="bottom" title="Brenda Bulmar (MDS)">
+											<a href="#" onclick="javascript:App.FVDetails.filterFor(this.text)"
+												class="btn-link update-history-muted-link">BBUL</a><code
+												class="ml-1">MDS</code>
+										</td>
+										<td class="text-center update-history-muted-cell"></td>
+										<td class="text-center update-history-muted-cell"></td>
+										<td class="text-right update-history-old-val">ZHAF - Free Trading Goods Retail
+										</td>
+										<td class="text-right update-history-new-val">ZVEF - Free Packaging MD</td>
 									</tr>
 								</tbody>
 							</table>

@@ -415,6 +415,11 @@ p#txtRequired {
     margin-right: 15px !important;
 }
 
+/* Target: All toolbar action buttons */
+.t-bar-icon-button {
+    margin-top: -8px !important;
+}
+
 
 /* --------------------------------------------------------------------------
    1.4 Common Form Elements, Badges, Helpers & Carousel
@@ -2148,4 +2153,171 @@ p#txtRequired {
 .fp-sap-qty-cell {
     color: darkgreen;
     font-size: large !important;
+}
+
+/* --------------------------------------------------------------------------
+   2.14 Modal: Product Update History (#modal_update_history)
+   -------------------------------------------------------------------------- */
+
+/* Target: Product update history modal dialog <div id="modal_update_history" class="... update-history-modal"> */
+.update-history-modal {
+    max-width: 1120px !important;
+}
+
+/* Target: Close button <button class="... update-history-modal-close-btn"> inside #modal_update_history header */
+.update-history-modal-close-btn {
+    margin-top: -35px;
+}
+
+/* Target: Filter bar container <div class="row update-history-filter-bar ..."> inside #modal_update_history */
+.update-history-filter-bar {
+    background: mintcream;
+}
+
+/* Target: Detached DataTables search filter container inside #searchPurHistoryDiv */
+#searchPurHistoryDiv .dataTables_filter,
+#searchPurHistoryDiv .dataTables_filter label {
+    margin-bottom: 0;
+    width: 100%;
+}
+
+/* Target: Date range reset trigger link <a class="btn-tertiary ... update-history-addon-btn"> inside #modal_update_history */
+.update-history-addon-btn {
+    width: 40px;
+    opacity: 0.7;
+}
+
+/* Target: General vertical alignment for all table header and data cells inside #modal_update_history */
+#modal_update_history table th,
+#modal_update_history table td {
+    vertical-align: middle;
+}
+
+/* Target: Compact pagination spacing inside #modal_update_history DataTable wrapper */
+#modal_update_history .dataTables_paginate {
+    margin-top: 8px;
+}
+
+#modal_update_history .dataTables_paginate .pagination {
+    margin-bottom: 0;
+}
+
+/* Target: Column widths for Product update history table <table id="datatable-purh"> */
+.update-history-col-field {
+    width: 22%;
+}
+
+.update-history-col-date {
+    width: 11%;
+}
+
+.update-history-col-req {
+    width: 6%;
+}
+
+.update-history-col-by {
+    width: 9%;
+}
+
+.update-history-col-approver {
+    width: 6%;
+}
+
+.update-history-col-val {
+    width: 20%;
+}
+
+/* Target: Field name filter link <a class="btn-link update-history-field-link"> in #datatable-purh */
+.update-history-field-link {
+    color: inherit;
+}
+
+/* Target: Date/Time cell <td class="... update-history-date-cell"> in #datatable-purh */
+.update-history-date-cell {
+    color: darkcyan;
+    font-size: smaller;
+    white-space: nowrap;
+}
+
+/* Target: Request number and user code cells <td class="... update-history-muted-cell"> in #datatable-purh */
+.update-history-muted-cell {
+    color: gray;
+}
+
+/* Target: Request number and user code filter links <a class="btn-link update-history-muted-link"> in #datatable-purh */
+.update-history-muted-link {
+    color: gray;
+}
+
+/* Target: "By" user and role cell <td class="... update-history-by-cell"> keeping user code and role badge side-by-side */
+.update-history-by-cell {
+    white-space: nowrap;
+}
+
+/* Target: Old value cell <td class="... update-history-old-val"> with compact font size in #datatable-purh */
+.update-history-old-val {
+    color: darkred;
+    font-size: smaller;
+    line-height: 1.3;
+}
+
+/* Target: New value cell <td class="... update-history-new-val"> with compact font size in #datatable-purh */
+.update-history-new-val {
+    color: darkgreen;
+    font-size: smaller;
+    line-height: 1.3;
+}
+
+
+/* --------------------------------------------------------------------------
+   2.15 Modal: Information for Corrections and Reviews (#modal_update_details)
+   -------------------------------------------------------------------------- */
+
+/* Target: Review history nested card <section class="card ... update-details-history-card"> inside #modal_update_details */
+.update-details-history-card {
+    border: 1px solid #e9e9e9;
+    border-radius: 5px;
+}
+
+/* Target: Review history card title <h2 class="card-title update-details-history-title"> inside #modal_update_details */
+.update-details-history-title {
+    font-size: 0.95rem;
+}
+
+/* Target: Scrollable Review history card body <div class="card-body ... beautify-scroll update-details-history-body"> inside #modal_update_details */
+.update-details-history-body {
+    max-height: 16rem;
+}
+
+/* Target: Compact timeline items and boxes inside #modal_update_details Review history card */
+#modal_update_details .timeline .tm-items > li {
+    margin: 10px 0;
+}
+
+#modal_update_details .timeline .tm-items > li .tm-box {
+    min-height: auto;
+    padding: 8px 12px;
+}
+
+/* Target: Reduced font size for timeline text <p> and <span> inside #modal_update_details */
+#modal_update_details .tm-box p,
+#modal_update_details .tm-box span {
+    font-size: x-small !important;
+    line-height: 1.35;
+}
+
+/* --------------------------------------------------------------------------
+   2.15 Modal: Update Confirm (#modal_update_confirm)
+   -------------------------------------------------------------------------- */
+.modal-text p {
+    font-size: small !important;
+}
+
+.modal-text p span {
+    font-size: larger !important;
+    color: red;
+}
+
+.s-comment {
+    width: 100%;
 }
