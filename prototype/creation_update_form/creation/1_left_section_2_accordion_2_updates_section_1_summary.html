@@ -1,42 +1,46 @@
 <style>
-    /* Target: <div class="col-lg-12 beautify-scroll ..."> scrollable wrapper inside #pChangeMain */
-    div#pChangeMain .beautify-scroll {
-        height: 20rem;
+    /* Target: Dynamically sized scrollable containers inside Update requests (#pChangeMain) and BER (#pBerMain) */
+    div#pChangeMain>.beautify-scroll {
+        flex: 1 1 0 !important;
+        height: auto !important;
+        min-height: 0 !important;
+        max-height: none !important;
+        width: 100%;
     }
 
-    /* Target: <table id="tLog"> update requests summary table */
+    /* Target: Update requests log table <table id="tLog"> in left column accordion */
     table#tLog {
         width: 100% !important;
         max-width: 100% !important;
         font-size: smaller;
     }
 
-    /* Target: <span class="badge ..."> action type badge ("UR", "U") in column 1 of table#tLog */
+    /* Target: Field badge <span class="badge"> inside <table id="tLog"> cells */
     table#tLog tr td .badge {
         font-size: small;
     }
 
-    /* Target: <i> status icons in column 3 of table#tLog */
+    /* Target: Status icon <i> inside <table id="tLog"> cells */
     table#tLog tr td i {
         font-size: larger;
     }
 
-    /* Target: <i class="... fa-plus"> new/pending status icon in column 3 of table#tLog */
+    /* Target: Plus icon <i class="fa-plus"> inside <table id="tLog"> */
     table#tLog tr td i.fa-plus {
         color: darkgray;
     }
 
-    /* Target: <i class="... fa-check"> updated/approved L1 status icon in column 3 of table#tLog */
+    /* Target: Single check icon <i class="fa-check"> (Level 1 approval) inside <table id="tLog"> */
     table#tLog tr td i.fa-check {
         color: darkgreen;
     }
 
-    /* Target: <i class="... fa-check-double"> approved L2 status icon in column 3 of table#tLog */
+    /* Target: Double check icon <i class="fa-check-double"> (Level 2 approval) inside <table id="tLog"> */
     table#tLog tr td i.fa-check-double {
         color: darkblue;
     }
 
-    /* Target: <i class="... fa-ban"> rejected status icon in column 3 of table#tLog */
+    /* Target: Ban icon <i class="fa-ban"> (Rejected) inside <table id="tLog"> */
     table#tLog tr td i.fa-ban {
         color: darkred;
     }

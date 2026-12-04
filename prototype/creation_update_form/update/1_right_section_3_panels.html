@@ -1,5 +1,5 @@
 <style>
-	/* Target: <div class="scrollable-content"> scrollable inner viewport inside each <div class="tab-pane ... main-panel"> */
+	/* Target: Scrollable tab panel inner container <div class="scrollable-content"> inside .main-panel */
 	.main-panel .scrollable-content {
 		padding-right: 15px !important;
 		padding-bottom: 120px !important;
@@ -7,6 +7,38 @@
 		overflow-x: hidden !important;
 		scrollbar-width: thin;
 		scrollbar-color: #adb5bd #f1f1f1;
+	}
+
+	/* Target: Bottom spacer pseudo-element after content inside .main-panel .scrollable-content */
+	.main-panel .scrollable-content::after {
+		content: "";
+		display: block;
+		height: 80px;
+		width: 100%;
+		clear: both;
+	}
+
+	/* Target: WebKit custom scrollbar dimensions and visibility for .main-panel .scrollable-content */
+	.main-panel .scrollable-content::-webkit-scrollbar {
+		visibility: visible !important;
+		width: 6px;
+	}
+
+	/* Target: WebKit custom scrollbar track for .main-panel .scrollable-content */
+	.main-panel .scrollable-content::-webkit-scrollbar-track {
+		background: #f1f1f1;
+		border-radius: 4px;
+	}
+
+	/* Target: WebKit custom scrollbar thumb for .main-panel .scrollable-content */
+	.main-panel .scrollable-content::-webkit-scrollbar-thumb {
+		background-color: #adb5bd;
+		border-radius: 4px;
+	}
+
+	/* Target: WebKit custom scrollbar thumb hover state for .main-panel .scrollable-content */
+	.main-panel .scrollable-content::-webkit-scrollbar-thumb:hover {
+		background-color: #6c757d;
 	}
 </style>
 

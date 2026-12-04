@@ -241,31 +241,33 @@
 								<!-- Start - Old value -->
 								<div class="row old">
 									<div class="col-lg-12">
-										<label class="col-form-label" for="formGroupExampleInput">Old value:</label>
+										<label class="col-form-label control-label-sm"
+											for="formGroupExampleInput">Old value:</label>
 									</div>
 								</div>
 								<div class="row old">
 									<div class="col-sm-12">
-										<div id="if1" class="input-group">
+										<div id="if1" class="input-group input-group-sm">
 											<span class="input-group-prepend">
-												<span class="input-group-text">
+												<span class="input-group-text input-group-addon-sm">
 													<i class="fas fa-calendar-alt"></i>
 												</span>
 											</span>
 											<input readonly type="text" data-plugin-datepicker
-												data-plugin-options='{ "format": "dd/mm/yyyy" }' class="form-control"
-												autocomplete="off" value="30/12/2023" />
+												data-plugin-options='{ "format": "dd/mm/yyyy" }'
+												class="form-control form-control-sm" autocomplete="off"
+												value="30/12/2023" />
 										</div>
-										<input id="if2" readonly type="text" class="form-control form-control"
-											value="4321,855" style="text-align: right;">
-										<select id="if3" class="form-control mb-3" disabled>
+										<input id="if2" readonly type="text"
+											class="form-control form-control-sm text-right" value="4321,855">
+										<select id="if3" class="form-control form-control-sm mb-2" disabled>
 											<option value=""></option>
 											<option>001 - Zuivel</option>
 											<option>002 - Tabak zelfbediening en Vensafe</option>
 											<option selected>314 - 0201 - Perfumery & Drugstore Ninove</option>
 										</select>
 										<select id="if4" multiple data-plugin-selectTwo
-											class="form-control populate cust-select" disabled>
+											class="form-control form-control-sm populate cust-select" disabled>
 											<option value="01" selected>01</option>
 											<option value="04" selected>04</option>
 											<option value="06" selected>06</option>
@@ -275,16 +277,16 @@
 								<div class="row old">
 									<div class="col-lg-12 text-right">
 										<a id="btnDiscard" href="#" onclick="javascript:App.FVUpdate.discard()"
-											style="color: red;">Restore</a>
+											class="control-label-sm text-danger">Restore</a>
 									</div>
 								</div>
 								<!-- End - Old value -->
-								<hr class="dotted short old">
+								<hr class="dotted dotted-sm old">
 								<!-- Start - Timeline -->
 								<div id="secTimeline" class="beautify-scroll mb-2 pr-2"
 									style="display: none; max-height: 14rem;">
 									<div class="timeline timeline-simple mt-2 mb-2">
-										<div class="tm-body" style="padding: 0;">
+										<div class="tm-body p-0">
 											<ol class="tm-items tm-main">
 
 											</ol>
@@ -295,10 +297,11 @@
 								<!-- Start - Comments -->
 								<div class="row rComment">
 									<div class="col-lg-6">
-										<label class="col-form-label" for="formGroupExampleInput">Comments:</label>
+										<label class="col-form-label control-label-sm"
+											for="formGroupExampleInput">Comments:</label>
 									</div>
 									<div class="col-lg-6 text-right">
-										<p class="mb-0" id="txtRequired" style="color: darkred;display: none;">
+										<p class="mb-0" id="txtRequired">
 											Required</p>
 									</div>
 								</div>

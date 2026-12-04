@@ -38,10 +38,93 @@ html.fixed .inner-wrapper {
     height: 100% !important;
 }
 
-/* Target: Left sidebar column <div id="fullview-left-col"> containing product summary and accordions */
+/* Target: Main layout row inside .creation-details-body to span full available viewport height */
+.creation-details-body > .row {
+    height: 100%;
+}
+
+/* Target: Left sidebar column <div id="fullview-left-col"> as a full-height flex column */
 #fullview-left-col {
-    max-height: calc(100vh - 120px);
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    max-height: 100%;
+    padding-bottom: 10px;
+    overflow: hidden !important;
+}
+
+/* Target: Top product summary card inside #fullview-left-col kept at its natural height */
+#fullview-left-col > section.card {
+    flex: 0 0 auto;
+}
+
+/* Target: Left sidebar accordion container <div id="accordion3"> filling remaining vertical space */
+#fullview-left-col #accordion3 {
+    flex: 1 1 auto;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+/* Target: Visible accordion cards inside #accordion3; default cards stay at natural height and shrink only if needed */
+#fullview-left-col #accordion3 > .card:not([style*="display: none"]):not([style*="display:none"]) {
+    display: flex !important;
+    flex-direction: column;
+    flex: 0 1 auto;
+    min-height: 0;
+}
+
+/* Target: Expanded Change Request (#pChange) and Business Errors (#pBer) cards fill all remaining vertical space */
+#fullview-left-col #accordion3 > #pChange:has(> #accChangeRequest.show),
+#fullview-left-col #accordion3 > #pBer:has(> #accBer.show) {
+    flex: 1 1 auto;
+    min-height: 0;
+}
+
+/* Target: Accordion card headers inside #accordion3 kept fixed at natural height */
+#fullview-left-col #accordion3 > .card > .card-header {
+    flex: 0 0 auto;
+}
+
+/* Target: Expanded accordion body containers inside #accordion3 as vertical flex containers */
+#fullview-left-col #accordion3 > .card > .collapse.show {
+    flex: 1 1 auto;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Target: Scrollable body for "More information" accordion panel <div id="accMainInfo"> when viewport is short */
+#fullview-left-col #accMainInfo.show > .card-body {
+    flex: 1 1 auto;
+    min-height: 0;
     overflow-y: auto;
+    overflow-x: hidden !important;
+    scrollbar-width: thin;
+    scrollbar-color: #adb5bd #f1f1f1;
+}
+
+/* Target: Visible change request summary (#pChangeMain), detail (#pChangeDet), and BER (#pBerMain) panels as vertical flex layouts */
+#fullview-left-col #pChangeMain:not([style*="display: none"]):not([style*="display:none"]),
+#fullview-left-col #pChangeDet:not([style*="display: none"]):not([style*="display:none"]),
+#fullview-left-col #pBerMain:not([style*="display: none"]):not([style*="display:none"]) {
+    display: flex !important;
+    flex-direction: column;
+    flex: 1 1 auto;
+    min-height: 0;
+}
+
+/* Target: Fixed-height sections (Old value, divider, Comments, footer actions) inside #pChangeMain and #pChangeDet */
+#fullview-left-col #pChangeMain > .card-footer,
+#fullview-left-col #pChangeDet > .row,
+#fullview-left-col #pChangeDet > hr {
+    flex: 0 0 auto;
+}
+
+/* Target: Ensure horizontal divider keeps full width inside flex column #pChangeDet */
+#fullview-left-col #pChangeDet > hr {
+    width: 95%;
 }
 
 /* Target: Main tabs container <div class="tabs"> inside .is-creation-view */
@@ -54,10 +137,7 @@ html.fixed .inner-wrapper {
     padding-bottom: 0 !important;
 }
 
-/* Target: Responsive font sizing for summary text elements inside #fullview-left-col */
-.is-creation-view #fullview-left-col .amount,
-.is-creation-view #fullview-left-col .summary-footer a,
-.is-creation-view #fullview-left-col .h4.font-weight-bold,
+/* Target: Responsive font sizing for summary subtitle text <p class="text-3 ..."> inside #fullview-left-col */
 .is-creation-view #fullview-left-col .text-3 {
     font-size: small !important;
 }
@@ -135,61 +215,6 @@ html.fixed .inner-wrapper {
     background-color: #6c757d;
 }
 
-/* Target: Background backdrop overlay <div id="sideOverlay"> for slide-out information panel */
-#sideOverlay {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background-color: rgba(0, 0, 0, 0.4);
-    z-index: 1045;
-    opacity: 0;
-    visibility: hidden;
-    transition: opacity 0.4s ease-in-out, visibility 0.4s;
-}
-
-/* Target: Active state of backdrop overlay <div id="sideOverlay" class="open"> */
-#sideOverlay.open {
-    opacity: 1;
-    visibility: visible;
-}
-
-/* Target: Slide-out side information drawer <div class="side-panel"> */
-.side-panel {
-    position: fixed;
-    top: 0;
-    right: -600px;
-    width: 600px;
-    height: 100vh;
-    background-color: #f8f9fa;
-    z-index: 1050;
-    transition: right 0.4s ease-in-out;
-    border-left: 1px solid #dee2e6;
-    display: flex;
-    flex-direction: column;
-}
-
-/* Target: Active open state of slide-out drawer <div class="side-panel open"> */
-.side-panel.open {
-    right: 0;
-    box-shadow: -5px 0 15px rgba(0, 0, 0, 0.1);
-}
-
-/* Target: Sticky header <div class="side-header"> inside slide-out side panel */
-.side-header {
-    border-bottom: 1px solid #dee2e6;
-    background-color: #ffffff;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-}
-
-/* Target: Title <h5> inside .side-header */
-.side-header h5 {
-    color: #333;
-}
-
 
 /* --------------------------------------------------------------------------
    1.2 Left Column: Product Summary, Accordions, Update Logs & Error Logs
@@ -200,34 +225,29 @@ html.fixed .inner-wrapper {
     vertical-align: middle !important;
 }
 
-/* Target: GTIN / SAP ID summary value container <div class="gtin-summary-item"> value text */
-.gtin-summary-item div,
+/* Target: GTIN / SAP ID summary value container <div class="... header-top-value"> value text */
 .header-top-value div {
     color: darkgreen;
     font-size: smaller;
 }
 
-/* Target: GTIN / SAP ID label <p> inside .gtin-summary-item */
-.gtin-summary-item p,
+/* Target: GTIN / SAP ID label <p> inside .header-top-value */
 .header-top-value p {
     line-height: normal;
 }
 
-/* Target: Left column accordion section header title <a class="accordion-toggle accordion-header-title"> */
+/* Target: Left column accordion section header title <a class="accordion-toggle accordion-header-title"> / .acc-title */
 .accordion-header-title,
 .acc-title {
     font-size: small !important;
 }
 
-/* Target: Info modal trigger link <a> inside <span class="accordion-info-link"> in accordion header */
-.accordion-info-link a,
+/* Target: Info modal trigger link <a> inside <div class="... info-link"> in accordion header */
 .info-link a {
     margin-top: -15px;
 }
 
-/* Target: Info icon <i class="fas fa-info-circle"> inside .accordion-info-link */
-.accordion-info-link a i,
-.accordion-accordion-info-link a i,
+/* Target: Info icon <i> inside .info-link */
 .info-link a i {
     font-size: larger;
 }
@@ -237,44 +257,41 @@ ul.simple-bullet-list li.darkcyan:before {
     border-color: darkcyan;
 }
 
-/* Target: Small subtitle <span class="text-muted bullet-item-sm"> inside left panel bullet list */
-.bullet-item-sm,
+/* Target: Small subtitle <span class="... bullet-sm"> inside left panel bullet list */
 .bullet-sm {
     font-size: x-small !important;
 }
 
-/* Target: Status card heading <h3 class="status-card-title"> in left panel status list */
+/* Target: Status card heading <h3 class="status-card-title"> / <h3 class="p-status"> in left panel status list */
 .status-card-title,
 .p-status {
     line-height: normal;
     font-size: 0.7rem !important;
 }
 
-/* Target: Secondary description <span> inside <h3 class="status-card-title"> */
+/* Target: Secondary description <span> inside .status-card-title / .p-status */
 .status-card-title span,
 .p-status span {
     font-weight: 300;
     font-size: smaller;
 }
 
-/* Target: Status card item <li class="status-card-item"> in left panel status list */
-.status-card-item {
-    opacity: 0.6;
+/* Target: Dynamically sized scrollable containers inside Update requests (#pChangeMain) and BER (#pBerMain) */
+div#pChangeMain > .beautify-scroll,
+div#pBerMain > .beautify-scroll {
+    flex: 1 1 0 !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    width: 100%;
 }
 
-/* Target: Scrollable container inside Update requests accordion <div id="pChangeMain"> */
-div#pChangeMain .beautify-scroll {
-    height: 20rem;
-}
-
-/* Target: Scrollable container inside Update requests details modal <div id="pChangeDet"> */
+/* Target: Dynamically sized scrollable timeline container inside Update requests details <div id="pChangeDet"> */
 div#pChangeDet .beautify-scroll {
-    height: 14rem;
-}
-
-/* Target: Scrollable container inside Business Error Report accordion <div id="pBerMain"> */
-div#pBerMain .beautify-scroll {
-    height: 20rem;
+    flex: 1 1 0;
+    height: auto !important;
+    min-height: 0;
+    max-height: none !important;
 }
 
 /* Target: Update requests log table <table id="tLog"> in left column accordion */
@@ -321,26 +338,22 @@ table#tLog tr td i.fa-ban {
     line-height: normal;
 }
 
-/* Target: Initial request status label <span class="timeline-status-init"> in timeline */
-.timeline-status-init,
+/* Target: Initial request status label <span class="timeline-init"> in timeline */
 .timeline-init {
     color: darkorange;
 }
 
-/* Target: Updated request status label <span class="timeline-status-updated"> in timeline */
-.timeline-status-updated,
+/* Target: Updated request status label <span class="timeline-updated"> in timeline */
 .timeline-updated {
     color: darkgreen;
 }
 
-/* Target: Accepted request status label <span class="timeline-status-accepted"> in timeline */
-.timeline-status-accepted,
+/* Target: Accepted request status label <span class="timeline-accepted"> in timeline */
 .timeline-accepted {
     color: darkblue;
 }
 
-/* Target: Rejected request status label <span class="timeline-status-rejected"> in timeline */
-.timeline-status-rejected,
+/* Target: Rejected request status label <span class="timeline-rejected"> in timeline */
 .timeline-rejected {
     color: darkred;
 }
@@ -395,29 +408,16 @@ p#txtRequired {
     font-size: xx-small !important;
 }
 
-/* Target: Second-level section breadcrumb navigation bar <nav class="second-level-nav"> */
-.second-level-nav,
+/* Target: Second-level section breadcrumb navigation bar <div class="... sln"> */
 .sln {
     font-size: x-small;
 }
 
-/* Target: Right-hand vertical tab navigation item <li class="nav-item tab-index"> */
-.tab-index {
-    width: 80px !important;
-    max-width: 80px;
-    text-align: center;
-}
-
-/* Target: Card section expand/collapse toggle link <a class="btn-expand-collapse"> */
+/* Target: Card section expand/collapse toggle button <button class="... btn-expand-collapse"> */
 .btn-expand-collapse {
     float: right;
     font-size: x-large !important;
     margin-right: 15px !important;
-}
-
-/* Target: All toolbar action buttons */
-.t-bar-icon-button {
-    margin-top: -8px !important;
 }
 
 
@@ -487,8 +487,7 @@ p#txtRequired {
 }
 
 /* Target: Small prepend/append addon <span class="input-group-text input-group-addon-sm"> */
-.input-group-addon-sm,
-.input-group-aux {
+.input-group-addon-sm {
     font-size: xx-small;
 }
 
@@ -498,35 +497,26 @@ p#txtRequired {
 }
 
 /* Target: Max character length helper <span class="char-limit-indicator"> below inputs */
-.char-limit-indicator,
-.c-indicator {
+.char-limit-indicator {
     font-size: smaller;
 }
 
 /* Target: Uploaded section image preview <img class="uploaded-image-preview"> */
-.uploaded-image-preview,
-.image-uploaded {
+.uploaded-image-preview {
     width: inherit;
     height: 25em;
 }
 
 /* Target: Green descriptive helper text <p class="field-helper-desc"> or <label class="field-helper-desc"> */
-.field-helper-desc,
-.txt-large-desc {
+.field-helper-desc {
     color: green;
     font-size: smaller;
 }
 
 /* Target: Column header badge <span class="badge ... section-col-badge"> in multi-column matrix layouts */
-.section-col-badge,
-.sBadge {
+.section-col-badge {
     font-size: larger;
     width: 95%;
-}
-
-/* Target: Column header badge modifier <span class="... sBadge-nm"> removing bottom margin */
-.sBadge-nm {
-    margin-bottom: 0px;
 }
 
 /* Target: Small dotted horizontal divider <hr class="dotted dotted-sm"> */
@@ -550,10 +540,9 @@ p#txtRequired {
     padding: 0.5rem;
 }
 
-/* Target: Non-resizable compact <textarea class="... texta-fixed"> */
-.texta-fixed {
-    resize: none;
-    font-size: smaller !important;
+/* Target: Bootstrap tooltip elements <div class="tooltip"> to prevent mouse hover interception and flickering */
+.tooltip {
+    pointer-events: none !important;
 }
 
 /* Target: Side drawer trigger link <a class="openCustomPanel"> attached to input groups */
@@ -598,20 +587,8 @@ p#txtRequired {
     margin-top: 0 !important;
 }
 
-/* Target: Hidden sort <span> inside #datatable-pdate */
-#datatable-pdate span {
-    display: none;
-}
-
-/* Target: Highlighted date container <div class="hdate"> */
-.hdate {
-    background: aliceblue;
-    border-radius: 15px;
-}
-
 /* Target: Unit of measure prepend button <button class="btn btn-default uom-prepend-btn"> (used in Basic Data & Assortments) */
-.uom-prepend-btn,
-.prepend-unit-btn {
+.uom-prepend-btn {
     font-size: smaller !important;
     background: snow;
     width: 40px;
@@ -664,11 +641,6 @@ p#txtRequired {
     border: 3px solid darkorange;
 }
 
-/* Target: Currently selected update request row in log table <tr class="changeSelected"> */
-.changeSelected {
-    background-color: lightblue;
-}
-
 /* Target: Form controls approved at Level 1 <... class="... approvedL1"> */
 .approvedL1 {
     border: 3px solid darkgreen;
@@ -703,17 +675,6 @@ p#txtRequired {
     margin-left: 0;
 }
 
-/* Target: Standard field quick-action button <button class="... btn-go go-std-field"> */
-.go-std-field {
-    height: fit-content;
-    align-self: center;
-}
-
-/* Target: Checkbox field quick-action button <button class="... btn-go go-chk-field"> */
-.go-chk-field {
-    margin-top: -5px;
-}
-
 
 /* ==========================================================================
    2. PANEL-SPECIFIC STYLES
@@ -722,13 +683,6 @@ p#txtRequired {
 /* --------------------------------------------------------------------------
    2.1 Panel: Basic Data (#overview)
    -------------------------------------------------------------------------- */
-
-/* Target: Legacy UoM button <button class="... desc-uom"> in descriptions section */
-.desc-uom {
-    font-size: smaller;
-    background: snow;
-    width: 50px;
-}
 
 /* Target: Column 1 <td class="desc-table-lang ..."> language cell in #datatable-desc */
 .desc-table-lang {
@@ -891,11 +845,6 @@ p#txtRequired {
 /* Target: Reused GTIN warning label/checkbox <... class="... gtin-reuse-highlight"> */
 .gtin-reuse-highlight {
     color: darkred;
-}
-
-/* Target: Bootstrap tooltip elements <div class="tooltip"> to prevent mouse hover interception and flickering */
-.tooltip {
-    pointer-events: none !important;
 }
 
 /* Target: Slide-out overlay panel <div id="customOverlayPanel"> for GTIN details per supplier in UoM panel (hidden off-screen to the right by default) */
@@ -1209,8 +1158,7 @@ p#txtRequired {
 }
 
 /* Target: Subtitle paragraphs <p> inside <div class="suppack-subtitles"> in <td class="suppack-details-cell"> */
-.suppack-details-cell .suppack-subtitles p,
-.suppack-details-cell .suppack-suppack-subtitles p {
+.suppack-details-cell .suppack-subtitles p {
     margin-left: 0;
     margin-top: -5px;
     margin-bottom: -5px;
@@ -1218,8 +1166,7 @@ p#txtRequired {
 }
 
 /* Target: SAP ID line <p class="suppack-sap-id"> inside <div class="suppack-subtitles"> */
-.suppack-details-cell .suppack-subtitles .suppack-sap-id,
-.suppack-details-cell .suppack-suppack-subtitles .suppack-sap-id {
+.suppack-details-cell .suppack-subtitles .suppack-sap-id {
     color: darkgreen;
 }
 
@@ -1422,11 +1369,6 @@ p#txtRequired {
    2.6 Panel: Assortments (#pAssortment)
    -------------------------------------------------------------------------- */
 
-/* Target: Assortment datatable wrapper <div class="datatable-assort-div"> */
-.datatable-assort-div {
-    padding-left: 40px;
-}
-
 /* Target: Table cells <td> inside <tbody class="assortment-table-body"> */
 .assortment-table-body tr td {
     vertical-align: middle !important;
@@ -1483,26 +1425,22 @@ p#txtRequired {
     font-weight: bold;
 }
 
-/* Target: Cluster C1 background <td class="... assortment-cluster-c1"> */
-.assortment-cluster-c1,
+/* Target: Cluster C1 background <td class="... assortment-cluster-cell-c1"> */
 .assortment-cluster-cell-c1 {
     background-color: lightyellow;
 }
 
-/* Target: Cluster C2 background <td class="... assortment-cluster-c2"> */
-.assortment-cluster-c2,
+/* Target: Cluster C2 background <td class="... assortment-cluster-cell-c2"> */
 .assortment-cluster-cell-c2 {
     background-color: linen;
 }
 
-/* Target: Cluster C3 background <td class="... assortment-cluster-c3"> */
-.assortment-cluster-c3,
+/* Target: Cluster C3 background <td class="... assortment-cluster-cell-c3"> */
 .assortment-cluster-cell-c3 {
     background-color: aliceblue;
 }
 
-/* Target: Cluster C4 background <td class="... assortment-cluster-c4"> */
-.assortment-cluster-c4,
+/* Target: Cluster C4 background <td class="... assortment-cluster-cell-c4"> */
 .assortment-cluster-cell-c4 {
     background-color: ghostwhite;
 }
@@ -1842,6 +1780,17 @@ p#txtRequired {
     background: aliceblue;
 }
 
+/* Target: Hidden sort <span> inside #datatable-pdate in #modal_pdate */
+#datatable-pdate span {
+    display: none;
+}
+
+/* Target: Highlighted date cells <td class="... hdate"> inside #modal_pdate datepicker */
+.hdate {
+    background: aliceblue;
+    border-radius: 15px;
+}
+
 /* Target: Close button <button class="... prices-modal-close-btn"> inside #modal_phistory header */
 .prices-modal-close-btn {
     margin-top: -35px;
@@ -1993,11 +1942,6 @@ p#txtRequired {
     background-color: #FF3C3C;
 }
 
-/* Target: Nutri-Score N/A button <button class="... btn-score-na"> */
-.nutri-score .btn-score-na {
-    background-color: grey;
-}
-
 /* Target: Table cells <td> inside <table class="... nutri-table"> */
 .nutri-table tbody tr td {
     vertical-align: middle !important;
@@ -2006,12 +1950,6 @@ p#txtRequired {
 /* Target: Nutrient label cell <td class="nutri-table-lbl"> in .nutri-table */
 .nutri-table-lbl {
     font-size: x-small;
-}
-
-/* Target: Nutrient quantity input <input class="... nutri-table-input"> in .nutri-table */
-.nutri-table-input {
-    border: 1px solid #ced4da;
-    text-align: right;
 }
 
 /* Target: Nutrient unit label/dropdown <... class="... nutri-unit"> in .nutri-table */
@@ -2105,19 +2043,8 @@ p#txtRequired {
 }
 
 /* Target: Column 1 <td class="... fp-pkg-type-main"> for Main packaging row */
-.fp-pkg-type-main,
-.fp-pkg-type-cell-main {
+.fp-pkg-type-main {
     background-color: floralwhite;
-}
-
-/* Target: Column 1 <td class="... fp-pkg-type-other"> for Other packaging row */
-.fp-pkg-type-other {
-    background-color: ghostwhite;
-}
-
-/* Target: Column 1 <td class="... fp-pkg-type-multipack"> for Multipack packaging row */
-.fp-pkg-type-multipack {
-    background-color: linen;
 }
 
 /* Target: SAP ID header <div class="fp-desc-sap-id"> inside Fost Plus description column */
@@ -2155,8 +2082,12 @@ p#txtRequired {
     font-size: large !important;
 }
 
+/* ==========================================================================
+   3. MODAL-SPECIFIC STYLES
+   ========================================================================== */
+
 /* --------------------------------------------------------------------------
-   2.14 Modal: Product Update History (#modal_update_history)
+   3.1 Modal: Product Update History (#modal_update_history)
    -------------------------------------------------------------------------- */
 
 /* Target: Product update history modal dialog <div id="modal_update_history" class="... update-history-modal"> */
@@ -2270,7 +2201,7 @@ p#txtRequired {
 
 
 /* --------------------------------------------------------------------------
-   2.15 Modal: Information for Corrections and Reviews (#modal_update_details)
+   3.2 Modal: Information for Corrections and Reviews (#modal_update_details)
    -------------------------------------------------------------------------- */
 
 /* Target: Review history nested card <section class="card ... update-details-history-card"> inside #modal_update_details */
