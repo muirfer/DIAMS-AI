@@ -338,22 +338,27 @@ table#tLog tr td i.fa-ban {
     line-height: normal;
 }
 
-/* Target: Initial request status label <span class="timeline-init"> in timeline */
-.timeline-init {
+/* Target: Raised update request status label <span class="timeline-raised"> in timeline (matches .c_requested) */
+.timeline-raised {
+    color: darkcyan;
+}
+
+/* Target: Updated field status label <span class="timeline-updated"> in update flow timeline (matches .changed) */
+.timeline-updated {
     color: darkorange;
 }
 
-/* Target: Updated request status label <span class="timeline-updated"> in timeline */
-.timeline-updated {
+/* Target: Approved (Level 1) in update flow and Updated in creation flow <span class="timeline-approved"> in timeline (matches .approvedL1) */
+.timeline-approved {
     color: darkgreen;
 }
 
-/* Target: Accepted request status label <span class="timeline-accepted"> in timeline */
+/* Target: Accepted (Level 2) status label <span class="timeline-accepted"> in timeline (matches .approvedL2) */
 .timeline-accepted {
     color: darkblue;
 }
 
-/* Target: Rejected request status label <span class="timeline-rejected"> in timeline */
+/* Target: Rejected status label <span class="timeline-rejected"> in timeline (matches .rejected) */
 .timeline-rejected {
     color: darkred;
 }

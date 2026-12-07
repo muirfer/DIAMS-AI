@@ -1,45 +1,38 @@
 <style>
-	/* Target: all <td> cells inside <tbody class="assortment-table-body"> */
+	/* Target: Table cells <td> inside <tbody class="assortment-table-body"> */
 	.assortment-table-body tr td {
-		vertical-align: middle !important;
+	    vertical-align: middle !important;
+	    padding: 5px;
 	}
 
 	/* Target: Column 1 <td class="assortment-type-cell ..."> assortment type cell */
 	.assortment-type-cell {
-		width: 1px;
-		font-weight: bold;
-		font-size: smaller;
+	    width: 1px;
+	    font-weight: bold;
+	    font-size: smaller;
 	}
 
-	/* Target: Column 1 <td class="... assortment-type-manual"> for "SM Manual" rows */
+	/* Target: Column 1 <td class="... assortment-type-manual"> for "Manual" assortment rows */
 	.assortment-type-manual {
-		background-color: lightyellow;
+	    background-color: lightyellow;
 	}
 
-	/* Target: Column 1 <td class="... assortment-type-local"> for "SM local" rows */
-	.assortment-type-local {
-		background-color: linen;
-	}
-
-	/* Target: Column 1 <td class="... assortment-type-spcat"> for "SM specific categories" rows */
-	.assortment-type-spcat {
-		background-color: aliceblue;
-	}
-
-	/* Target: Column 1 <td class="... assortment-type-aff"> for "Affiliates" rows */
+	/* Target: Column 1 <td class="... assortment-type-aff"> for "Affiliates" assortment rows */
 	.assortment-type-aff {
-		background-color: ghostwhite;
+	    background-color: ghostwhite;
 	}
 
-	/* Target: Column 2 <td class="assortment-lm-cell ..."> layout module code cell */
-	.assortment-lm-cell {
-		width: 1px;
-		color: darkgreen;
-		font-size: smaller;
+	/* Target: Linear meters column cell <td class="assortment-lm-cell"> in assortment tables */
+	.assortment-lm-cell,
+	.assortment-linear-cell {
+	    width: 1px;
+	    color: darkgreen;
+	    font-size: smaller;
+	    font-weight: bold;
 	}
 </style>
 
-<!-- Start - Non-JDA driven for Luxembourg-->
+<!-- Start - Subpanel - Non-JDA driven for Luxembourg-->
 <div id="section3" class="row mt-5">
 	<div class="col-lg-12">
 		<section class="card card-transparent mb-4">
@@ -70,7 +63,7 @@
 								</select>
 							</div>
 							<div class="col-lg-3 text-right">
-								<button class="btn btn-xs btn-link" type="button" onclick="addRow();">
+								<button class="btn btn-xs btn-link" type="button">
 									<span class="fas fa-file-excel"></span> Download
 									to Excel
 								</button>
@@ -101,7 +94,7 @@
 									<td class="text-center">
 										<div class="switch switch-sm switch-success">
 											<input type="checkbox" name="switch" data-plugin-ios-switch
-												checked="checked" />
+												checked="checked"/>
 										</div>
 									</td>
 								</tr>
@@ -114,7 +107,7 @@
 										LU Assort City 213</td>
 									<td class="text-center">
 										<div class="switch switch-sm switch-success">
-											<input type="checkbox" name="switch" data-plugin-ios-switch />
+											<input type="checkbox" name="switch" data-plugin-ios-switch/>
 										</div>
 									</td>
 								</tr>
@@ -128,7 +121,7 @@
 									<td class="text-center">
 										<div class="switch switch-sm switch-success">
 											<input type="checkbox" name="switch" data-plugin-ios-switch
-												checked="checked" />
+												checked="checked"/>
 										</div>
 									</td>
 								</tr>
@@ -141,7 +134,7 @@
 										LU Assort SM Border FR</td>
 									<td class="text-center">
 										<div class="switch switch-sm switch-success">
-											<input type="checkbox" name="switch" data-plugin-ios-switch />
+											<input type="checkbox" name="switch" data-plugin-ios-switch/>
 										</div>
 									</td>
 								</tr>
@@ -155,7 +148,7 @@
 									<td class="text-center">
 										<div class="switch switch-sm switch-success">
 											<input type="checkbox" name="switch" data-plugin-ios-switch
-												checked="checked" />
+												checked="checked"/>
 										</div>
 									</td>
 								</tr>
@@ -169,7 +162,7 @@
 									<td class="text-center">
 										<div class="switch switch-sm switch-success">
 											<input type="checkbox" name="switch" data-plugin-ios-switch
-												checked="checked" />
+												checked="checked"/>
 										</div>
 									</td>
 								</tr>
@@ -183,7 +176,7 @@
 									<td class="text-center">
 										<div class="switch switch-sm switch-success">
 											<input type="checkbox" name="switch" data-plugin-ios-switch
-												checked="checked" />
+												checked="checked"/>
 										</div>
 									</td>
 								</tr>
@@ -196,7 +189,7 @@
 										LU Assort AD 245</td>
 									<td class="text-center">
 										<div class="switch switch-sm switch-success">
-											<input type="checkbox" name="switch" data-plugin-ios-switch />
+											<input type="checkbox" name="switch" data-plugin-ios-switch/>
 										</div>
 									</td>
 								</tr>
@@ -208,4 +201,4 @@
 		</section>
 	</div>
 </div>
-<!-- End - Non-JDA driven for Luxembourg-->
+<!-- End - Subpanel - Non-JDA driven for Luxembourg-->

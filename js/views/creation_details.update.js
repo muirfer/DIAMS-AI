@@ -167,6 +167,11 @@
             $('#titleDet').text(App.fieldObject.label).append(App.spanElement);
             $("#cComment").val(App.fieldObject.comment);
             $("#actionBadge").show();
+            if ($("#actionBadge").text().trim() === "UR") {
+                $("#actionBadge").removeClass("badge-info").addClass("badge-warning");
+            } else {
+                $("#actionBadge").removeClass("badge-warning").addClass("badge-info");
+            }
             $(".info-link-u").hide();
 
             //switch panels
@@ -193,7 +198,7 @@
                 //back to the value requested to be updated
                 this.undoChangeEvaluation();
 
-            } else if ($(element).hasClass('changed')) {
+            } else if ($(element).hasClass('c_requested') || $(element).hasClass('changed')) {
                 //new value but different from the one requested to be updated
                 this.approveChange(1);
 
@@ -404,10 +409,10 @@
                 $(fieldId).parent().removeClass();
                 $(fieldId).parent().addClass('checkbox-custom checkbox-warning');
             } else {
-                $(fieldId).removeClass('approvedL1 approvedL2 rejected c_requested');
+                $(fieldId).removeClass('approvedL1 approvedL2 rejected c_requested changed');
 
                 if (App.fieldObject.review) {
-                    $(fieldId).addClass(App.fieldObject.initStatus ? App.fieldObject.initStatus : "changed");
+                    $(fieldId).addClass(App.fieldObject.initStatus ? App.fieldObject.initStatus : "c_requested");
                 }
             }
 
@@ -462,7 +467,7 @@
                 $(fieldId).parent().removeClass();
                 $(fieldId).parent().addClass('checkbox-custom checkbox-danger');
             } else {
-                $(fieldId).removeClass('changed approvedL1');
+                $(fieldId).removeClass('c_requested changed approvedL1 approvedL2');
                 $(fieldId).addClass('rejected');
             }
 
@@ -486,7 +491,7 @@
                 $(fieldId).parent().removeClass();
                 $(fieldId).parent().addClass('checkbox-custom checkbox-' + level.checkStyle);
             } else {
-                $(fieldId).removeClass('changed approvedL1 rejected');
+                $(fieldId).removeClass('c_requested changed approvedL1 approvedL2 rejected');
                 $(fieldId).addClass(level.inputStyle);
             }
 
@@ -519,9 +524,9 @@
             //show only relevant fields
             App.CRUpdateStepSpecific.showOrHideActionButtons();
 
-            //ADD organge color to field
+            //ADD darkcyan border to requested field (matches .c_requested and "Raised" in timeline)
             let fieldId = "#" + App.fieldObject.id.replace("r", "");
-            $(fieldId).addClass('changed');
+            $(fieldId).removeClass('changed approvedL1 approvedL2 rejected').addClass('c_requested');
 
             //show relevant timeline
             App.CRUpdate.showTimelineForCurrentField();
@@ -552,20 +557,20 @@
 
             switch (action) {
                 case App.Actions.APPROVE:
-                    color = "timeline-updated";
-                    actionText = "Updated ";
+                    color = "timeline-approved";
+                    actionText = "Updated";
                     break;
                 case App.Actions.ACCEPT:
                     color = "timeline-accepted";
-                    actionText = "Accepted ";
+                    actionText = "Accepted";
                     break;
                 case App.Actions.REJECT:
                     color = "timeline-rejected";
-                    actionText = "Rejected ";
+                    actionText = "Rejected";
                     break;
                 case App.Actions.REQUEST:
-                    color = "timeline-init";
-                    actionText = "Change requested ";
+                    color = "timeline-raised";
+                    actionText = "Raised";
                     break;
                 default:
                     color = "gray";
@@ -577,10 +582,11 @@
                     cObject = $(this);
 
                     //update span with action
-                    var spanElement = cObject.find('span:first')
+                    var spanElement = cObject.find('span:first');
+                    spanElement.removeAttr('style');
                     spanElement.removeClass();
-                    spanElement.addClass(color)
-                    spanElement.text(actionText)
+                    spanElement.addClass(color);
+                    spanElement.text(actionText);
 
                     cObject.show();
                 }
@@ -588,10 +594,12 @@
 
             if (!cObject) {
                 cObject = $('.' + App.fieldObject.timeline).first().clone();
-                cObject.find('p:first').text(App.commentText);
-                cObject.find('p:first span').remove()
-                cObject.find('p:first').prepend('<span class="' + color + '">' + actionText + '</span>');
-                // Append the cloned `<ol>` to the last `<li>`
+                var match = (App.commentText || '').trim().match(/^(?:by\s+)*(.+?)\s+on\s+(\d{2}\/\d{2}\/\d{4}\s+\d{2}:\d{2})$/i);
+                var headerHtml = match
+                    ? '<span class="' + color + '">' + actionText + '</span> - ' + match[2] + '<br>' + match[1]
+                    : '<span class="' + color + '">' + actionText + '</span>' + (App.commentText || '');
+                cObject.find('p:first').html(headerHtml);
+                // Append the cloned `<li>` to `.tm-items`
                 $('#secTimeline .tm-items').append(cObject);
             }
 

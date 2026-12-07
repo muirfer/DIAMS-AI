@@ -1,12 +1,12 @@
 <style>
-	/* Target: <td> cells inside <tr class="ghs-symbol-row"> in Dangerous symbols (GHS) table (#f4) */
+	/* Target: Table cells <td> inside <tr class="ghs-symbol-row"> in GHS Symbols table */
 	.ghs-symbol-row td {
-		font-size: smaller !important;
+	    font-size: x-small !important;
 	}
 
-	/* Target: checked/selected <tr class="ghs-symbol-row ghs-symbol-row-selected"> rows in Dangerous symbols (GHS) table (#f4) */
+	/* Target: Selected row <tr class="ghs-symbol-row ghs-symbol-row-selected"> in GHS Symbols table */
 	.ghs-symbol-row-selected {
-		background: floralwhite;
+	    background: floralwhite;
 	}
 </style>
 
@@ -22,9 +22,16 @@
 					<label class="col-sm-3 control-label control-label-sm text-sm-right pt-1">Bio:
 					</label>
 					<div class="col-sm-5">
-						<div class="checkbox-custom mt-1">
-							<input type="checkbox" checked="" id="checkboxExample2">
-							<label for="checkboxExample2"></label>
+						<div class="input-group input-group-sm">
+							<span class="input-group-prepend">
+								<button class="btn btn-default i-link i-link-f" type="button" tabindex="-1"><i
+										class="fas fa-link" data-toggle="tooltip" data-placement="left"
+										title="Source: GDSN"></i></button>
+							</span>
+							<div class="checkbox-custom mt-1">
+								<input type="checkbox" checked="" id="checkboxExample2">
+								<label for="checkboxExample2"></label>
+							</div>
 						</div>
 					</div>
 				</div>
@@ -52,9 +59,16 @@
 					<label class="col-sm-3 control-label control-label-sm text-sm-right pt-1">Treated
 						with Biocide: </label>
 					<div class="col-sm-5">
-						<div class="checkbox-custom mt-1">
-							<input type="checkbox" id="checkboxExample2">
-							<label for="checkboxExample2"></label>
+						<div class="input-group input-group-sm">
+							<span class="input-group-prepend">
+								<button class="btn btn-default i-link i-link-f" type="button" tabindex="-1"><i
+										class="fas fa-link" data-toggle="tooltip" data-placement="left"
+										title="Source: GDSN"></i></button>
+							</span>
+							<div class="checkbox-custom mt-1">
+								<input type="checkbox" id="checkboxExample2">
+								<label for="checkboxExample2"></label>
+							</div>
 						</div>
 					</div>
 				</div>
@@ -65,16 +79,16 @@
 					<label class="col-sm-3 control-label control-label-sm text-sm-right pt-1">Code of
 						certification body:</label>
 					<div class="col-sm-5">
-						<input type="text" name="calibre" class="form-control form-control-sm" autocomplete="off"
-							autocorrect="off" spellcheck="false" value="155115345">
+						<input type="text" name="calibre" class="form-control form-control-sm"
+							autocomplete="off" value="155115345">
 					</div>
 				</div>
 				<div class="row">
 					<label class="col-sm-3 control-label control-label-sm text-sm-right pt-1">Calibre:
 					</label>
 					<div class="col-sm-5">
-						<input type="text" name="calibre" class="form-control form-control-sm" autocomplete="off"
-							autocorrect="off" spellcheck="false" value="654321">
+						<input type="text" name="calibre" class="form-control form-control-sm"
+							autocomplete="off" value="654321">
 					</div>
 				</div>
 				<div class="row">
@@ -98,116 +112,125 @@
 					<label class="col-sm-3 control-label control-label-sm text-sm-right pt-1">Dangerous
 						symbols (GHS): </label>
 					<div class="col-sm-7">
-						<table id="f4" class="table table-responsive-md table-sm table-hover mb-0">
-							<tbody>
-								<tr class="ghs-symbol-row ghs-symbol-row-selected">
-									<td data-title="" class="text-center">
-										<div class="checkbox-custom" style="margin:0 !important">
-											<input type="checkbox" checked="" id="checkboxExample2">
-											<label for="checkboxExample2"></label>
-										</div>
-									</td>
-									<td data-title="Code" class="text-center">01</td>
-									<td data-title="Description" class="text-left">
-										EXPLODING_BOMB - Depicts explosives and some
-										self-reactives and/or organic peroxides</td>
-								</tr>
-								<tr class="ghs-symbol-row">
-									<td data-title="" class="text-center">
-										<div class="checkbox-custom" style="margin:0 !important">
-											<input type="checkbox" id="checkboxExample2" disabled>
-											<label for="checkboxExample2"></label>
-										</div>
-									</td>
-									<td data-title="Code" class="text-center">02</td>
-									<td data-title="Description" class="text-left">LAME
-										- Depicts flammable substances</td>
-								</tr>
-								<tr class="ghs-symbol-row">
-									<td data-title="" class="text-center">
-										<div class="checkbox-custom" style="margin:0 !important">
-											<input type="checkbox" id="checkboxExample2" disabled>
-											<label for="checkboxExample2"></label>
-										</div>
-									</td>
-									<td data-title="Code" class="text-center">03</td>
-									<td data-title="Description" class="text-left">
-										FLAME_OVER_CIRCLE - Depicts oxidizing gases,
-										liquids or solids</td>
-								</tr>
-								<tr class="ghs-symbol-row ghs-symbol-row-selected">
-									<td data-title="" class="text-center">
-										<div class="checkbox-custom" style="margin:0 !important">
-											<input type="checkbox" checked="" id="checkboxExample2" disabled>
-											<label for="checkboxExample2"></label>
-										</div>
-									</td>
-									<td data-title="Code" class="text-center">04</td>
-									<td data-title="Description" class="text-left">
-										GAS_CYLINDER - Depicts gases under pressure</td>
-								</tr>
-								<tr class="ghs-symbol-row">
-									<td data-title="" class="text-center">
-										<div class="checkbox-custom" style="margin:0 !important">
-											<input type="checkbox" id="checkboxExample2" disabled>
-											<label for="checkboxExample2"></label>
-										</div>
-									</td>
-									<td data-title="Code" class="text-center">05</td>
-									<td data-title="Description" class="text-left">
-										CORROSION - Depicts corrosives to skin, eyes
-										and/or metals</td>
-								</tr>
-								<tr class="ghs-symbol-row ghs-symbol-row-selected">
-									<td data-title="" class="text-center">
-										<div class="checkbox-custom" style="margin:0 !important">
-											<input type="checkbox" checked="" id="checkboxExample2" disabled>
-											<label for="checkboxExample2"></label>
-										</div>
-									</td>
-									<td data-title="Code" class="text-center">06</td>
-									<td data-title="Description" class="text-left">
-										SKULL_AND_CROSSBONES - Depicts acute toxicity
-									</td>
-								</tr>
-								<tr class="ghs-symbol-row">
-									<td data-title="" class="text-center">
-										<div class="checkbox-custom" style="margin:0 !important">
-											<input type="checkbox" id="checkboxExample2" disabled>
-											<label for="checkboxExample2"></label>
-										</div>
-									</td>
-									<td data-title="Code" class="text-center">07</td>
-									<td data-title="Description" class="text-left">
-										EXCLAMATION_MARK - Depicts other health hazards
-									</td>
-								</tr>
-								<tr class="ghs-symbol-row">
-									<td data-title="" class="text-center">
-										<div class="checkbox-custom" style="margin:0 !important">
-											<input type="checkbox" id="checkboxExample2" disabled>
-											<label for="checkboxExample2"></label>
-										</div>
-									</td>
-									<td data-title="Code" class="text-center">08</td>
-									<td data-title="Description" class="text-left">
-										HEALTH_HAZARD - Depicts severe health hazards
-									</td>
-								</tr>
-								<tr class="ghs-symbol-row">
-									<td data-title="" class="text-center">
-										<div class="checkbox-custom" style="margin:0 !important">
-											<input type="checkbox" id="checkboxExample2" disabled>
-											<label for="checkboxExample2"></label>
-										</div>
-									</td>
-									<td data-title="Code" class="text-center">09</td>
-									<td data-title="Description" class="text-left">
-										ENVIRONMENT - Tree and dead fish. Depicts
-										hazards to the aquatic environment</td>
-								</tr>
-							</tbody>
-						</table>
+						<div class="input-group input-group-sm">
+							<span class="input-group-prepend">
+								<button class="btn btn-default i-link i-link-f" type="button" tabindex="-1"><i
+										class="fas fa-link" data-toggle="tooltip" data-placement="left"
+										title="Source: GDSN"></i></button>
+							</span>
+							<table id="f4" class="table table-responsive-md table-sm table-hover mb-0">
+								<tbody>
+									<tr class="ghs-symbol-row ghs-symbol-row-selected">
+										<td data-title="" class="text-center">
+											<div class="checkbox-custom" style="margin:0 !important">
+												<input type="checkbox" checked="" id="checkboxExample2">
+												<label for="checkboxExample2"></label>
+											</div>
+										</td>
+										<td data-title="Code" class="text-center">01</td>
+										<td data-title="Description" class="text-left">
+											EXPLODING_BOMB - Depicts explosives and some
+											self-reactives and/or organic peroxides</td>
+									</tr>
+									<tr class="ghs-symbol-row">
+										<td data-title="" class="text-center">
+											<div class="checkbox-custom" style="margin:0 !important">
+												<input type="checkbox" id="checkboxExample2" disabled>
+												<label for="checkboxExample2"></label>
+											</div>
+										</td>
+										<td data-title="Code" class="text-center">02</td>
+										<td data-title="Description" class="text-left">LAME
+											- Depicts flammable substances</td>
+									</tr>
+									<tr class="ghs-symbol-row">
+										<td data-title="" class="text-center">
+											<div class="checkbox-custom" style="margin:0 !important">
+												<input type="checkbox" id="checkboxExample2" disabled>
+												<label for="checkboxExample2"></label>
+											</div>
+										</td>
+										<td data-title="Code" class="text-center">03</td>
+										<td data-title="Description" class="text-left">
+											FLAME_OVER_CIRCLE - Depicts oxidizing gases,
+											liquids or solids</td>
+									</tr>
+									<tr class="ghs-symbol-row ghs-symbol-row-selected">
+										<td data-title="" class="text-center">
+											<div class="checkbox-custom" style="margin:0 !important">
+												<input type="checkbox" checked="" id="checkboxExample2"
+													disabled>
+												<label for="checkboxExample2"></label>
+											</div>
+										</td>
+										<td data-title="Code" class="text-center">04</td>
+										<td data-title="Description" class="text-left">
+											GAS_CYLINDER - Depicts gases under pressure</td>
+									</tr>
+									<tr class="ghs-symbol-row">
+										<td data-title="" class="text-center">
+											<div class="checkbox-custom" style="margin:0 !important">
+												<input type="checkbox" id="checkboxExample2" disabled>
+												<label for="checkboxExample2"></label>
+											</div>
+										</td>
+										<td data-title="Code" class="text-center">05</td>
+										<td data-title="Description" class="text-left">
+											CORROSION - Depicts corrosives to skin, eyes
+											and/or metals</td>
+									</tr>
+									<tr class="ghs-symbol-row ghs-symbol-row-selected">
+										<td data-title="" class="text-center">
+											<div class="checkbox-custom" style="margin:0 !important">
+												<input type="checkbox" checked="" id="checkboxExample2"
+													disabled>
+												<label for="checkboxExample2"></label>
+											</div>
+										</td>
+										<td data-title="Code" class="text-center">06</td>
+										<td data-title="Description" class="text-left">
+											SKULL_AND_CROSSBONES - Depicts acute toxicity
+										</td>
+									</tr>
+									<tr class="ghs-symbol-row">
+										<td data-title="" class="text-center">
+											<div class="checkbox-custom" style="margin:0 !important">
+												<input type="checkbox" id="checkboxExample2" disabled>
+												<label for="checkboxExample2"></label>
+											</div>
+										</td>
+										<td data-title="Code" class="text-center">07</td>
+										<td data-title="Description" class="text-left">
+											EXCLAMATION_MARK - Depicts other health hazards
+										</td>
+									</tr>
+									<tr class="ghs-symbol-row">
+										<td data-title="" class="text-center">
+											<div class="checkbox-custom" style="margin:0 !important">
+												<input type="checkbox" id="checkboxExample2" disabled>
+												<label for="checkboxExample2"></label>
+											</div>
+										</td>
+										<td data-title="Code" class="text-center">08</td>
+										<td data-title="Description" class="text-left">
+											HEALTH_HAZARD - Depicts severe health hazards
+										</td>
+									</tr>
+									<tr class="ghs-symbol-row">
+										<td data-title="" class="text-center">
+											<div class="checkbox-custom" style="margin:0 !important">
+												<input type="checkbox" id="checkboxExample2" disabled>
+												<label for="checkboxExample2"></label>
+											</div>
+										</td>
+										<td data-title="Code" class="text-center">09</td>
+										<td data-title="Description" class="text-left">
+											ENVIRONMENT - Tree and dead fish. Depicts
+											hazards to the aquatic environment</td>
+									</tr>
+								</tbody>
+							</table>
+						</div>
 					</div>
 				</div>
 			</div>

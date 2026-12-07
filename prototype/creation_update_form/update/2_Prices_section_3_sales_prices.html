@@ -1,96 +1,120 @@
 <style>
-	/* Target: General vertical alignment for all table header and data cells inside #pPrices,, and #modal_phistory */
+	/* Target: General vertical alignment for all table header and data cells inside #pPrices, #modal_pdate, and #modal_phistory */
+	#pPrices table th,
+	#pPrices table td,
+	#modal_pdate table th,
+	#modal_pdate table td,
 	#modal_phistory table th,
 	#modal_phistory table td {
-		vertical-align: middle;
+	    vertical-align: middle;
 	}
 
 	/* Target: Input group append trigger link <a class="btn-tertiary ... prices-input-addon-btn"> in #pPrices and #modal_phistory */
 	.prices-input-addon-btn {
-		width: 40px;
-		opacity: 0.7;
+	    width: 40px;
+	    opacity: 0.7;
+	}
+
+	/* Target: Positive percentage/amount value cell <td class="... prices-val-positive"> in #pPrices and #modal_phistory */
+	.prices-val-positive {
+	    color: darkgreen;
+	}
+
+	/* Target: Negative percentage/amount value cell <td class="... prices-val-negative"> in #pPrices and #modal_phistory */
+	.prices-val-negative {
+	    color: darkred;
 	}
 
 	/* Target: Secondary price amount and metric cell <td class="... prices-amount-sub"> in Price structure and Sales prices tables */
 	.prices-amount-sub {
-		font-size: small;
+	    font-size: small;
 	}
 
 	/* Target: Highlighted ZDPR purchase price value <span class="... prices-zdpr-value"> in Sales prices header */
 	.prices-zdpr-value {
-		color: darkgreen;
-		font-size: larger;
+	    color: darkgreen;
+	    font-size: larger;
 	}
 
 	/* Target: Column widths for Sales prices table <table id="datatable-psales"> */
 	.prices-sales-col-tarif {
-		width: 10% !important;
+	    width: 10% !important;
 	}
 
 	.prices-sales-col-list {
-		width: 40% !important;
+	    width: 40% !important;
 	}
 
 	.prices-sales-col-price {
-		width: 10% !important;
+	    width: 10% !important;
 	}
 
 	.prices-sales-col-metric {
-		width: 10% !important;
+	    width: 10% !important;
 	}
 
 	/* Target: Tarif column cell <td class="... prices-tarif-cell"> in #datatable-psales */
 	.prices-tarif-cell {
-		width: 1px;
-		background-color: lightyellow;
-		font-weight: bold;
+	    width: 1px;
+	    background-color: lightyellow;
+	    font-weight: bold;
 	}
 
 	/* Target: Tarif subtitle paragraph <p> inside <td class="... prices-tarif-cell"> */
 	.prices-tarif-cell p {
-		font-size: x-small;
-		line-height: 15px;
+	    font-size: x-small;
+	    line-height: 15px;
 	}
 
 	/* Target: Price list <div class="prices-plist-title"> inside #datatable-psales */
 	.prices-plist-title {
-		color: darkred;
-		font-style: italic;
+	    color: darkred;
+	    font-style: italic;
 	}
 
 	/* Target: Price list subtitle <div class="prices-plist-title"> inside #datatable-psales */
 	.prices-plist-subtitle {
-		font-size: smaller;
+	    font-size: smaller;
 	}
 
 	/* Target: Sales and wholesale price value cells <td class="... prices-sales-val"> in #datatable-psales */
 	.prices-sales-val {
-		color: grey;
-		font-size: smaller;
+	    color: grey;
+	    font-size: smaller;
 	}
 
 	/* Target: Close button <button class="... prices-modal-close-btn"> inside #modal_phistory header */
 	.prices-modal-close-btn {
-		margin-top: -35px;
+	    margin-top: -35px;
 	}
 
 	/* Target: Filter bar container <div class="row prices-history-filter-bar"> inside #modal_phistory */
 	.prices-history-filter-bar {
-		background: mintcream;
+	    background: mintcream;
+	}
+
+	/* Target: Custom date range input group <div id="selSalesPriceHistoryDates"> inside #modal_phistory (hidden by default) */
+	#selSalesPriceHistoryDates {
+	    display: none;
+	}
+
+	/* Target: Sales price history results container and footer <... class="... h_details"> inside #modal_phistory (hidden by default) */
+	.h_details {
+	    display: none;
 	}
 
 	/* Target: Column widths for Sales price history table <table id="datatable-psalesh"> */
 	.prices-history-col-date {
-		width: 20%;
+	    width: 20%;
 	}
 
 	.prices-history-col-metric {
-		width: 13%;
+	    width: 13%;
 	}
 
 	/* Target: Price value cells <td class="... prices-history-val"> in #datatable-psalesh */
 	.prices-history-val {
-		color: gray;
+	    color: gray;
 	}
 </style>
 
@@ -138,22 +162,29 @@
 								</div>
 								<div class="row">
 									<div class="col-lg-10 offset-lg-1">
-										<table class="table table-responsive-md table-hover mb-3" id="datatable-psales">
+										<table class="table table-responsive-md table-hover mb-3"
+											id="datatable-psales">
 											<thead>
 												<tr>
-													<th id="psales_t1" class="text-center prices-sales-col-tarif">
+													<th id="psales_t1"
+														class="text-center prices-sales-col-tarif">
 														Tarif</th>
 													<th id="psales_t2" class="prices-sales-col-list">Price
 														list</th>
-													<th id="psales_t3" class="text-center prices-sales-col-price">
+													<th id="psales_t3"
+														class="text-center prices-sales-col-price">
 														Sales price <code>PV</code> </th>
-													<th id="psales_t3_1" class="text-center prices-sales-col-price">
+													<th id="psales_t3_1"
+														class="text-center prices-sales-col-price">
 														Wholesale price <code>PG</code></th>
-													<th id="psales_t4" class="text-center prices-sales-col-metric">
+													<th id="psales_t4"
+														class="text-center prices-sales-col-metric">
 														Markup <code>%</code></th>
-													<th id="psales_t5" class="text-center prices-sales-col-metric">
+													<th id="psales_t5"
+														class="text-center prices-sales-col-metric">
 														TAM <code>%</code></th>
-													<th id="psales_t6" class="text-center prices-sales-col-metric">
+													<th id="psales_t6"
+														class="text-center prices-sales-col-metric">
 														TMOP <code>%</code></th>
 												</tr>
 											</thead>
@@ -171,7 +202,8 @@
 														<div class="prices-plist-subtitle">Belgium supermarket
 														</div>
 														<div id="sapId" class="prices-plist-title mt-3">
-															BS90-01-B1 <span class="badge badge-success ml-1">PG</span>
+															BS90-01-B1 <span
+																class="badge badge-success ml-1">PG</span>
 														</div>
 														<div class="prices-plist-subtitle">Other description
 															here</div>
@@ -182,13 +214,16 @@
 													<td class="text-center prices-sales-val">
 														12,2524
 													</td>
-													<td class="text-center prices-val-positive prices-amount-sub">
+													<td
+														class="text-center prices-val-positive prices-amount-sub">
 														3,00
 													</td>
-													<td class="text-center prices-val-negative prices-amount-sub">
+													<td
+														class="text-center prices-val-negative prices-amount-sub">
 														-40,15
 													</td>
-													<td class="text-center prices-val-positive prices-amount-sub">
+													<td
+														class="text-center prices-val-positive prices-amount-sub">
 														30,25
 													</td>
 												</tr>
@@ -200,7 +235,8 @@
 													</td>
 													<td>
 														<div id="sapId" class="prices-plist-title">BS50-02-B5
-															<span class="badge badge-warning ml-1">PV</span><span
+															<span
+																class="badge badge-warning ml-1">PV</span><span
 																class="badge badge-success ml-1">PG</span>
 														</div>
 														<div class="prices-plist-subtitle">Other price list type
@@ -212,13 +248,16 @@
 													<td class="text-center prices-sales-val">
 														7,5554
 													</td>
-													<td class="text-center prices-val-positive prices-amount-sub">
+													<td
+														class="text-center prices-val-positive prices-amount-sub">
 														15,20
 													</td>
-													<td class="text-center prices-val-positive prices-amount-sub">
+													<td
+														class="text-center prices-val-positive prices-amount-sub">
 														6,85
 													</td>
-													<td class="text-center prices-val-negative prices-amount-sub">
+													<td
+														class="text-center prices-val-negative prices-amount-sub">
 														-2,25
 													</td>
 												</tr>
@@ -230,7 +269,8 @@
 													</td>
 													<td>
 														<div id="sapId" class="prices-plist-title">BS30-04-B8
-															<span class="badge badge-warning ml-1">PV</span><span
+															<span
+																class="badge badge-warning ml-1">PV</span><span
 																class="badge badge-success ml-1">PG</span>
 														</div>
 														<div class="prices-plist-subtitle">Another one with
@@ -243,13 +283,16 @@
 													<td class="text-center prices-sales-val">
 														215,2598
 													</td>
-													<td class="text-center prices-val-negative prices-amount-sub">
+													<td
+														class="text-center prices-val-negative prices-amount-sub">
 														-5,95
 													</td>
-													<td class="text-center prices-val-positive prices-amount-sub">
+													<td
+														class="text-center prices-val-positive prices-amount-sub">
 														18,35
 													</td>
-													<td class="text-center prices-val-positive prices-amount-sub">
+													<td
+														class="text-center prices-val-positive prices-amount-sub">
 														10,72
 													</td>
 												</tr>
@@ -266,7 +309,8 @@
 														<div class="prices-plist-subtitle">Another Belgium
 															market</div>
 														<div id="sapId" class="prices-plist-title mt-3">
-															BS18-11-B2 <span class="badge badge-success ml-1">PG</span>
+															BS18-11-B2 <span
+																class="badge badge-success ml-1">PG</span>
 														</div>
 														<div class="prices-plist-subtitle">Supermarket Belgium
 															n23
@@ -278,13 +322,16 @@
 													<td class="text-center prices-sales-val">
 														102,5576
 													</td>
-													<td class="text-center prices-val-positive prices-amount-sub">
+													<td
+														class="text-center prices-val-positive prices-amount-sub">
 														10,20
 													</td>
-													<td class="text-center prices-val-positive prices-amount-sub">
+													<td
+														class="text-center prices-val-positive prices-amount-sub">
 														15,25
 													</td>
-													<td class="text-center prices-val-positive prices-amount-sub">
+													<td
+														class="text-center prices-val-positive prices-amount-sub">
 														28,32
 													</td>
 												</tr>
@@ -319,19 +366,25 @@
 											id="datatable-psales-2">
 											<thead>
 												<tr>
-													<th id="psales2_t1" class="text-center prices-sales-col-tarif">
+													<th id="psales2_t1"
+														class="text-center prices-sales-col-tarif">
 														Tarif</th>
 													<th id="psales2_t2" class="prices-sales-col-list">Price
 														list</th>
-													<th id="psales2_t3" class="text-center prices-sales-col-price">
+													<th id="psales2_t3"
+														class="text-center prices-sales-col-price">
 														Sales price <code>PV</code> </th>
-													<th id="psales2_t3_1" class="text-center prices-sales-col-price">
+													<th id="psales2_t3_1"
+														class="text-center prices-sales-col-price">
 														Wholesale price <code>PG</code></th>
-													<th id="psales2_t4" class="text-center prices-sales-col-metric">
+													<th id="psales2_t4"
+														class="text-center prices-sales-col-metric">
 														Markup <code>%</code></th>
-													<th id="psales2_t5" class="text-center prices-sales-col-metric">
+													<th id="psales2_t5"
+														class="text-center prices-sales-col-metric">
 														TAM <code>%</code></th>
-													<th id="psales2_t6" class="text-center prices-sales-col-metric">
+													<th id="psales2_t6"
+														class="text-center prices-sales-col-metric">
 														TMOP <code>%</code></th>
 												</tr>
 											</thead>
@@ -344,7 +397,8 @@
 													</td>
 													<td>
 														<div class="prices-plist-title">BS50-02-B5
-															<span class="badge badge-warning ml-1">PV</span><span
+															<span
+																class="badge badge-warning ml-1">PV</span><span
 																class="badge badge-success ml-1">PG</span>
 														</div>
 														<div class="prices-plist-subtitle">Other price list type
@@ -356,13 +410,16 @@
 													<td class="text-center prices-sales-val">
 														7,5554
 													</td>
-													<td class="text-center prices-val-positive prices-amount-sub">
+													<td
+														class="text-center prices-val-positive prices-amount-sub">
 														15,20
 													</td>
-													<td class="text-center prices-val-positive prices-amount-sub">
+													<td
+														class="text-center prices-val-positive prices-amount-sub">
 														6,85
 													</td>
-													<td class="text-center prices-val-negative prices-amount-sub">
+													<td
+														class="text-center prices-val-negative prices-amount-sub">
 														-2,25
 													</td>
 												</tr>
@@ -379,7 +436,8 @@
 														<div class="prices-plist-subtitle">Another Belgium
 															market</div>
 														<div class="prices-plist-title mt-3">
-															BS18-11-B2 <span class="badge badge-success ml-1">PG</span>
+															BS18-11-B2 <span
+																class="badge badge-success ml-1">PG</span>
 														</div>
 														<div class="prices-plist-subtitle">Supermarket Belgium
 															n23
@@ -391,13 +449,16 @@
 													<td class="text-center prices-sales-val">
 														102,5576
 													</td>
-													<td class="text-center prices-val-positive prices-amount-sub">
+													<td
+														class="text-center prices-val-positive prices-amount-sub">
 														10,20
 													</td>
-													<td class="text-center prices-val-positive prices-amount-sub">
+													<td
+														class="text-center prices-val-positive prices-amount-sub">
 														15,25
 													</td>
-													<td class="text-center prices-val-positive prices-amount-sub">
+													<td
+														class="text-center prices-val-positive prices-amount-sub">
 														28,32
 													</td>
 												</tr>
@@ -450,7 +511,7 @@
 							<!-- <option value="o5">Last year</option> -->
 						</select>
 						<span class="input-group-append">
-							<a href="#" onclick="javascript:App.FVPrices.switchSalesPriceDateInput()"
+							<a href="#"
 								class="btn-tertiary text-center prices-input-addon-btn"><i
 									class="fas fa-calendar prices-history-addon-icon mt-2"></i></a>
 						</span>
@@ -471,14 +532,14 @@
 						<input type="text" class="form-control form-control-sm" name="end" value="" autocomplete="off"
 							autocorrect="off" spellcheck="false">
 						<span class="input-group-append">
-							<a href="#" onclick="javascript:App.FVPrices.switchToSalesPriceRange()"
+							<a href="#"
 								class="btn-tertiary text-center prices-input-addon-btn"><i
 									class="fas fa-list prices-history-addon-icon mt-2"></i></a>
 						</span>
 					</div>
 				</div>
 				<div class="col-lg-1">
-					<button class="btn btn-xs btn-default" onclick="App.FVPrices.showSalesPriceHistory()">Go</button>
+					<button class="btn btn-xs btn-default">Go</button>
 				</div>
 			</div>
 			<div class="row h_details">

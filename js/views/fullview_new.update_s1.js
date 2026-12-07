@@ -66,15 +66,23 @@
                     //discard changes and switch to view mode
                     $('input[type="text"],input[type="checkbox"], input[type="date"],select').each(function () {
                         if ($(this).is('input[type="checkbox"]')) {
-                            $(this).prop('checked', $(this).data('originalValue'));
-                            $(this).parent().removeClass('checkbox-warning');
-                            $(this).parent().addClass('checkbox-default');
+                            let origVal = $(this).data('originalValue');
+                            $(this).prop('checked', origVal);
+                            if ($(this).closest('#f4').length > 0) {
+                                $(this).closest('tr').toggleClass('ghs-symbol-row-selected', Boolean(origVal));
+                                $(this).parent().removeClass('checkbox-warning checkbox-danger checkbox-success checkbox-primary');
+                            } else {
+                                $(this).parent().removeClass('checkbox-warning');
+                                $(this).parent().addClass('checkbox-default');
+                            }
                         } else {
                             $(this).val($(this).data('originalValue'));
                         }
 
                         $(this).removeClass('changed');
                     });
+
+                    $('table[id^="f"]').removeClass(App.focusableClasses.join(" "));
 
                     $('[id^="rf"]').hide();
                     App.FVSummaryLog.switchToProductMainInfoView();

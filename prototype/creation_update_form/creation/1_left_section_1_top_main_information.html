@@ -1,29 +1,28 @@
 <style>
-	/* Target: <div class="widget-summary-col ... summary-icon-col"> left icon column in top summary widget */
+	/* Target: Icon column container <div class="widget-summary-col widget-summary-col-icon summary-icon-col"> in left summary header */
 	.summary-icon-col {
-		vertical-align: middle !important;
+	    vertical-align: middle !important;
 	}
 
-	/* Target: <div class="h7 ..."> SAP ID value inside <div class="... header-top-value"> */
+	/* Target: GTIN / SAP ID summary value container <div class="... header-top-value"> value text */
 	.header-top-value div {
-		color: darkgreen;
-		font-size: smaller;
+	    color: darkgreen;
+	    font-size: smaller;
 	}
 
-	/* Target: <p class="text-3 ..."> Label ("GTIN CU", "Input GTIN") inside <div class="... header-top-value"> */
+	/* Target: GTIN / SAP ID label <p> inside .header-top-value */
 	.header-top-value p {
-		line-height: normal;
+	    line-height: normal;
 	}
 </style>
 
-<!-- start: Product description, filliere, category and GTINs -->
+<!-- start: Product description, filliere and category -->
 <section class="card card-featured-top card-featured-primary mt-0">
 	<div class="card-body pl-0 pb-0 pt-0">
 		<div class="widget-summary widget-summary-sm">
 			<div class="widget-summary-col widget-summary-col-icon summary-icon-col bg-primary pt-1">
-				<div class="summary-icon ml-1 mr-1" data-toggle="tooltip" data-placement="right"
-					title="Product creation process">
-					<i class="fa fa-solid fa-plus"></i>
+				<div class="summary-icon ml-1 mr-1">
+					<i class="fa fa-solid fa-plus toggle-layout"></i>
 				</div>
 			</div>
 			<div class="widget-summary-col p-2 pb-2 text-center">
@@ -32,9 +31,8 @@
 					<div class="info">
 						<strong class="text-muted">E020 - Viande
 							fraiche emballee</strong>
-						<hr class="dotted mb-0 mt-1 ml-1">
-
 						<!-- Start - GTINs panel -->
+						<hr class="dotted dotted-xs">
 						<section class="mt-0">
 							<div class="p-1">
 								<div class="row mt-1">
@@ -54,12 +52,13 @@
 								</div>
 							</div>
 						</section>
-						<!-- End - GTINs panel -->
-
 					</div>
 				</div>
+				<!-- <div class="summary-footer">
+					<a class="text-uppercase">(view all)</a>
+				</div> -->
 			</div>
 		</div>
 	</div>
 </section>
-<!-- end: Product description, filliere, category and GTINs -->
+<!-- end: Product description, filliere and category -->

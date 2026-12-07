@@ -35,49 +35,7 @@
 
 		<div class="row p-0">
 			<div id="fullview-left-col" class="col-lg-3 pr-0" style="overflow:hidden">
-				<!-- start: Product description, filliere and category -->
-				<section class="card card-featured-top card-featured-secondary mt-0">
-					<div class="card-body pl-0 pb-0 pt-0">
-						<div class="widget-summary widget-summary-sm">
-							<div class="widget-summary-col widget-summary-col-icon summary-icon-col bg-secondary pt-1">
-								<div class="summary-icon ml-1 mr-1">
-									<i class="fa fa-regular fa-pen toggle-layout"></i>
-								</div>
-							</div>
-							<div class="widget-summary-col p-2 pb-2 text-center">
-								<div class="summary">
-									<h4 class="title">LEFF BLOND RET 0,33L 9+3 TRA</h4>
-									<div class="info">
-										<strong class="text-muted">E020 - Viande
-											fraiche emballee</strong>
-										<!-- Start - SAP ID & Hope Base UoM panel -->
-										<hr class="dotted dotted-xs">
-										<section class="mt-0">
-											<div class="p-1">
-												<div class="row mt-1">
-													<div class="col-md-6 text-center pr-1 header-top-value">
-														<div class="h7 font-weight-bold mb-0">
-															1234567
-														</div>
-														<p class="text-3 text-muted mb-0">SAP ID</p>
-													</div>
-													<div class="col-md-6 text-center pl-1 header-top-value">
-														<div class="h7 font-weight-bold mb-0">
-															9876543
-														</div>
-														<p class="text-3 text-muted mb-0">
-															Hope - Base UoM</p>
-													</div>
-												</div>
-											</div>
-										</section>
-									</div>
-								</div>
-							</div>
-						</div>
-					</div>
-				</section>
-				<!-- end: Product description, filliere and category -->
+				<div id="shared-update-top-card"></div>
 				<div class="accordion accordion-sm" id="accordion3">
 					<div class="card card-default">
 						<div class="card-header">
@@ -370,9 +328,7 @@
 											<ol class="tm-items tm-main">
 												<li class="time_if1 mb-1 mt-1">
 													<div class="tm-box p-2">
-														<p class="text-muted mb-1"><span
-																class="timeline-init">Changed </span>by John Smith
-															(Supplier) on 24/06/2024 15:35</p>
+														<p class="text-muted mb-1"><span class="timeline-updated">Updated</span> - 24/06/2024 15:35<br>John Smith (Supplier)</p>
 														<p>
 															Date moved to the future as required by business
 														</p>
@@ -380,9 +336,7 @@
 												</li>
 												<li class="time_if1 mb-1 mt-1">
 													<div class="tm-box p-2">
-														<p class="text-muted mb-1"><span
-																class="timeline-updated">Approved </span>by Amanda Green
-															(CE) on 03/07/2024 12:15</p>
+														<p class="text-muted mb-1"><span class="timeline-approved">Approved</span> - 03/07/2024 12:15<br>Amanda Green (CE)</p>
 														<p>
 
 														</p>
@@ -390,18 +344,14 @@
 												</li>
 												<li class="time_if2 mb-1 mt-1">
 													<div class="tm-box p-2">
-														<p class="text-muted mb-1"><span
-																class="timeline-init">Changed </span>by John Smith
-															(Supplier) on 24/06/2024 15:35</p>
+														<p class="text-muted mb-1"><span class="timeline-updated">Updated</span> - 24/06/2024 15:35<br>John Smith (Supplier)</p>
 														<p>
 														</p>
 													</div>
 												</li>
 												<li class="time_if2 mb-1 mt-1">
 													<div class="tm-box p-2">
-														<p class="text-muted mb-1"><span
-																class="timeline-rejected">Rejected </span>by Amanda
-															Green (CE) on 03/07/2024 12:15</p>
+														<p class="text-muted mb-1"><span class="timeline-rejected">Rejected</span> - 03/07/2024 12:15<br>Amanda Green (CE)</p>
 														<p>
 															Above the limits. Please recheck.
 														</p>
@@ -409,9 +359,7 @@
 												</li>
 												<li class="time_if2 mb-1 mt-1">
 													<div class="tm-box p-2">
-														<p class="text-muted mb-1"><span
-																class="timeline-rejected">Rejected </span>by John Smith
-															(Supplier) on 05/07/2024 10:50</p>
+														<p class="text-muted mb-1"><span class="timeline-rejected">Rejected</span> - 05/07/2024 10:50<br>John Smith (Supplier)</p>
 														<p>
 															No, the value is right. I cannot go any lower
 														</p>
@@ -419,9 +367,7 @@
 												</li>
 												<li class="time_if3 mb-1 mt-1">
 													<div class="tm-box p-2">
-														<p class="text-muted mb-1"><span
-																class="timeline-init">Raised </span>by John Smith
-															(Supplier) on 24/06/2024 15:35</p>
+														<p class="text-muted mb-1"><span class="timeline-raised">Raised</span> - 24/06/2024 15:35<br>John Smith (Supplier)</p>
 														<p>
 															New item set due to change on product creation date.
 														</p>
@@ -429,9 +375,7 @@
 												</li>
 												<li class="time_if3 mb-1 mt-1">
 													<div class="tm-box p-2">
-														<p class="text-muted mb-1"><span
-																class="timeline-rejected">Rejected </span>by Amanda
-															Green (CE) on 03/07/2024 12:15</p>
+														<p class="text-muted mb-1"><span class="timeline-rejected">Rejected</span> - 03/07/2024 12:15<br>Amanda Green (CE)</p>
 														<p>
 															Agree that it needs to change. But this new one is not the
 															correct one.
@@ -440,27 +384,21 @@
 												</li>
 												<li class="time_if3 mb-1 mt-1">
 													<div class="tm-box p-2">
-														<p class="text-muted mb-1"><span
-																class="timeline-updated">Changed </span>by John Smith
-															(Supplier) on 05/07/2024 10:50</p>
+														<p class="text-muted mb-1"><span class="timeline-updated">Updated</span> - 05/07/2024 10:50<br>John Smith (Supplier)</p>
 														<p>
 														</p>
 													</div>
 												</li>
 												<li class="time_if4 mb-1 mt-1" style="display: none;">
 													<div class="tm-box p-2">
-														<p class="text-muted mb-1"><span
-																class="timeline-init">Changed </span>by John Smith
-															(Supplier) on 24/06/2024 15:35</p>
+														<p class="text-muted mb-1"><span class="timeline-updated">Updated</span> - 24/06/2024 15:35<br>John Smith (Supplier)</p>
 														<p>
 														</p>
 													</div>
 												</li>
 												<li class="time_if5 mb-1 mt-1">
 													<div class="tm-box p-2">
-														<p class="text-muted mb-1"><span
-																class="timeline-init">Raised </span>by Amanda Green
-															(CE) on 03/07/2024 18:25</p>
+														<p class="text-muted mb-1"><span class="timeline-raised">Raised</span> - 03/07/2024 18:25<br>Amanda Green (CE)</p>
 														<p>
 															Increase this number to a value higher than 500
 														</p>
@@ -468,18 +406,14 @@
 												</li>
 												<li class="time_if5 mb-1 mt-1">
 													<div class="tm-box p-2">
-														<p class="text-muted mb-1"><span
-																class="timeline-updated">Changed </span>by John Smith
-															(Supplier) on 05/07/2024 09:20</p>
+														<p class="text-muted mb-1"><span class="timeline-updated">Updated</span> - 05/07/2024 09:20<br>John Smith (Supplier)</p>
 														<p>
 														</p>
 													</div>
 												</li>
 												<li class="time_if6 mb-1 mt-1">
 													<div class="tm-box p-2">
-														<p class="text-muted mb-1"><span
-																class="timeline-init">Raised </span>by Amanda Green
-															(CE) on 03/07/2024 18:25</p>
+														<p class="text-muted mb-1"><span class="timeline-raised">Raised</span> - 03/07/2024 18:25<br>Amanda Green (CE)</p>
 														<p>
 															Terrible french! please translate correctly
 														</p>
@@ -487,9 +421,7 @@
 												</li>
 												<li class="time_if6 mb-1 mt-1">
 													<div class="tm-box p-2">
-														<p class="text-muted mb-1"><span
-																class="timeline-rejected">Rejected </span>by John Smith
-															(Supplier) on 05/07/2024 09:20</p>
+														<p class="text-muted mb-1"><span class="timeline-rejected">Rejected</span> - 05/07/2024 09:20<br>John Smith (Supplier)</p>
 														<p>
 															My french is good!
 														</p>
@@ -497,18 +429,14 @@
 												</li>
 												<li class="time_if11 mb-1 mt-1" style="display: none;">
 													<div class="tm-box p-2">
-														<p class="text-muted mb-1"><span
-																class="timeline-init">Raised </span> by Amanda Green
-															(CE) on 03/07/2024 18:25</p>
+														<p class="text-muted mb-1"><span class="timeline-raised">Raised</span> - 03/07/2024 18:25<br>Amanda Green (CE)</p>
 														<p>
 														</p>
 													</div>
 												</li>
 												<li class="time_if12 mb-1 mt-1" style="display: none;">
 													<div class="tm-box p-2">
-														<p class="text-muted mb-1"><span
-																class="timeline-init">Raised </span> by Amanda Green
-															(CE) on 03/07/2024 18:25</p>
+														<p class="text-muted mb-1"><span class="timeline-raised">Raised</span> - 03/07/2024 18:25<br>Amanda Green (CE)</p>
 														<p>
 														</p>
 													</div>
@@ -574,68 +502,7 @@
 			<div id="fullview-right-col" class="col-lg-9 pl-0">
 
 				<div class="tabs tabs-primary">
-					<ul class="nav nav-tabs nav-justified">
-						<li class="nav-item active overview" data-toggle="tooltip" data-placement="bottom"
-							data-original-title="Basic Data">
-							<a class="nav-link p-2" href="#overview" data-toggle="tab"><i
-									class="fas fa-info"></i><br>B.Data</a>
-						</li>
-						<li class="nav-item pUoM" data-toggle="tooltip" data-placement="bottom"
-							data-original-title="Units of Measure">
-							<a class="nav-link p-2" href="#pUoM" data-toggle="tab"><i
-									class="fas fa-cube"></i><br>UoM</a>
-						</li>
-						<li class="nav-item pPurchasing" data-toggle="tooltip" data-placement="bottom"
-							data-original-title="Purchasing">
-							<a class="nav-link p-2" href="#pPurchasing" data-toggle="tab"><i
-									class="fas fa-shopping-cart"></i><br>Purch.</a>
-						</li>
-						<li class="nav-item pCodes" data-toggle="tooltip" data-placement="bottom"
-							data-original-title="Codes">
-							<a class="nav-link p-2" href="#pCodes" data-toggle="tab"><i
-									class="fas fa-laptop-code"></i><br>Codes</a>
-						</li>
-						<li class="nav-item pLogistics" data-toggle="tooltip" data-placement="bottom"
-							data-original-title="Logistics">
-							<a class="nav-link p-2" href="#pLogistics" data-toggle="tab"><i
-									class="fas fa-truck"></i><br>Log.</a>
-						</li>
-						<li class="nav-item pAssortment" data-toggle="tooltip" data-placement="bottom"
-							data-original-title="Assortments">
-							<a class="nav-link p-2" href="#pAssortment" data-toggle="tab"><i
-									class="fas fa-box"></i><br>Assort.</a>
-						</li>
-						<li class="nav-item pPrices" data-toggle="tooltip" data-placement="bottom"
-							data-original-title="Prices">
-							<a class="nav-link p-2" href="#pPrices" data-toggle="tab"><i
-									class="fas fa-money-bill-alt"></i><br>Prices</a>
-						</li>
-						<li class="nav-item pTaxes" data-toggle="tooltip" data-placement="bottom"
-							data-original-title="Taxes">
-							<a class="nav-link p-2" href="#pTaxes" data-toggle="tab"><i
-									class="fas fa-file-invoice-dollar"></i><br>Taxes</a>
-						</li>
-						<li class="nav-item pLinks" data-toggle="tooltip" data-placement="bottom"
-							data-original-title="Links">
-							<a class="nav-link p-2" href="#pLinks" data-toggle="tab"><i
-									class="fas fa-link"></i><br>Links</a>
-						</li>
-						<li class="nav-item pB2C" data-toggle="tooltip" data-placement="bottom"
-							data-original-title="B2C">
-							<a class="nav-link p-2" href="#pB2C" data-toggle="tab"><i
-									class="fas fa-briefcase"></i><br>B2C</a>
-						</li>
-						<li class="nav-item pStore" data-toggle="tooltip" data-placement="bottom"
-							data-original-title="Store">
-							<a class="nav-link p-2" href="#pStore" data-toggle="tab"><i
-									class="fas fa-store"></i><br>Store</a>
-						</li>
-						<!-- <li class="nav-item pFostPlus" data-toggle="tooltip" data-placement="bottom"
-							data-original-title="Fost Plus">
-							<a class="nav-link p-2" href="#pFostPlus" data-toggle="tab"><i
-									class="fas fa-cube"></i><br>F.Plus</a>
-						</li> -->
-					</ul>
+					<div id="shared-fullview-nav-tabs"></div>
 					<div class="tab-content pt-0">
 						<!-- Start - Breadcrumbs navigation -->
 						<div class="row">
@@ -687,197 +554,16 @@
 			</div>
 		</div>
 		<!-- Start Modal - Full view - confirm update -->
-		<div id="modal_update_confirm" class="zoom-anim-dialog modal-block modal-block-success mfp-hide">
-			<section class="card">
-				<header class="card-header">
-					<h2 class="card-title">Confirm</h2>
-				</header>
-				<div class="card-body">
-					<div class="modal-wrapper">
-						<div class="modal-icon">
-							<i class="fas fa-question-circle"></i>
-						</div>
-						<div class="modal-text">
-							<h4>Submit to supplier</h4>
-							<p>Your review resulted in changes to be evaluated by the supplier. Confirm to continue</p>
-							<div class="row">
-								<div class="col-lg-12">
-									<label class="col-form-label" for="formGroupExampleInput">Additional
-										information:</label>
-								</div>
-							</div>
-							<div class="row">
-								<div class="col-md-12">
-									<textarea id="fComment" class="s-comment" name="message-text" data-plugin-maxlength
-										maxlength="200" rows="4"></textarea>
-								</div>
-							</div>
-						</div>
-					</div>
-				</div>
-				<footer class="card-footer">
-					<div class="row">
-						<div class="col-md-12 text-right">
-							<button id="btnConfirmNewCR" class="btn btn-success modal-confirm">Confirm</button>
-							<button class="btn btn-default modal-dismiss">Cancel</button>
-						</div>
-					</div>
-				</footer>
-			</section>
-		</div>
+		<div id="shared-modal-update-confirm"></div>
 		<!-- End Modal - Full view - confirm update -->
 		<!-- Start Modal - Full view - Reject all -->
-		<div id="modal_update_reject_all" class="zoom-anim-dialog modal-block modal-block-danger mfp-hide">
-			<section class="card">
-				<header class="card-header">
-					<h2 class="card-title">Confirm</h2>
-				</header>
-				<div class="card-body">
-					<div class="modal-wrapper">
-						<div class="modal-icon">
-							<i class="fas fa-question-circle"></i>
-						</div>
-						<div class="modal-text">
-							<h4>Reject all changes</h4>
-							<p>This action will discard the entire update request, restore all original values and
-								unblock the product. Requestor will be notified about the rejection. Confirm to continue
-							</p>
-							<div class="row">
-								<div class="col-lg-12">
-									<label class="col-form-label" for="formGroupExampleInput">Enter
-										justification:</label>
-								</div>
-							</div>
-							<div class="row">
-								<div class="col-md-12">
-									<textarea id="fComment" name="message-text" data-plugin-maxlength maxlength="200"
-										rows="4" style="width: 100%;"></textarea>
-								</div>
-							</div>
-							<div class="row">
-								<div class="col-md-12">
-									<div class="checkbox-custom checkbox-danger">
-										<input type="checkbox" id="chkInSAP">
-										<label for="chkInSAP">To be directly done in SAP</label>
-									</div>
-								</div>
-							</div>
-						</div>
-					</div>
-				</div>
-				<footer class="card-footer">
-					<div class="row">
-						<div class="col-md-12 text-right">
-							<button id="btnRejectAll" class="btn btn-danger modal-confirm">Confirm</button>
-							<button class="btn btn-default modal-dismiss">Cancel</button>
-						</div>
-					</div>
-				</footer>
-			</section>
-		</div>
+		<div id="shared-modal-update-reject-all"></div>
 		<!-- End Modal - Full view - Reject all -->
 		<!-- Start Modal - Full view - details -->
-		<div id="modal_update_details" class="zoom-anim-dialog modal-block modal-block-lg mfp-hide">
-			<section class="card">
-				<header class="card-header">
-					<h2 class="card-title">Information for corrections and reviews</h2>
-				</header>
-				<div class="card-body">
-					<div class="row">
-						<div class="col-lg-5">
-							<p class="mb-0">Review changes requested for current product</p>
-							<ul>
-								<li>Approve or reject them (justification required)</li>
-								<li>Add additional changes on current request.</li>
-								<li>Ask the supplier to include more changes.</li>
-								<li>Reject all to cancel the entire change request</li>
-							</ul>
-						</div>
-						<div class="col-lg-7">
-							<section class="card mb-0 update-details-history-card">
-								<header class="card-header py-2 px-3">
-									<h2 class="card-title update-details-history-title">Review history</h2>
-								</header>
-								<div class="card-body p-2 beautify-scroll update-details-history-body">
-									<div class="timeline timeline-simple mt-1 mb-1">
-										<div class="tm-body p-0">
-											<ol class="tm-items">
-												<li>
-													<div class="tm-box">
-														<p class="text-muted mb-0"><span>Raised by </span>By John Smith
-															(Supplier)
-															on 24/06/2024 15:35</p>
-														<p>
-															New change request raised to take care of new conditions.
-															Please
-															check
-															on your side the impacted values.
-														</p>
-													</div>
-												</li>
-												<li>
-													<div class="tm-box">
-														<p class="text-muted mb-0"><span>Reviewed by </span>By Amanda
-															Green (CE)
-															on
-															03/07/2024 12:15</p>
-														<p>
-															More updates included but some more changes are requested to
-															the
-															supplier. Please check.
-														</p>
-													</div>
-												</li>
-												<li>
-													<div class="tm-box">
-														<p class="text-muted mb-0"><span>Reviewed by </span>y John Smith
-															(Supplier) on
-															05/07/2024 12:55</p>
-														<p>
-															Checks done. Some updated as requested. Others are not
-															acceptable
-														</p>
-													</div>
-												</li>
-											</ol>
-										</div>
-									</div>
-								</div>
-							</section>
-						</div>
-					</div>
-				</div>
-				<footer class="card-footer">
-					<div class="row">
-						<div class="col-md-12 text-right">
-							<button class="btn btn-default modal-dismiss">Close</button>
-						</div>
-					</div>
-				</footer>
-			</section>
-		</div>
+		<div id="shared-modal-update-details"></div>
 		<!-- End Modal - Full view - details -->
 		<!-- Start Modal - Full view - history -->
-		<div id="modal_update_history" class="zoom-anim-dialog modal-block modal-block-success mfp-hide">
-			<section class="card">
-				<header class="card-header">
-					<h2 class="card-title">Product update history</h2>
-				</header>
-				<div class="card-body">
-					<div class="modal-wrapper">
-						<p>Under construction</p>
-					</div>
-				</div>
-				<footer class="card-footer">
-					<div class="row">
-						<div class="col-md-12 text-right">
-							<button id="btnConfirmNewCR" class="btn btn-success modal-confirm">Confirm</button>
-							<button class="btn btn-default modal-dismiss">Cancel</button>
-						</div>
-					</div>
-				</footer>
-			</section>
-		</div>
+		<div id="shared-modal-update-history"></div>
 		<!-- End Modal - Full view - history -->
 		<!-- end: page -->
 	</section>
@@ -907,7 +593,13 @@
 				{ selector: '#pPurchasing', url: 'views/pim_fullview_details_pPurchasing.html' },
 				{ selector: '#pLinks', url: 'views/pim_fullview_details_pLinks.html' },
 				{ selector: '#pAssortment', url: 'views/pim_fullview_details_pAssortment.html' },
-				{ selector: '#pPrices', url: 'views/pim_fullview_details_pPrices.html' }
+				{ selector: '#pPrices', url: 'views/pim_fullview_details_pPrices.html' },
+				{ selector: '#shared-fullview-nav-tabs', url: 'views/shared/pim_fullview_nav_tabs.html' },
+				{ selector: '#shared-update-top-card', url: 'views/shared/pim_update_top_card.html' },
+				{ selector: '#shared-modal-update-history', url: 'views/shared/pim_modal_update_history_placeholder.html' },
+				{ selector: '#shared-modal-update-confirm', url: 'views/shared/pim_modal_update_confirm_review.html' },
+				{ selector: '#shared-modal-update-reject-all', url: 'views/shared/pim_modal_update_reject_all_sap.html' },
+				{ selector: '#shared-modal-update-details', url: 'views/shared/pim_modal_update_details_update_review.html' }
 			];
 
 			App.ViewLoader.loadViews(views, function () {

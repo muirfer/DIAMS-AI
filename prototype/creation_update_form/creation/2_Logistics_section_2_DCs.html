@@ -1,22 +1,22 @@
 <style>
-	/* Target: <div class="row p-2 dc-selection-toolbar"> top DC multiselect toolbar */
+	/* Target: DC selection toolbar <div class="... dc-selection-toolbar"> */
 	.dc-selection-toolbar {
-		background: mintcream;
+	    background: mintcream;
 	}
 
-	/* Target: <div class="row dc-main-params-row"> highlighted top row ("Distribution profile", "Replenishment type", "Workbench", "VMI") inside each DC card */
+	/* Target: Highlighted main DC parameters row <div class="row ... dc-main-params-row"> */
 	.dc-main-params-row {
-		background: linen;
+	    background: linen;
 	}
 
-	/* Target: <label class="dc-field-label m-0"> field labels inside each DC card */
+	/* Target: Compact field label <label class="... dc-field-label"> in DC matrix */
 	.dc-field-label {
-		font-size: smaller !important;
+	    font-size: smaller !important;
 	}
 
-	/* Target: <div class="checkbox-custom dc-centered-checkbox"> centered checkbox wrappers for "Workbench" and "VMI" */
+	/* Target: Centered checkbox <div class="checkbox-custom ... dc-centered-checkbox"> in DC matrix */
 	.dc-centered-checkbox {
-		margin-left: 45%;
+	    margin-left: 45%;
 	}
 </style>
 
@@ -35,8 +35,8 @@
 					<div class="col-lg-10 offset-lg-1">
 						<!-- Start - DC Selection toolbar -->
 						<div class="row p-2 dc-selection-toolbar">
-							<label class="col-lg-9 control-label pt-2"><i class="fa fa-exclamation mr-2"></i>Purchasing
-								group
+							<label class="col-lg-9 control-label pt-2"><i
+									class="fa fa-exclamation mr-2"></i>Purchasing group
 								and
 								Similar item needs to be entered before you complete
 								this section</label>
@@ -62,6 +62,563 @@
 						<!-- End - DC Selection toolbar -->
 					</div>
 				</div>
+				<!-- <div class="row old-dc" style="margin-top:60px">
+					<div class="col-lg-3">
+						<div class="row" style="margin-top: 90px !important;">
+							<label
+								class="col-sm-12 control-label control-label-sm text-sm-right pt-1">Distribution
+								profile: </label>
+						</div>
+						<div class="row">
+							<label class="col-sm-12 control-label control-label-sm text-sm-right pt-1">Logistics
+								handling group: </label>
+						</div>
+						<div class="row">
+							<label class="col-sm-12 control-label control-label-sm text-sm-right pt-1">Multi
+								store order: </label>
+						</div>
+						<div class="row">
+							<label class="col-sm-12 control-label control-label-sm text-sm-right pt-1">Storage
+								class: </label>
+						</div>
+						<div class="row">
+							<label
+								class="col-sm-12 control-label control-label-sm text-sm-right pt-1">Scannable:
+							</label>
+						</div>
+						<div class="row">
+							<label class="col-sm-12 control-label control-label-sm text-sm-right pt-1"
+								style="margin-top: 5px !important;">Pick unit placement:
+							</label>
+						</div>
+						<div class="row">
+							<label class="col-sm-12 control-label control-label-sm text-sm-right pt-1">Stock
+								planner: </label>
+						</div>
+						<div class="row">
+							<label class="col-sm-12 control-label control-label-sm text-sm-right pt-1">Delivery
+								unit: </label>
+						</div>
+						<div class="row" style="margin-top:8px !important;">
+							<label
+								class="col-sm-12 control-label control-label-sm text-sm-right pt-1">Workbench:
+							</label>
+						</div>
+						<div class="row" style="margin-top:-6px !important;">
+							<label class="col-sm-12 control-label control-label-sm text-sm-right pt-1">VMI:
+							</label>
+						</div>
+					</div>
+					<div class="col-lg-9">
+						<div id="carDistCenter" class="owl-carousel owl-theme" data-plugin-carousel
+							data-plugin-options='{ "dots": false, "nav": true, "items": 2 }'>
+							<div class="item">
+								<div class="row">
+									<div class="col-lg-12" style="text-align: center;">
+										<span class="badge badge-info sBadge-nm">BW04</span>
+									</div>
+									<div class="col-lg-12" style="text-align: center;">
+										<label style="color: green;margin-bottom: 25px;" class="col-form-label"
+											for="formGroupExampleInput">ZELLIK
+											GROCERY</label>
+									</div>
+								</div>
+								<div class="row">
+									<div class="col-sm-10 offset-lg-1">
+										<select class="form-control form-control-sm mb-0">
+											<option value=""></option>
+											<option>ZN2 - Non Stock over 2 days</option>
+											<option selected="">ZNB - Non-stock over 2
+												days Bakery</option>
+											<option>ZNR - Non Stock with Rounding up
+											</option>
+										</select>
+									</div>
+								</div>
+								<div class="row">
+									<div class="col-sm-10 offset-lg-1">
+										<select class="form-control form-control-sm mb-0">
+											<option value=""></option>
+											<option>B002 - HBC Witron - 5400110000115
+											</option>
+											<option>B003 - Ambient zone B4 -
+												5400110000344</option>
+											<option selected="">B004 - Ninove manual
+												zone - 5400110000313</option>
+										</select>
+									</div>
+								</div>
+								<div class="row">
+									<div class="col-sm-10 offset-lg-1">
+										<select class="form-control form-control-sm mb-0"
+											style="text-align: center;">
+											<option value=""></option>
+											<option>1</option>
+											<option>2</option>
+											<option selected="">3</option>
+										</select>
+									</div>
+								</div>
+								<div class="row">
+									<div class="col-sm-10 offset-lg-1">
+										<select class="form-control form-control-sm mb-0">
+											<option value=""></option>
+											<option selected="">01 - DPS</option>
+											<option>02 - MWH</option>
+											<option>03 - ATS</option>
+											<option>04 - Side</option>
+											<option>05 - Rear</option>
+										</select>
+									</div>
+								</div>
+								<div class="row">
+									<div class="col-sm-10 offset-lg-1">
+										<select class="form-control form-control-sm mb-0">
+											<option value=""></option>
+											<option selected="">0 - N/A</option>
+											<option>1 - Scannable</option>
+											<option>2 - Not Scannable</option>
+										</select>
+									</div>
+								</div>
+								<div class="row">
+									<div class="input-group col-sm-10 offset-lg-1">
+										<span class="input-group-prepend">
+											<span class="input-group-text">
+												<i class="fas fa-info" data-toggle="popover"></i>
+											</span>
+										</span>
+										<select class="form-control form-control-sm col-lg-12">
+											<option selected>0 - No limitations</option>
+											<option>1 - Only width/height</option>
+											<option>2 - Only depth/height</option>
+											<option>3 - Only depth/width</option>
+										</select>
+									</div>
+								</div>
+								<div class="row">
+									<div class="col-sm-10 offset-lg-1">
+										<select class="form-control form-control-sm mb-0">
+											<option value=""></option>
+											<option selected="">ADD - Additive-Support
+											</option>
+											<option>BAS - Base Wine</option>
+											<option>BTL - Bottled Wine</option>
+											<option>CNS - Consum.-Packaging</option>
+											<option>PFT - Pre-Filtered Wine</option>
+										</select>
+									</div>
+								</div>
+								<div class="row">
+									<div class="col-sm-10 offset-lg-1">
+										<select class="form-control form-control-sm mb-0">
+											<option value=""></option>
+											<option selected>KG - Kilogram</option>
+											<option>EA - Each</option>
+											<option>CV</option>
+											<option>IP</option>
+										</select>
+									</div>
+								</div>
+								<div class="row">
+									<div class="col-sm-5" style="text-align: center;">
+										<div class="checkbox-custom" style="margin-top:8px;margin-left: 125%;">
+											<input type="checkbox" checked id="checkboxExample2">
+											<label for="checkboxExample2"></label>
+										</div>
+									</div>
+								</div>
+								<div class="row">
+									<div class="col-sm-5" style="text-align: center;">
+										<div class="checkbox-custom" style="margin-top:8px;margin-left: 125%;">
+											<input type="checkbox" checked id="checkboxExample2">
+											<label for="checkboxExample2"></label>
+										</div>
+									</div>
+								</div>
+							</div>
+							<div class="item">
+								<div class="row">
+									<div class="col-lg-12" style="text-align: center;">
+										<span class="badge badge-info sBadge-nm">BW14</span>
+									</div>
+									<div class="col-lg-12" style="text-align: center;">
+										<label style="color: green;margin-bottom: 25px;" class="col-form-label"
+											for="formGroupExampleInput">GHENT
+											HANDLING &
+											DISTRIBUTION</label>
+									</div>
+								</div>
+								<div class="row">
+									<div class="col-sm-10 offset-lg-1">
+										<select class="form-control form-control-sm mb-0">
+											<option value=""></option>
+											<option>ZN2 - Non Stock over 2 days</option>
+											<option>ZNB - Non-stock over 2 days Bakery
+											</option>
+											<option selected="">ZNR - Non Stock with
+												Rounding up</option>
+										</select>
+									</div>
+								</div>
+								<div class="row">
+									<div class="col-sm-10 offset-lg-1">
+										<select class="form-control form-control-sm mb-0">
+											<option value=""></option>
+											<option>B002 - HBC Witron - 5400110000115
+											</option>
+											<option selected="">B003 - Ambient zone B4 -
+												5400110000344</option>
+											<option>B004 - Ninove manual zone -
+												5400110000313</option>
+										</select>
+									</div>
+								</div>
+								<div class="row">
+									<div class="col-sm-10 offset-lg-1">
+										<select class="form-control form-control-sm mb-0"
+											style="text-align: center;">
+											<option value=""></option>
+											<option>1</option>
+											<option selected="">2</option>
+											<option>3</option>
+										</select>
+									</div>
+								</div>
+								<div class="row">
+									<div class="col-sm-10 offset-lg-1">
+										<select class="form-control form-control-sm mb-0">
+											<option value=""></option>
+											<option>01 - DPS</option>
+											<option selected>02 - MWH</option>
+											<option>03 - ATS</option>
+											<option>04 - Side</option>
+											<option>05 - Rear</option>
+										</select>
+									</div>
+								</div>
+								<div class="row">
+									<div class="col-sm-10 offset-lg-1">
+										<select class="form-control form-control-sm mb-0">
+											<option value=""></option>
+											<option>0 - N/A</option>
+											<option selected>1 - Scannable</option>
+											<option>2 - Not Scannable</option>
+										</select>
+									</div>
+								</div>
+								<div class="row">
+									<div class="input-group col-sm-10 offset-lg-1">
+										<span class="input-group-prepend">
+											<span class="input-group-text">
+												<i class="fas fa-info" data-toggle="popover"></i>
+											</span>
+										</span>
+										<select class="form-control form-control-sm col-lg-12">
+											<option>0 - No limitations</option>
+											<option selected>1 - Only width/height
+											</option>
+											<option>2 - Only depth/height</option>
+											<option>3 - Only depth/width</option>
+										</select>
+									</div>
+								</div>
+								<div class="row">
+									<div class="col-sm-10 offset-lg-1">
+										<select class="form-control form-control-sm mb-0">
+											<option value=""></option>
+											<option>ADD - Additive-Support</option>
+											<option selected>BAS - Base Wine</option>
+											<option>BTL - Bottled Wine</option>
+											<option>CNS - Consum.-Packaging</option>
+											<option>PFT - Pre-Filtered Wine</option>
+										</select>
+									</div>
+								</div>
+								<div class="row">
+									<div class="col-sm-10 offset-lg-1">
+										<select class="form-control form-control-sm mb-0">
+											<option value=""></option>
+											<option selected>KG - Kilogram</option>
+											<option>EA - Each</option>
+											<option>CV</option>
+											<option>IP</option>
+										</select>
+									</div>
+								</div>
+								<div class="row">
+									<div class="col-sm-5" style="text-align: center;">
+										<div class="checkbox-custom" style="margin-top: 8px;margin-left: 125%;">
+											<input type="checkbox" checked id="checkboxExample2">
+											<label for="checkboxExample2"></label>
+										</div>
+									</div>
+								</div>
+								<div class="row">
+									<div class="col-sm-5" style="text-align: center;">
+										<div class="checkbox-custom" style="margin-top: 8px;margin-left: 125%;">
+											<input type="checkbox" checked id="checkboxExample2">
+											<label for="checkboxExample2"></label>
+										</div>
+									</div>
+								</div>
+							</div>
+							<div class="item">
+								<div class="row">
+									<div class="col-lg-12" style="text-align: center;">
+										<span class="badge badge-info sBadge-nm">BW31</span>
+									</div>
+									<div class="col-lg-12" style="text-align: center;">
+										<label style="color: green;margin-bottom: 25px;" class="col-form-label"
+											for="formGroupExampleInput">ZELLIK
+											INTERVEST</label>
+									</div>
+								</div>
+								<div class="row">
+									<div class="col-sm-10 offset-lg-1">
+										<select class="form-control form-control-sm mb-0">
+											<option value=""></option>
+											<option selected="">ZN2 - Non Stock over 2
+												days</option>
+											<option>ZNB - Non-stock over 2 days Bakery
+											</option>
+											<option>ZNR - Non Stock with Rounding up
+											</option>
+										</select>
+									</div>
+								</div>
+								<div class="row">
+									<div class="col-sm-10 offset-lg-1">
+										<select class="form-control form-control-sm mb-0">
+											<option value=""></option>
+											<option selected="">B002 - HBC Witron -
+												5400110000115</option>
+											<option>B003 - Ambient zone B4 -
+												5400110000344</option>
+											<option>B004 - Ninove manual zone -
+												5400110000313</option>
+										</select>
+									</div>
+								</div>
+								<div class="row">
+									<div class="col-sm-10 offset-lg-1">
+										<select class="form-control form-control-sm mb-0"
+											style="text-align: center;">
+											<option value=""></option>
+											<option selected="">1</option>
+											<option>2</option>
+											<option>3</option>
+										</select>
+									</div>
+								</div>
+								<div class="row">
+									<div class="col-sm-10 offset-lg-1">
+										<select class="form-control form-control-sm mb-0">
+											<option value=""></option>
+											<option>01 - DPS</option>
+											<option>02 - MWH</option>
+											<option selected>03 - ATS</option>
+											<option>04 - Side</option>
+											<option>05 - Rear</option>
+										</select>
+									</div>
+								</div>
+								<div class="row">
+									<div class="col-sm-10 offset-lg-1">
+										<select class="form-control form-control-sm mb-0">
+											<option value=""></option>
+											<option>0 - N/A</option>
+											<option>1 - Scannable</option>
+											<option selected>2 - Not Scannable</option>
+										</select>
+									</div>
+								</div>
+								<div class="row">
+									<div class="input-group col-sm-10 offset-lg-1">
+										<span class="input-group-prepend">
+											<span class="input-group-text">
+												<i class="fas fa-info" data-toggle="popover"></i>
+											</span>
+										</span>
+										<select class="form-control form-control-sm col-lg-12">
+											<option>0 - No limitations</option>
+											<option>1 - Only width/height</option>
+											<option selected>2 - Only depth/height
+											</option>
+											<option>3 - Only depth/width</option>
+										</select>
+									</div>
+								</div>
+								<div class="row">
+									<div class="col-sm-10 offset-lg-1">
+										<select class="form-control form-control-sm mb-0">
+											<option value=""></option>
+											<option>ADD - Additive-Support</option>
+											<option>BAS - Base Wine</option>
+											<option>BTL - Bottled Wine</option>
+											<option>CNS - Consum.-Packaging</option>
+											<option selected>PFT - Pre-Filtered Wine
+											</option>
+										</select>
+									</div>
+								</div>
+								<div class="row">
+									<div class="col-sm-10 offset-lg-1">
+										<select class="form-control form-control-sm mb-0">
+											<option value=""></option>
+											<option selected>KG - Kilogram</option>
+											<option>EA - Each</option>
+											<option>CV</option>
+											<option>IP</option>
+										</select>
+									</div>
+								</div>
+								<div class="row">
+									<div class="col-sm-5" style="text-align: center;">
+										<div class="checkbox-custom" style="margin-top: 8px;margin-left: 125%;">
+											<input type="checkbox" checked id="checkboxExample2">
+											<label for="checkboxExample2"></label>
+										</div>
+									</div>
+								</div>
+								<div class="row">
+									<div class="col-sm-5" style="text-align: center;">
+										<div class="checkbox-custom" style="margin-top: 8px;margin-left: 125%;">
+											<input type="checkbox" checked id="checkboxExample2">
+											<label for="checkboxExample2"></label>
+										</div>
+									</div>
+								</div>
+							</div>
+							<div class="item">
+								<div class="row">
+									<div class="col-lg-12" style="text-align: center;">
+										<span class="badge badge-info sBadge-nm">BW33</span>
+									</div>
+									<div class="col-lg-12" style="text-align: center;">
+										<label style="color: green;margin-bottom: 25px;" class="col-form-label"
+											for="formGroupExampleInput">ZELLIK DC
+											D</label>
+									</div>
+								</div>
+								<div class="row">
+									<div class="col-sm-10 offset-lg-1">
+										<select class="form-control form-control-sm mb-0">
+											<option value=""></option>
+											<option>ZN2 - Non Stock over 2 days</option>
+											<option selected="">ZNB - Non-stock over 2
+												days Bakery</option>
+											<option>ZNR - Non Stock with Rounding up
+											</option>
+										</select>
+									</div>
+								</div>
+								<div class="row">
+									<div class="col-sm-10 offset-lg-1">
+										<select class="form-control form-control-sm mb-0">
+											<option value="" selected=""></option>
+											<option>B002 - HBC Witron - 5400110000115
+											</option>
+											<option>B003 - Ambient zone B4 -
+												5400110000344</option>
+											<option>B004 - Ninove manual zone -
+												5400110000313</option>
+										</select>
+									</div>
+								</div>
+								<div class="row">
+									<div class="col-sm-10 offset-lg-1">
+										<select class="form-control form-control-sm mb-0"
+											style="text-align: center;">
+											<option value="" selected=""></option>
+											<option>1</option>
+											<option>2</option>
+											<option>3</option>
+										</select>
+									</div>
+								</div>
+								<div class="row">
+									<div class="col-sm-10 offset-lg-1">
+										<select class="form-control form-control-sm mb-0">
+											<option value=""></option>
+											<option>01 - DPS</option>
+											<option>02 - MWH</option>
+											<option>03 - ATS</option>
+											<option selected>04 - Side</option>
+											<option>05 - Rear</option>
+										</select>
+									</div>
+								</div>
+								<div class="row">
+									<div class="col-sm-10 offset-lg-1">
+										<select class="form-control form-control-sm mb-0">
+											<option value=""></option>
+											<option selected>0 - N/A</option>
+											<option>1 - Scannable</option>
+											<option>2 - Not Scannable</option>
+										</select>
+									</div>
+								</div>
+								<div class="row">
+									<div class="input-group col-sm-10 offset-lg-1">
+										<span class="input-group-prepend">
+											<span class="input-group-text">
+												<i class="fas fa-info" data-toggle="popover"></i>
+											</span>
+										</span>
+										<select class="form-control form-control-sm col-lg-12">
+											<option>0 - No limitations</option>
+											<option>1 - Only width/height</option>
+											<option>2 - Only depth/height</option>
+											<option selected>3 - Only depth/width
+											</option>
+										</select>
+									</div>
+								</div>
+								<div class="row">
+									<div class="col-sm-10 offset-lg-1">
+										<select class="form-control form-control-sm mb-0">
+											<option value=""></option>
+											<option>ADD - Additive-Support</option>
+											<option>BAS - Base Wine</option>
+											<option>BTL - Bottled Wine</option>
+											<option selected>CNS - Consum.-Packaging
+											</option>
+											<option>PFT - Pre-Filtered Wine</option>
+										</select>
+									</div>
+								</div>
+								<div class="row">
+									<div class="col-sm-10 offset-lg-1">
+										<select class="form-control form-control-sm mb-0">
+											<option value=""></option>
+											<option selected>KG - Kilogram</option>
+											<option>EA - Each</option>
+											<option>CV</option>
+											<option>IP</option>
+										</select>
+									</div>
+								</div>
+								<div class="row">
+									<div class="col-sm-5" style="text-align: center;">
+										<div class="checkbox-custom" style="margin-top: 8px;margin-left: 125%;">
+											<input type="checkbox" checked id="checkboxExample2">
+											<label for="checkboxExample2"></label>
+										</div>
+									</div>
+								</div>
+								<div class="row">
+									<div class="col-sm-5" style="text-align: center;">
+										<div class="checkbox-custom" style="margin-top: 8px;margin-left: 125%;">
+											<input type="checkbox" checked id="checkboxExample2">
+											<label for="checkboxExample2"></label>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div> -->
 				<div class="row new-dc mt-3">
 					<div class="col-lg-10 offset-lg-1">
 						<section class="card card-featured mb-4">
@@ -144,7 +701,8 @@
 														<i class="fas fa-info" data-toggle="popover"></i>
 													</span>
 												</span>
-												<select class="form-control form-control-sm col-lg-12 text-center">
+												<select
+													class="form-control form-control-sm col-lg-12 text-center">
 													<option selected>0 - No limitations</option>
 													<option>1 - Only width/height</option>
 													<option>2 - Only depth/height</option>

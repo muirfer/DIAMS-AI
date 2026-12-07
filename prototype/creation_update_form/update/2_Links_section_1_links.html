@@ -1,36 +1,36 @@
 <style>
-	/* Target: <th> header cells inside <tr class="links-table-thead"> */
+	/* Target: Table header cells <th> inside <thead class="links-table-thead"> in Links table */
 	.links-table-thead th {
-		font-size: smaller !important;
+	    font-size: smaller !important;
 	}
 
-	/* Target: all <td> cells inside <tr class="links-table-row"> */
+	/* Target: Table cells <td> inside <tr class="links-table-row"> in Links table */
 	.links-table-row td {
-		vertical-align: middle;
+	    vertical-align: middle;
 	}
 
-	/* Target: Column 1 <td class="links-type-cell ..."> link type cell ("Mini pallet", "Offer", "Transition", "Hierarchy") */
+	/* Target: Column 1 <td class="links-type-cell"> link type cell in Links table */
 	.links-type-cell {
-		width: 1px;
-		font-weight: bold;
-		background-color: lightyellow;
+	    width: 1px;
+	    font-weight: bold;
+	    background-color: lightyellow;
 	}
 
-	/* Target: <p> link type text inside Column 1 <td class="links-type-cell ..."> */
+	/* Target: Type description <p> inside <td class="links-type-cell"> */
 	.links-type-cell p {
-		font-size: x-small;
-		line-height: 15px;
+	    font-size: x-small;
+	    line-height: 15px;
 	}
 
-	/* Target: Column 3 <div class="links-sap-id"> component SAP ID inside <td class="links-details-cell"> */
+	/* Target: SAP ID header <div class="links-sap-id"> inside <td class="links-details-cell"> */
 	.links-details-cell .links-sap-id {
-		color: darkred;
-		font-style: italic;
+	    color: darkred;
+	    font-style: italic;
 	}
 
-	/* Target: Column 3 <div class="links-desc-title"> component description inside <td class="links-details-cell"> */
+	/* Target: Link title <div class="links-desc-title"> inside <td class="links-details-cell"> */
 	.links-details-cell .links-desc-title {
-		font-weight: bold;
+	    font-weight: bold;
 	}
 </style>
 
@@ -48,7 +48,7 @@
 						<!-- Links toolbar -->
 						<div class="form-group row p-2" style="background:mintcream;">
 							<div class="col-lg-12 text-right">
-								<button class="btn btn-sm btn-link" type="button" onclick="addRow();">
+								<button class="btn btn-sm btn-link" type="button">
 									<span class="fas fa-file-excel"></span> Download
 									to Excel
 								</button>
@@ -90,7 +90,7 @@
 									</td>
 									<td class="text-center">
 										<div class="row">
-											<input id="f5" type="text" value="315"
+											<input type="text" value="315"
 												class="form-control form-control-sm col-lg-8 offset-lg-2 text-center"
 												autocomplete="off" autocorrect="off" spellcheck="false">
 										</div>
@@ -161,7 +161,7 @@
 									</td>
 									<td class="text-center">
 										<div class="row">
-											<input id="f5" type="text" value="915"
+											<input type="text" value="915"
 												class="form-control form-control-sm col-lg-8 offset-lg-2 text-center"
 												autocomplete="off" autocorrect="off" spellcheck="false">
 										</div>
@@ -197,7 +197,7 @@
 									</td>
 									<td class="text-center">
 										<div class="row">
-											<input id="f5" type="text" value="128"
+											<input type="text" value="128"
 												class="form-control form-control-sm col-lg-8 offset-lg-2 text-center"
 												autocomplete="off" autocorrect="off" spellcheck="false">
 										</div>

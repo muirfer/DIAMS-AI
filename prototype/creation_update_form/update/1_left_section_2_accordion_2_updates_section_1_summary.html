@@ -1,305 +1,297 @@
 <style>
-    /* Target: Dynamically sized scrollable timeline container inside Update requests details <div id="pChangeDet"> */
-    div#pChangeDet .beautify-scroll {
-        flex: 1 1 0;
-        height: auto !important;
-        min-height: 0;
-        max-height: none !important;
-    }
+	/* Target: Update requests log table <table id="tLog"> in left column accordion */
+	table#tLog {
+	    width: 100% !important;
+	    max-width: 100% !important;
+	    font-size: smaller;
+	}
 
-    /* Target: Update requests log table <table id="tLog"> in left column accordion */
-    table#tLog {
-        width: 100% !important;
-        max-width: 100% !important;
-        font-size: smaller;
-    }
+	/* Target: Field badge <span class="badge"> inside <table id="tLog"> cells */
+	table#tLog tr td .badge {
+	    font-size: small;
+	}
 
-    /* Target: Field badge <span class="badge"> inside <table id="tLog"> cells */
-    table#tLog tr td .badge {
-        font-size: small;
-    }
+	/* Target: Status icon <i> inside <table id="tLog"> cells */
+	table#tLog tr td i {
+	    font-size: larger;
+	}
 
-    /* Target: Status icon <i> inside <table id="tLog"> cells */
-    table#tLog tr td i {
-        font-size: larger;
-    }
+	/* Target: Plus icon <i class="fa-plus"> inside <table id="tLog"> */
+	table#tLog tr td i.fa-plus {
+	    color: darkgray;
+	}
 
-    /* Target: Plus icon <i class="fa-plus"> inside <table id="tLog"> */
-    table#tLog tr td i.fa-plus {
-        color: darkgray;
-    }
+	/* Target: Single check icon <i class="fa-check"> (Level 1 approval) inside <table id="tLog"> */
+	table#tLog tr td i.fa-check {
+	    color: darkgreen;
+	}
 
-    /* Target: Single check icon <i class="fa-check"> (Level 1 approval) inside <table id="tLog"> */
-    table#tLog tr td i.fa-check {
-        color: darkgreen;
-    }
+	/* Target: Double check icon <i class="fa-check-double"> (Level 2 approval) inside <table id="tLog"> */
+	table#tLog tr td i.fa-check-double {
+	    color: darkblue;
+	}
 
-    /* Target: Double check icon <i class="fa-check-double"> (Level 2 approval) inside <table id="tLog"> */
-    table#tLog tr td i.fa-check-double {
-        color: darkblue;
-    }
+	/* Target: Ban icon <i class="fa-ban"> (Rejected) inside <table id="tLog"> */
+	table#tLog tr td i.fa-ban {
+	    color: darkred;
+	}
 
-    /* Target: Ban icon <i class="fa-ban"> (Rejected) inside <table id="tLog"> */
-    table#tLog tr td i.fa-ban {
-        color: darkred;
-    }
+	/* Target: Review history nested card <section class="card ... update-details-history-card"> inside #modal_update_details */
+	.update-details-history-card {
+	    border: 1px solid #e9e9e9;
+	    border-radius: 5px;
+	}
 
-    /* --------------------------------------------------------------------------
-   2.15 Modal: Information for Corrections and Reviews (#modal_update_details)
-   -------------------------------------------------------------------------- */
+	/* Target: Review history card title <h2 class="card-title update-details-history-title"> inside #modal_update_details */
+	.update-details-history-title {
+	    font-size: 0.95rem;
+	}
 
-    /* Target: Review history nested card <section class="card ... update-details-history-card"> inside #modal_update_details */
-    .update-details-history-card {
-        border: 1px solid #e9e9e9;
-        border-radius: 5px;
-    }
+	/* Target: Scrollable Review history card body <div class="card-body ... beautify-scroll update-details-history-body"> inside #modal_update_details */
+	.update-details-history-body {
+	    max-height: 16rem;
+	}
 
-    /* Target: Review history card title <h2 class="card-title update-details-history-title"> inside #modal_update_details */
-    .update-details-history-title {
-        font-size: 0.95rem;
-    }
+	/* Target: Compact timeline items and boxes inside #modal_update_details Review history card */
+	#modal_update_details .timeline .tm-items > li {
+	    margin: 10px 0;
+	}
 
-    /* Target: Scrollable Review history card body <div class="card-body ... beautify-scroll update-details-history-body"> inside #modal_update_details */
-    .update-details-history-body {
-        max-height: 16rem;
-    }
+	#modal_update_details .timeline .tm-items > li .tm-box {
+	    min-height: auto;
+	    padding: 8px 12px;
+	}
 
-    /* Target: Compact timeline items and boxes inside #modal_update_details Review history card */
-    #modal_update_details .timeline .tm-items>li {
-        margin: 10px 0;
-    }
+	/* Target: Reduced font size for timeline text <p> and <span> inside #modal_update_details */
+	#modal_update_details .tm-box p,
+	#modal_update_details .tm-box span {
+	    font-size: x-small !important;
+	    line-height: 1.35;
+	}
 
-    #modal_update_details .timeline .tm-items>li .tm-box {
-        min-height: auto;
-        padding: 8px 12px;
-    }
+	.modal-text p {
+	    font-size: small !important;
+	}
 
-    /* Target: Reduced font size for timeline text <p> and <span> inside #modal_update_details */
-    #modal_update_details .tm-box p,
-    #modal_update_details .tm-box span {
-        font-size: x-small !important;
-        line-height: 1.35;
-    }
+	.modal-text p span {
+	    font-size: larger !important;
+	    color: red;
+	}
+
+	.s-comment {
+	    width: 100%;
+	}
 </style>
 
 <div class="col-lg-12 beautify-scroll pl-1 pr-0">
-    <table id="tLog" class=" table table-hover table-responsive-md table-sm mb-0">
-        <tbody class="pr-0">
-            <!-- Update (New) -->
-            <tr>
-                <td class="text-center" style="width: 10%;">
-                    <span class="badge badge-info" data-toggle="tooltip" data-placement="bottom"
-                        title="Updated">U</span>
-                </td>
-                <td style="width: 75%;">Field label</td>
-                <td class="text-center" style="width: 15%;">
-                    <i class="fas fa-plus" data-toggle="tooltip" data-placement="bottom" title="New"></i>
-                </td>
-            </tr>
-            <!-- Update Request (New) -->
-            <tr>
-                <td class="text-center" style="width: 10%;">
-                    <span class="badge badge-warning" data-toggle="tooltip" data-placement="bottom"
-                        title="Update Request">UR</span>
-                </td>
-                <td style="width: 75%;">Field label</td>
-                <td class="text-center" style="width: 15%;">
-                    <i class="fas fa-plus" data-toggle="tooltip" data-placement="bottom" title="New"></i>
-                </td>
-            </tr>
-            <!-- Update (Approved L1) -->
-            <tr>
-                <td class="text-center" style="width: 10%;">
-                    <span class="badge badge-info" data-toggle="tooltip" data-placement="bottom"
-                        title="Updated">U</span>
-                </td>
-                <td style="width: 75%;">Field label</td>
-                <td class="text-center" style="width: 15%;">
-                    <i class="fas fa-check" data-toggle="tooltip" data-placement="bottom"
-                        title="Approved by Category Expert"></i>
-                </td>
-            </tr>
-            <!-- Update (Rejected) -->
-            <tr>
-                <td class="text-center" style="width: 10%;">
-                    <span class="badge badge-info" data-toggle="tooltip" data-placement="bottom"
-                        title="Updated">U</span>
-                </td>
-                <td style="width: 75%;">Field label</td>
-                <td class="text-center" style="width: 15%;">
-                    <i class="fas fa-ban" data-toggle="tooltip" data-placement="bottom" title="Rejected"></i>
-                </td>
-            </tr>
-            <!-- Update Request (Rejected) -->
-            <tr>
-                <td class="text-center" style="width: 10%;">
-                    <span class="badge badge-warning" data-toggle="tooltip" data-placement="bottom"
-                        title="Update Request">UR</span>
-                </td>
-                <td style="width: 75%;">Field label</td>
-                <td class="text-center" style="width: 15%;">
-                    <i class="fas fa-ban" data-toggle="tooltip" data-placement="bottom" title="Rejected"></i>
-                </td>
-            </tr>
-            <!-- Update (Approved L2) -->
-            <tr>
-                <td class="text-center" style="width: 10%;">
-                    <span class="badge badge-info" data-toggle="tooltip" data-placement="bottom"
-                        title="Updated">U</span>
-                </td>
-                <td style="width: 75%;">Field label</td>
-                <td class="text-center" style="width: 15%;">
-                    <i class="fas fa-check-double" data-toggle="tooltip" data-placement="bottom"
-                        title="Approved by MDS"></i>
-                </td>
-            </tr>
-        </tbody>
-    </table>
+	<table id="tLog" class="table table-hover table-responsive-md table-sm mb-0">
+		<tbody class="pr-0">
+			<!-- Update (New) -->
+			<tr>
+				<td class="text-center" style="width: 10%;">
+					<span class="badge badge-info" data-toggle="tooltip" data-placement="bottom"
+						title="Updated">U</span>
+				</td>
+				<td style="width: 75%;">Field label</td>
+				<td class="text-center" style="width: 15%;">
+					<i class="fas fa-plus" data-toggle="tooltip" data-placement="bottom" title="New"></i>
+				</td>
+			</tr>
+			<!-- Update Request (New) -->
+			<tr>
+				<td class="text-center" style="width: 10%;">
+					<span class="badge badge-warning" data-toggle="tooltip" data-placement="bottom"
+						title="Update Request">UR</span>
+				</td>
+				<td style="width: 75%;">Field label</td>
+				<td class="text-center" style="width: 15%;">
+					<i class="fas fa-plus" data-toggle="tooltip" data-placement="bottom" title="New"></i>
+				</td>
+			</tr>
+			<!-- Update (Approved L1) -->
+			<tr>
+				<td class="text-center" style="width: 10%;">
+					<span class="badge badge-info" data-toggle="tooltip" data-placement="bottom"
+						title="Updated">U</span>
+				</td>
+				<td style="width: 75%;">Field label</td>
+				<td class="text-center" style="width: 15%;">
+					<i class="fas fa-check" data-toggle="tooltip" data-placement="bottom"
+						title="Approved by Category Expert"></i>
+				</td>
+			</tr>
+			<!-- Update (Rejected) -->
+			<tr>
+				<td class="text-center" style="width: 10%;">
+					<span class="badge badge-info" data-toggle="tooltip" data-placement="bottom"
+						title="Updated">U</span>
+				</td>
+				<td style="width: 75%;">Field label</td>
+				<td class="text-center" style="width: 15%;">
+					<i class="fas fa-ban" data-toggle="tooltip" data-placement="bottom" title="Rejected"></i>
+				</td>
+			</tr>
+			<!-- Update Request (Rejected) -->
+			<tr>
+				<td class="text-center" style="width: 10%;">
+					<span class="badge badge-warning" data-toggle="tooltip" data-placement="bottom"
+						title="Update Request">UR</span>
+				</td>
+				<td style="width: 75%;">Field label</td>
+				<td class="text-center" style="width: 15%;">
+					<i class="fas fa-ban" data-toggle="tooltip" data-placement="bottom" title="Rejected"></i>
+				</td>
+			</tr>
+			<!-- Update (Approved L2) -->
+			<tr>
+				<td class="text-center" style="width: 10%;">
+					<span class="badge badge-info" data-toggle="tooltip" data-placement="bottom"
+						title="Updated">U</span>
+				</td>
+				<td style="width: 75%;">Field label</td>
+				<td class="text-center" style="width: 15%;">
+					<i class="fas fa-check-double" data-toggle="tooltip" data-placement="bottom"
+						title="Approved by MDS"></i>
+				</td>
+			</tr>
+		</tbody>
+	</table>
 </div>
 <!-- Start - Footer and actions -->
 <div class="card-footer p-1" style="background: ghostwhite;">
-    <div class="row  m-0">
-        <div class="col-lg-12 text-right pr-0">
-            <button id="discardAll" type="button" class="mb-1 mt-1 mr-1 btn btn-xs btn-danger"
-                onclick="javascript:App.FVUpdate.discardAll()">Discard all</button>
-            <a href="#modal_update_reject_all"
-                class="mb-1 mt-1 mr-1 btn btn-xs btn-danger modal-with-zoom-anim ws-normal">Reject
-                all</a>
-            <button type="button" class="mb-1 mt-1 mr-1 btn btn-xs btn-default"><i
-                    class="fas fa-check-double mr-1"></i>Approve all updates</button>
-        </div>
-    </div>
+	<div class="row m-0">
+		<div class="col-lg-12 text-right pr-0">
+			<button id="discardAll" type="button" class="mb-1 mt-1 mr-1 btn btn-xs btn-danger">Discard all</button>
+			<a href="#modal_update_reject_all"
+				class="mb-1 mt-1 mr-1 btn btn-xs btn-danger modal-with-zoom-anim ws-normal">Reject all</a>
+			<button type="button" class="mb-1 mt-1 mr-1 btn btn-xs btn-default"><i
+					class="fas fa-check-double mr-1"></i>Approve all updates</button>
+		</div>
+	</div>
 </div>
 <!-- End - Footer and actions -->
 
 <!-- Start Modal - Full view - details -->
 <div id="modal_update_details" class="zoom-anim-dialog modal-block modal-block-lg mfp-hide">
-    <section class="card">
-        <header class="card-header">
-            <h2 class="card-title">Information for corrections and reviews</h2>
-        </header>
-        <div class="card-body">
-            <div class="row">
-                <div class="col-lg-5">
-                    <p class="mb-0">Update product values and enter comments if required.</p>
-                    <ul>
-                        <li>Submit to initiate the change request</li>
-                        <li>Discard all to restore all original values.</li>
-                    </ul>
-                </div>
-                <div class="col-lg-7">
-                    <section class="card mb-0 update-details-history-card">
-                        <header class="card-header py-2 px-3">
-                            <h2 class="card-title update-details-history-title">Review history</h2>
-                        </header>
-                        <div class="card-body p-2 beautify-scroll update-details-history-body">
-                            <div class="timeline timeline-simple mt-1 mb-1">
-                                <div class="tm-body p-0">
-                                    <ol class="tm-items">
-                                        <li>
-                                            <div class="tm-box">
-                                                <p class="text-muted mb-0"><span>Raised by </span> John Smith
-                                                    (Supplier)
-                                                    on 24/06/2024 15:35</p>
-                                                <p>
-                                                    New change request raised to take care of new conditions.
-                                                    Please
-                                                    check
-                                                    on your side the impacted values.
-                                                </p>
-                                            </div>
-                                        </li>
-                                        <li>
-                                            <div class="tm-box">
-                                                <p class="text-muted mb-0"><span>Reviewed by </span> Amanda
-                                                    Green (CE)
-                                                    on
-                                                    03/07/2024 12:15</p>
-                                                <p>
-                                                    More updates included but some more changes are requested to
-                                                    the
-                                                    supplier. Please check.
-                                                </p>
-                                            </div>
-                                        </li>
-                                        <li>
-                                            <div class="tm-box">
-                                                <p class="text-muted mb-0"><span>Reviewed by </span> John Smith
-                                                    (Supplier) on
-                                                    05/07/2024 12:55</p>
-                                                <p>
-                                                    Checks done. Some updated as requested. Others are not acceptable
-                                                </p>
-                                            </div>
-                                        </li>
-                                        <li>
-                                            <div class="tm-box">
-                                                <p class="text-muted mb-0"><span>Reviewed by </span> Amanda
-                                                    Green (CE)
-                                                    on
-                                                    08/07/2024 19:20</p>
-                                                <p>
-                                                    New changes requested also aligned. Please re-check.
-                                                </p>
-                                            </div>
-                                        </li>
-                                    </ol>
-                                </div>
-                            </div>
-                        </div>
-                    </section>
-                </div>
-            </div>
-        </div>
-        <footer class="card-footer">
-            <div class="row">
-                <div class="col-md-12 text-right">
-                    <button class="btn btn-default modal-dismiss">Close</button>
-                </div>
-            </div>
-        </footer>
-    </section>
+	<section class="card">
+		<header class="card-header">
+			<h2 class="card-title">Information for corrections and reviews</h2>
+		</header>
+		<div class="card-body">
+			<div class="row">
+				<div class="col-lg-5">
+					<p class="mb-0">Review changes requested for current product</p>
+					<ul>
+						<li>Approve or reject them (justification required)</li>
+						<li>Add additional changes on current request.</li>
+						<li>Ask the supplier to include more changes.</li>
+						<li>Reject all to cancel the entire change request</li>
+					</ul>
+				</div>
+				<div class="col-lg-7">
+					<section class="card mb-0 update-details-history-card">
+						<header class="card-header py-2 px-3">
+							<h2 class="card-title update-details-history-title">Review history</h2>
+						</header>
+						<div class="card-body p-2 beautify-scroll update-details-history-body">
+							<div class="timeline timeline-simple mt-1 mb-1">
+								<div class="tm-body p-0">
+									<ol class="tm-items">
+										<li>
+											<div class="tm-box">
+												<p class="text-muted mb-0"><span>Raised by </span>By John Smith
+													(Supplier)
+													on 24/06/2024 15:35</p>
+												<p>
+													New change request raised to take care of new conditions.
+													Please
+													check
+													on your side the impacted values.
+												</p>
+											</div>
+										</li>
+										<li>
+											<div class="tm-box">
+												<p class="text-muted mb-0"><span>Reviewed by </span>By Amanda
+													Green (CE)
+													on
+													03/07/2024 12:15</p>
+												<p>
+													More updates included but some more changes are requested to
+													the
+													supplier. Please check.
+												</p>
+											</div>
+										</li>
+										<li>
+											<div class="tm-box">
+												<p class="text-muted mb-0"><span>Reviewed by </span>y John Smith
+													(Supplier) on
+													05/07/2024 12:55</p>
+												<p>
+													Checks done. Some updated as requested. Others are not
+													acceptable
+												</p>
+											</div>
+										</li>
+									</ol>
+								</div>
+							</div>
+						</div>
+					</section>
+				</div>
+			</div>
+		</div>
+		<footer class="card-footer">
+			<div class="row">
+				<div class="col-md-12 text-right">
+					<button class="btn btn-default modal-dismiss">Close</button>
+				</div>
+			</div>
+		</footer>
+	</section>
 </div>
 <!-- End Modal - Full view - details -->
+
 <!-- Start Modal - Full view - Reject all -->
 <div id="modal_update_reject_all" class="zoom-anim-dialog modal-block modal-block-danger mfp-hide">
-    <section class="card">
-        <header class="card-header">
-            <h2 class="card-title">Confirm</h2>
-        </header>
-        <div class="card-body">
-            <div class="modal-wrapper">
-                <div class="modal-icon">
-                    <i class="fas fa-question-circle"></i>
-                </div>
-                <div class="modal-text">
-                    <h4>Reject all changes</h4>
-                    <p>This action will discard the entire update request, restore all original values and
-                        unblock the product.<br>Initiator will be notified about the rejection.<br>Confirm to
-                        continue</p>
-                    <div class="row">
-                        <div class="col-lg-12">
-                            <label class="col-form-label" for="formGroupExampleInput">Enter
-                                justification:</label>
-                        </div>
-                    </div>
-                    <div class="row">
-                        <div class="col-md-12">
-                            <textarea id="fComment" class="s-comment" name="message-text" data-plugin-maxlength
-                                maxlength="200" rows="4"></textarea>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-        <footer class="card-footer">
-            <div class="row">
-                <div class="col-md-12 text-right">
-                    <button id="btnRejectAll" class="btn btn-danger modal-confirm">Confirm</button>
-                    <button class="btn btn-default modal-dismiss">Cancel</button>
-                </div>
-            </div>
-        </footer>
-    </section>
+	<section class="card">
+		<header class="card-header">
+			<h2 class="card-title">Confirm</h2>
+		</header>
+		<div class="card-body">
+			<div class="modal-wrapper">
+				<div class="modal-icon">
+					<i class="fas fa-question-circle"></i>
+				</div>
+				<div class="modal-text">
+					<h4>Reject all changes</h4>
+					<p>This action will discard the entire update request, restore all original values and
+						unblock the product.<br>Initiator will be notified about the rejection.<br>Confirm to
+						continue</p>
+					<div class="row">
+						<div class="col-lg-12">
+							<label class="col-form-label" for="formGroupExampleInput">Enter
+								justification:</label>
+						</div>
+					</div>
+					<div class="row">
+						<div class="col-md-12">
+							<textarea id="fComment" class="s-comment" name="message-text" data-plugin-maxlength
+								maxlength="200" rows="4"></textarea>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+		<footer class="card-footer">
+			<div class="row">
+				<div class="col-md-12 text-right">
+					<button id="btnRejectAll" class="btn btn-danger modal-confirm">Confirm</button>
+					<button class="btn btn-default modal-dismiss">Cancel</button>
+				</div>
+			</div>
+		</footer>
+	</section>
 </div>
 <!-- End Modal - Full view - Reject all -->

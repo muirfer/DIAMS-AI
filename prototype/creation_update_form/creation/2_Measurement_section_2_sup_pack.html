@@ -1,265 +1,280 @@
 <style>
-	/* Target: <th> header cells inside <tr class="suppack-table-thead"> */
+	/* Target: Table header cells <th> inside <thead class="suppack-table-thead"> in Support Packaging table */
 	.suppack-table-thead th {
-		vertical-align: middle !important;
+	    vertical-align: middle !important;
 	}
 
-	/* Target: <code> subtitle tags ("in grams", "for one order unit") inside <tr class="suppack-table-thead"> header cells */
+	/* Target: Subtitle <code> tags inside <thead class="suppack-table-thead"> th */
 	.suppack-table-thead th code {
-		font-size: smaller !important;
+	    font-size: smaller !important;
 	}
 
-	/* Target: all <td> cells inside <tr class="suppack-table-row"> */
+	/* Target: Table data cells <td> inside <tr class="suppack-table-row"> in Support Packaging table */
 	.suppack-table-row td {
-		vertical-align: middle;
+	    vertical-align: middle;
 	}
 
-	/* Target: Column 1 <td class="suppack-type-cell ..."> support packaging type code cell ("ZMP1", "ZCR1", "ZPT1") */
+	/* Target: Column 1 <td class="suppack-type-cell ..."> packaging type cell in Support Packaging table */
 	.suppack-type-cell {
-		width: 1px;
-		font-weight: bold;
+	    width: 1px;
+	    font-weight: bold;
 	}
 
-	/* Target: <p> type description subtitle inside Column 1 <td class="suppack-type-cell ..."> */
+	/* Target: Type description <p> inside <td class="suppack-type-cell"> */
 	.suppack-type-cell p {
-		font-size: x-small;
-		line-height: 15px;
+	    font-size: x-small;
+	    line-height: 15px;
 	}
 
-	/* Target: Column 1 <td class="... suppack-type-zmp1"> for "ZMP1 - Minipallets / Display" rows */
+	/* Target: Column 1 <td class="... suppack-type-zmp1"> for ZMP1 packaging rows */
 	.suppack-type-zmp1 {
-		background-color: lightyellow;
+	    background-color: lightyellow;
 	}
 
-	/* Target: Column 1 <td class="... suppack-type-zcr1"> for "ZCR1 - Crate" rows */
+	/* Target: Column 1 <td class="... suppack-type-zcr1"> for ZCR1 crate rows */
 	.suppack-type-zcr1 {
-		background-color: ghostwhite;
+	    background-color: ghostwhite;
 	}
 
-	/* Target: Column 1 <td class="... suppack-type-zpt1"> for "ZPT1 - Pallets" rows */
+	/* Target: Column 1 <td class="... suppack-type-zpt1"> for ZPT1 pallet rows */
 	.suppack-type-zpt1 {
-		background-color: linen;
+	    background-color: linen;
 	}
 
-	/* Target: Column 2 <div class="suppack-gtin"> GTIN header line inside <td class="suppack-details-cell"> */
+	/* Target: GTIN header <div class="suppack-gtin"> inside <td class="suppack-details-cell"> */
 	.suppack-details-cell .suppack-gtin {
-		color: darkred;
-		font-style: italic;
+	    color: darkred;
+	    font-style: italic;
 	}
 
-	/* Target: Column 2 <div class="suppack-desc-title"> main packaging description inside <td class="suppack-details-cell"> */
+	/* Target: Main title <div class="suppack-desc-title"> inside <td class="suppack-details-cell"> */
 	.suppack-details-cell .suppack-desc-title {
-		font-weight: bold;
+	    font-weight: bold;
 	}
 
-	/* Target: Column 2 <p> supplier and SAP ID lines inside <div class="suppack-suppack-subtitles"> */
-	.suppack-details-cell .suppack-suppack-subtitles p {
-		margin-left: 0;
-		margin-top: -5px;
-		margin-bottom: -5px;
-		font-size: smaller;
+	/* Target: Subtitle paragraphs <p> inside <div class="suppack-subtitles"> in <td class="suppack-details-cell"> */
+	.suppack-details-cell .suppack-subtitles p {
+	    margin-left: 0;
+	    margin-top: -5px;
+	    margin-bottom: -5px;
+	    font-size: smaller;
 	}
 
-	/* Target: Column 2 <p class="suppack-sap-id"> SAP ID line inside <div class="suppack-suppack-subtitles"> */
-	.suppack-details-cell .suppack-suppack-subtitles .suppack-sap-id {
-		color: darkgreen;
+	/* Target: SAP ID line <p class="suppack-sap-id"> inside <div class="suppack-subtitles"> */
+	.suppack-details-cell .suppack-subtitles .suppack-sap-id {
+	    color: darkgreen;
 	}
 
-	/* Target: Column 3 <button class="... suppack-tare-uom-btn"> appended UoM button ("EA", "IP", "PL") in Tare input group */
+	/* Target: Tare weight UoM button <button class="btn btn-default suppack-tare-uom-btn"> in Support Packaging table */
 	.suppack-tare-uom-btn {
-		font-size: smaller !important;
-		background: snow;
+	    font-size: smaller !important;
+	    background: snow;
 	}
 </style>
 
-<!-- Start - Subpanel - Support Packaging -->
-<div id="section2" class="row mt-5">
-	<div class="col-lg-12">
-		<section class="card card-transparent mb-4">
-			<header class="card-header">
-				<h2 class="card-title">Support Packaging</h2>
-				<p class="card-subtitle"></p>
-			</header>
-			<div class="card-body">
-				<div class="form-group row p-2 offset-lg-1" style="background:mintcream;">
-					<label class="col-sm-1 control-label control-label-sm text-sm-right pt-1">GTIN:</label>
-					<div class="col-lg-4">
-						<div class="input-group mb-1">
-							<input type="text" id="gt" class="form-control form-control-sm">
-							<span class="input-group-append">
-								<button class="btn btn-sm btn-success" type="button" onclick="addRow();">Add</button>
-							</span>
+		<!-- Start - Subpanel - Support Packaging -->
+		<div id="section2" class="row mt-5">
+			<div class="col-lg-12">
+				<section class="card card-transparent mb-4">
+					<header class="card-header">
+						<h2 class="card-title">Support Packaging</h2>
+						<p class="card-subtitle"></p>
+					</header>
+					<div class="card-body">
+						<div class="form-group row p-2 offset-lg-1" style="background:mintcream;">
+							<label class="col-sm-1 control-label control-label-sm text-sm-right pt-1">GTIN:</label>
+							<div class="col-lg-4">
+								<div class="input-group mb-1">
+									<input type="text" id="gt" class="form-control form-control-sm ctrl">
+									<span class="input-group-append">
+										<button class="btn btn-sm btn-success" type="button"
+>Add</button>
+									</span>
+								</div>
+							</div>
+						</div>
+						<div class="row">
+							<div class="col-lg-11 offset-lg-1">
+								<table class="table table-responsive-md table-hover mb-3">
+									<thead>
+										<tr class="suppack-table-thead">
+											<th class="text-center" style="width: 10%;">
+												Type</th>
+											<th style="width: 32%;">
+												Details</th>
+											<th class="text-center" style="width: 23%;">
+												Tare
+												<br/>
+												<code>in grams</code>
+											</th>
+											<th class="text-center" style="width: 15%;">
+												Num. of crates
+												<br/>
+												<code>for one order unit</code>
+											</th>
+											<th class="text-center" style="width: 7%;"></th>
+										</tr>
+									</thead>
+									<tbody id="tableBody">
+										<tr class="suppack-table-row">
+											<td class="suppack-type-cell suppack-type-zmp1 text-center">
+												ZMP1
+												<p class="mb-0">
+													Minipallets / Display
+												</p>
+											</td>
+											<td class="suppack-details-cell">
+												<div class="suppack-gtin">
+													8710618000256
+												</div>
+												<div class="suppack-desc-title">GTIN
+													description for value above</div>
+												<div class="suppack-subtitles mt-1">
+													<p>312345678 - SOCIETE FERMIERE ROCHEFORT
+														ARDENNES</p>
+													<p class="suppack-sap-id">
+														SAP ID:<u>7498875</u>
+													</p>
+												</div>
+											</td>
+											<td class="text-center">
+												<div class="row">
+													<div class="col-lg-11 offset-lg-1">
+														<div class="input-group input-group-sm">
+															<input type="text"
+																class="form-control form-control-sm text-center"
+																autocomplete="off" autocorrect="off" spellcheck="false"
+																value="90200,05">
+															<span class="input-group-append">
+																<button
+																	class="btn btn-sm btn-default suppack-tare-uom-btn"
+																	type="button">EA</button>
+															</span>
+														</div>
+													</div>
+												</div>
+											</td>
+											<td class="text-center">
+												<div class="row">
+													<input type="text" value="158"
+														class="form-control form-control-sm col-lg-8 offset-lg-2 text-center"
+														autocomplete="off" autocorrect="off" spellcheck="false"
+														placeholder="">
+												</div>
+											</td>
+											<td class="text-center actions-hover actions-fade">
+												<button class="btn btn-default i-link i-link-f" type="button"
+													tabindex="-1"><i class="fas fa-link" data-toggle="tooltip"
+														data-placement="left" title="Source: GDSN"></i></button>
+											</td>
+										</tr>
+										<tr class="suppack-table-row">
+											<td class="suppack-type-cell suppack-type-zcr1 text-center">
+												ZCR1
+												<p class="mb-0">
+													Crate
+												</p>
+											</td>
+											<td class="suppack-details-cell">
+												<div class="suppack-gtin">
+													5410228221937
+												</div>
+												<div class="suppack-desc-title">Some
+													other support packaging description</div>
+												<div class="suppack-subtitles mt-1">
+													<p>34567890 - UNILEVER BELGUIM</p>
+													<p class="suppack-sap-id">
+														SAP ID:<u>7654321</u>
+													</p>
+												</div>
+											</td>
+											<td class="text-center">
+												<div class="row">
+													<div class="col-lg-11 offset-lg-1">
+														<div class="input-group input-group-sm">
+															<input type="text"
+																class="form-control form-control-sm text-center"
+																autocomplete="off" autocorrect="off" spellcheck="false"
+																value="54325,81">
+															<span class="input-group-append">
+																<button
+																	class="btn btn-sm btn-default suppack-tare-uom-btn"
+																	type="button">IP</button>
+															</span>
+														</div>
+													</div>
+												</div>
+											</td>
+											<td class="text-center">
+												<div class="row">
+													<input type="text" value="315"
+														class="form-control form-control-sm col-lg-8 offset-lg-2 text-center"
+														autocomplete="off" autocorrect="off" spellcheck="false"
+														placeholder="">
+												</div>
+											</td>
+											<td class="text-center actions-hover actions-fade">
+												<!-- <a href="#modal_edit"
+													class="mb-1 mt-1 mr-1 modal-with-zoom-anim ws-normal"><i
+														class="fas fa-pencil-alt"></i></a> -->
+												<a href="" class="delete-row"><i class="far fa-trash-alt"></i></a>
+											</td>
+										</tr>
+										<tr class="suppack-table-row">
+											<td class="suppack-type-cell suppack-type-zpt1 text-center">
+												ZPT1
+												<p class="mb-0">
+													Pallets
+												</p>
+											</td>
+											<td class="suppack-details-cell">
+												<div class="suppack-gtin">
+													5410228222033
+												</div>
+												<div class="suppack-desc-title">Another
+													SP description for GTIN</div>
+												<div class="suppack-subtitles mt-1">
+													<p>6789012 - Coca-Cola Company</p>
+													<p class="suppack-sap-id">
+														SAP ID:<u>4567890</u>
+													</p>
+												</div>
+											</td>
+											<td class="text-center">
+												<div class="row">
+													<div class="col-lg-11 offset-lg-1">
+														<div class="input-group input-group-sm">
+															<input type="text"
+																class="form-control form-control-sm text-center"
+																autocomplete="off" autocorrect="off" spellcheck="false"
+																value="19850,18">
+															<span class="input-group-append">
+																<button
+																	class="btn btn-sm btn-default suppack-tare-uom-btn"
+																	type="button">PL</button>
+															</span>
+														</div>
+													</div>
+												</div>
+											</td>
+											<td class="text-center">
+												<div class="row">
+													<input type="text" value="91"
+														class="form-control form-control-sm col-lg-8 offset-lg-2 text-center"
+														autocomplete="off" autocorrect="off" spellcheck="false"
+														placeholder="">
+												</div>
+											</td>
+											<td class="text-center actions-hover actions-fade">
+												<a href="" class="delete-row"><i class="far fa-trash-alt"></i></a>
+											</td>
+										</tr>
+									</tbody>
+								</table>
+							</div>
 						</div>
 					</div>
-				</div>
-				<div class="row">
-					<div class="col-lg-11 offset-lg-1">
-						<table class="table table-responsive-md table-hover mb-3">
-							<thead>
-								<tr class="suppack-table-thead">
-									<th class="text-center" style="width: 10%;">
-										Type</th>
-									<th style="width: 32%;">
-										Details</th>
-									<th class="text-center" style="width: 23%;">
-										Tare
-										<br />
-										<code>in grams</code>
-									</th>
-									<th class="text-center" style="width: 15%;">
-										Num. of crates
-										<br />
-										<code>for one order unit</code>
-									</th>
-									<th class="text-center" style="width: 7%;"></th>
-								</tr>
-							</thead>
-							<tbody id="tableBody">
-								<tr class="suppack-table-row">
-									<td class="suppack-type-cell suppack-type-zmp1 text-center">
-										ZMP1
-										<p class="mb-0">
-											Minipallets / Display
-										</p>
-									</td>
-									<td class="suppack-details-cell">
-										<div class="suppack-gtin">
-											8710618000256
-										</div>
-										<div class="suppack-desc-title">GTIN
-											description for value above</div>
-										<div class="suppack-subtitles mt-1">
-											<p>312345678 - SOCIETE FERMIERE ROCHEFORT
-												ARDENNES</p>
-											<p class="suppack-sap-id">
-												SAP ID:<u>7498875</u>
-											</p>
-										</div>
-									</td>
-									<td class="text-center">
-										<div class="row">
-											<div class="col-lg-11 offset-lg-1">
-												<div class="input-group input-group-sm">
-													<input type="text" class="form-control form-control-sm text-center"
-														autocomplete="off" autocorrect="off" spellcheck="false"
-														value="90200,05">
-													<span class="input-group-append">
-														<button class="btn btn-sm btn-default suppack-tare-uom-btn"
-															type="button">EA</button>
-													</span>
-												</div>
-											</div>
-										</div>
-									</td>
-									<td class="text-center">
-										<div class="row">
-											<input type="text" value="158"
-												class="form-control form-control-sm col-lg-8 offset-lg-2 text-center"
-												autocomplete="off" autocorrect="off" spellcheck="false" placeholder="">
-										</div>
-									</td>
-									<td class="text-center actions-hover actions-fade">
-
-									</td>
-								</tr>
-								<tr class="suppack-table-row">
-									<td class="suppack-type-cell suppack-type-zcr1 text-center">
-										ZCR1
-										<p class="mb-0">
-											Crate
-										</p>
-									</td>
-									<td class="suppack-details-cell">
-										<div class="suppack-gtin">
-											5410228221937
-										</div>
-										<div class="suppack-desc-title">Some
-											other support packaging description</div>
-										<div class="suppack-subtitles mt-1">
-											<p>34567890 - UNILEVER BELGUIM</p>
-											<p class="suppack-sap-id">
-												SAP ID:<u>7654321</u>
-											</p>
-										</div>
-									</td>
-									<td class="text-center">
-										<div class="row">
-											<div class="col-lg-11 offset-lg-1">
-												<div class="input-group input-group-sm">
-													<input type="text" class="form-control form-control-sm text-center"
-														autocomplete="off" autocorrect="off" spellcheck="false"
-														value="54325,81">
-													<span class="input-group-append">
-														<button class="btn btn-sm btn-default suppack-tare-uom-btn"
-															type="button">IP</button>
-													</span>
-												</div>
-											</div>
-										</div>
-									</td>
-									<td class="text-center">
-										<div class="row">
-											<input type="text" value="315"
-												class="form-control form-control-sm col-lg-8 offset-lg-2 text-center"
-												autocomplete="off" autocorrect="off" spellcheck="false" placeholder="">
-										</div>
-									</td>
-									<td class="text-center actions-hover actions-fade">
-										<a href="" class="delete-row"><i class="far fa-trash-alt"></i></a>
-									</td>
-								</tr>
-								<tr class="suppack-table-row">
-									<td class="suppack-type-cell suppack-type-zpt1 text-center">
-										ZPT1
-										<p class="mb-0">
-											Pallets
-										</p>
-									</td>
-									<td class="suppack-details-cell">
-										<div class="suppack-gtin">
-											5410228222033
-										</div>
-										<div class="suppack-desc-title">Another
-											SP description for GTIN</div>
-										<div class="suppack-subtitles mt-1">
-											<p>6789012 - Coca-Cola Company</p>
-											<p class="suppack-sap-id">
-												SAP ID:<u>4567890</u>
-											</p>
-										</div>
-									</td>
-									<td class="text-center">
-										<div class="row">
-											<div class="col-lg-11 offset-lg-1">
-												<div class="input-group input-group-sm">
-													<input type="text" class="form-control form-control-sm text-center"
-														autocomplete="off" autocorrect="off" spellcheck="false"
-														value="19850,18">
-													<span class="input-group-append">
-														<button class="btn btn-sm btn-default suppack-tare-uom-btn"
-															type="button">PL</button>
-													</span>
-												</div>
-											</div>
-										</div>
-									</td>
-									<td class="text-center">
-										<div class="row">
-											<input type="text" value="91"
-												class="form-control form-control-sm col-lg-8 offset-lg-2 text-center"
-												autocomplete="off" autocorrect="off" spellcheck="false" placeholder="">
-										</div>
-									</td>
-									<td class="text-center actions-hover actions-fade">
-										<a href="" class="delete-row"><i class="far fa-trash-alt"></i></a>
-									</td>
-								</tr>
-							</tbody>
-						</table>
-					</div>
-				</div>
+				</section>
 			</div>
-		</section>
-	</div>
-</div>
-<!-- End - Subpanel - Support Packaging -->
+		</div>
+		<!-- End - Subpanel - Support Packaging -->

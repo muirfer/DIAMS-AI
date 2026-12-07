@@ -1,0 +1,81 @@
+<div id="secTimeline" class="beautify-scroll mb-2 pr-2">
+	<div class="timeline timeline-simple mt-2 mb-2">
+		<div class="tm-body p-0">
+			<ol class="tm-items tm-main">
+				<!-- Update Request raised -->
+				<li class="mb-1 mt-1">
+					<div class="tm-box p-2">
+						<p class="text-muted mb-1"><span class="timeline-raised">Raised</span> - 03/07/2024 18:25<br>Amanda Green (CE)</p>
+						<p>
+							Updated based on new introduction week selected
+						</p>
+					</div>
+				</li>
+				<!-- Updated -->
+				<li class="mb-1 mt-1">
+					<div class="tm-box p-2">
+						<p class="text-muted mb-1"><span class="timeline-approved">Updated</span> - 08/07/2024 13:50<br>John Smith (Supplier)</p>
+						<p>
+						</p>
+					</div>
+				</li>
+				<!-- Accepted -->
+				<li class="mb-1 mt-1">
+					<div class="tm-box p-2">
+						<p class="text-muted mb-1"><span class="timeline-accepted">Accepted</span> - 10/07/2024 09:31<br>Amanda Green (CE)</p>
+						<p>
+						</p>
+					</div>
+				</li>
+				<!-- Rejected -->
+				<li class="mb-1 mt-1">
+					<div class="tm-box p-2">
+						<p class="text-muted mb-1"><span class="timeline-rejected">Rejected</span> - 08/07/2024 13:50<br>John Smith (Supplier)</p>
+						<p>
+							All symbols are present. There is a confusion
+							with the
+							symbols. Please check on the user manual.
+						</p>
+					</div>
+				</li>
+			</ol>
+		</div>
+	</div>
+</div>
+<!-- Start - Comments -->
+<div class="row rComment">
+	<div class="col-lg-6">
+		<label class="col-form-label control-label-sm" for="formGroupExampleInput">Comments:</label>
+	</div>
+	<div class="col-lg-6 text-right">
+		<p class="mb-0" id="txtRequired">
+			Required</p>
+	</div>
+</div>
+<div class="row rComment">
+	<div class="col-lg-12">
+		<section class="simple-compose-box mb-3">
+			<form method="get" action="/">
+				<textarea id="cComment" name="message-text" data-plugin-textarea-autosize
+					placeholder="Additional information..." data-plugin-maxlength maxlength="100" rows="2"
+					autocomplete="off" autocorrect="off" spellcheck="false"></textarea>
+			</form>
+		</section>
+	</div>
+</div>
+<!-- End - Comments -->
+<!-- Start - footer actions -->
+<div class="row" style="background: ghostwhite;">
+	<div class="col-lg-2 text-center">
+		<button id="btnBack" type="button" class="btn btn-xs btn-default" data-toggle="tooltip" data-placement="right"
+			title="Back to change request summary">Back</button>
+	</div>
+	<div class="col-lg-10 text-right">
+		<!-- Buttons below depend on task status and role. See specs -->
+		<button id="btnUndo" type="button" class="btn btn-xs btn-default" style="border-color: darkred;">Undo</button>
+		<button id="btnReject" type="button" class="btn btn-xs btn-danger">Reject</button>
+		<button id="btnApprove" type="button" class="btn btn-xs btn-success">Approve</button>
+		<button id="btnRequest" type="button" class="btn btn-xs btn-success">Request update</button>
+	</div>
+</div>
+<!-- End - footer actions -->

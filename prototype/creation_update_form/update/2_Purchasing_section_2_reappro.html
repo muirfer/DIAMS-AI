@@ -1,24 +1,24 @@
 <style>
 	/* Target: First DC label row <div class="row reappro-labels-top-row"> in Reappro subpanel (#section2) */
 	.reappro-labels-top-row {
-		margin-top: 60px !important;
+	    margin-top: 60px !important;
 	}
 
 	/* Target: Subtitle / supplier name label <label class="... reappro-col-subtitle-label"> below badges in Reappro subpanel (#section2) */
 	.reappro-col-subtitle-label {
-		color: green;
-		font-size: smaller;
+	    color: green;
+	    font-size: smaller;
 	}
 
 	/* Target: Total percentage label <label class="... reappro-total-value-label"> (#rpTotal1..3) in Reappro subpanel (#section2) */
 	.reappro-total-value-label {
-		color: darkslategray;
-		font-size: large;
+	    color: darkslategray;
+	    font-size: large;
 	}
 
 	/* Target: Percentage unit append button <button class="... reappro-pct-addon-btn"> in Reappro subpanel (#section2) */
 	.reappro-pct-addon-btn {
-		background: floralwhite;
+	    background: floralwhite;
 	}
 </style>
 
@@ -53,8 +53,8 @@
 								<span class="badge badge-success section-col-badge m-0">Totals</span>
 							</div>
 							<div class="col-lg-12 text-center">
-								<label class="col-form-label reappro-col-subtitle-label" for="formGroupExampleInput">per
-									DC</label>
+								<label class="col-form-label reappro-col-subtitle-label"
+									for="formGroupExampleInput">per DC</label>
 							</div>
 						</div>
 						<div class="row">
@@ -93,9 +93,10 @@
 								<div class="row">
 									<div class="col-sm-8 offset-lg-2 pt-1">
 										<div class="input-group">
-											<input id="num1" type="text" class="form-control form-control-sm text-right"
-												autocomplete="off" autocorrect="off" spellcheck="false" value="45"
-												onchange="javascript:updateReappro(1)">
+											<input id="num1" type="text"
+												class="form-control form-control-sm text-right"
+												autocomplete="off" autocorrect="off" spellcheck="false"
+												value="45">
 											<span class="input-group-append">
 												<button class="btn btn-sm btn-default reappro-pct-addon-btn"
 													type="button">%</button>
@@ -106,9 +107,10 @@
 								<div class="row">
 									<div class="col-sm-8 offset-lg-2 pt-1">
 										<div class="input-group">
-											<input id="num5" type="text" class="form-control form-control-sm text-right"
-												autocomplete="off" autocorrect="off" spellcheck="false" value="30"
-												onchange="javascript:updateReappro(2)">
+											<input id="num5" type="text"
+												class="form-control form-control-sm text-right"
+												autocomplete="off" autocorrect="off" spellcheck="false"
+												value="30">
 											<span class="input-group-append">
 												<button class="btn btn-sm btn-default reappro-pct-addon-btn"
 													type="button">%</button>
@@ -119,9 +121,10 @@
 								<div class="row">
 									<div class="col-sm-8 offset-lg-2 pt-1">
 										<div class="input-group">
-											<input id="num9" type="text" class="form-control form-control-sm text-right"
-												autocomplete="off" autocorrect="off" spellcheck="false" value="35"
-												onchange="javascript:updateReappro(3)">
+											<input id="num9" type="text"
+												class="form-control form-control-sm text-right"
+												autocomplete="off" autocorrect="off" spellcheck="false"
+												value="35">
 											<span class="input-group-append">
 												<button class="btn btn-sm btn-default reappro-pct-addon-btn"
 													type="button">%</button>
@@ -144,9 +147,10 @@
 								<div class="row">
 									<div class="col-sm-8 offset-lg-2 pt-1">
 										<div class="input-group">
-											<input id="num2" type="text" class="form-control form-control-sm text-right"
-												autocomplete="off" autocorrect="off" spellcheck="false" value="35"
-												onchange="javascript:updateReappro(1)">
+											<input id="num2" type="text"
+												class="form-control form-control-sm text-right"
+												autocomplete="off" autocorrect="off" spellcheck="false"
+												value="35">
 											<span class="input-group-append">
 												<button class="btn btn-sm btn-default reappro-pct-addon-btn"
 													type="button">%</button>
@@ -157,9 +161,10 @@
 								<div class="row">
 									<div class="col-sm-8 offset-lg-2 pt-1">
 										<div class="input-group">
-											<input id="num6" type="text" class="form-control form-control-sm text-right"
-												autocomplete="off" autocorrect="off" spellcheck="false" value="45"
-												onchange="javascript:updateReappro(2)">
+											<input id="num6" type="text"
+												class="form-control form-control-sm text-right"
+												autocomplete="off" autocorrect="off" spellcheck="false"
+												value="45">
 											<span class="input-group-append">
 												<button class="btn btn-sm btn-default reappro-pct-addon-btn"
 													type="button">%</button>
@@ -171,9 +176,9 @@
 									<div class="col-sm-8 offset-lg-2 pt-1">
 										<div class="input-group">
 											<input id="num10" type="text"
-												class="form-control form-control-sm text-right" autocomplete="off"
-												autocorrect="off" spellcheck="false" value="15"
-												onchange="javascript:updateReappro(3)">
+												class="form-control form-control-sm text-right"
+												autocomplete="off" autocorrect="off" spellcheck="false"
+												value="15">
 											<span class="input-group-append">
 												<button class="btn btn-sm btn-default reappro-pct-addon-btn"
 													type="button">%</button>
@@ -196,9 +201,10 @@
 								<div class="row">
 									<div class="col-sm-8 offset-lg-2 pt-1">
 										<div class="input-group">
-											<input id="num3" type="text" class="form-control form-control-sm text-right"
-												autocomplete="off" autocorrect="off" spellcheck="false" value="15"
-												onchange="javascript:updateReappro(1)">
+											<input id="num3" type="text"
+												class="form-control form-control-sm text-right"
+												autocomplete="off" autocorrect="off" spellcheck="false"
+												value="15">
 											<span class="input-group-append">
 												<button class="btn btn-sm btn-default reappro-pct-addon-btn"
 													type="button">%</button>
@@ -209,9 +215,10 @@
 								<div class="row">
 									<div class="col-sm-8 offset-lg-2 pt-1">
 										<div class="input-group">
-											<input id="num7" type="text" class="form-control form-control-sm text-right"
-												autocomplete="off" autocorrect="off" spellcheck="false" value="15"
-												onchange="javascript:updateReappro(2)">
+											<input id="num7" type="text"
+												class="form-control form-control-sm text-right"
+												autocomplete="off" autocorrect="off" spellcheck="false"
+												value="15">
 											<span class="input-group-append">
 												<button class="btn btn-sm btn-default reappro-pct-addon-btn"
 													type="button">%</button>
@@ -223,9 +230,9 @@
 									<div class="col-sm-8 offset-lg-2 pt-1">
 										<div class="input-group">
 											<input id="num11" type="text"
-												class="form-control form-control-sm text-right" autocomplete="off"
-												autocorrect="off" spellcheck="false" value="35"
-												onchange="javascript:updateReappro(3)">
+												class="form-control form-control-sm text-right"
+												autocomplete="off" autocorrect="off" spellcheck="false"
+												value="35">
 											<span class="input-group-append">
 												<button class="btn btn-sm btn-default reappro-pct-addon-btn"
 													type="button">%</button>
@@ -248,9 +255,10 @@
 								<div class="row">
 									<div class="col-sm-8 offset-lg-2 pt-1">
 										<div class="input-group">
-											<input id="num4" type="text" class="form-control form-control-sm text-right"
-												autocomplete="off" autocorrect="off" spellcheck="false" value="5"
-												onchange="javascript:updateReappro(1)">
+											<input id="num4" type="text"
+												class="form-control form-control-sm text-right"
+												autocomplete="off" autocorrect="off" spellcheck="false"
+												value="5">
 											<span class="input-group-append">
 												<button class="btn btn-sm btn-default reappro-pct-addon-btn"
 													type="button">%</button>
@@ -261,9 +269,10 @@
 								<div class="row">
 									<div class="col-sm-8 offset-lg-2 pt-1">
 										<div class="input-group">
-											<input id="num8" type="text" class="form-control form-control-sm text-right"
-												autocomplete="off" autocorrect="off" spellcheck="false" value="10"
-												onchange="javascript:updateReappro(2)">
+											<input id="num8" type="text"
+												class="form-control form-control-sm text-right"
+												autocomplete="off" autocorrect="off" spellcheck="false"
+												value="10">
 											<span class="input-group-append">
 												<button class="btn btn-sm btn-default reappro-pct-addon-btn"
 													type="button">%</button>
@@ -275,9 +284,9 @@
 									<div class="col-sm-8 offset-lg-2 pt-1">
 										<div class="input-group">
 											<input id="num12" type="text"
-												class="form-control form-control-sm text-right" autocomplete="off"
-												autocorrect="off" spellcheck="false" value="15"
-												onchange="javascript:updateReappro(3)">
+												class="form-control form-control-sm text-right"
+												autocomplete="off" autocorrect="off" spellcheck="false"
+												value="15">
 											<span class="input-group-append">
 												<button class="btn btn-sm btn-default reappro-pct-addon-btn"
 													type="button">%</button>

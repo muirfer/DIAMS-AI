@@ -1,7 +1,3 @@
-<style>
-
-</style>
-
 <!-- Start - Subpanel - Excise duties -->
 <div id="section2" class="row mt-5">
 	<div class="col-lg-12">
@@ -15,15 +11,22 @@
 					<label class="col-sm-3 control-label control-label-sm text-sm-right pt-1">PLDA code:
 					</label>
 					<div class="col-sm-5">
-						<select class="form-control form-control-sm mb-0 text-center">
-							<option value=""></option>
-							<option value="L">S003</option>
-							<option value="CTL">S007</option>
-							<option value="G">S009</option>
-							<option value="KG">S024</option>
-							<option value="W200">S101</option>
-							<option value="W300" selected>S109</option>
-						</select>
+						<div class="input-group input-group-sm">
+							<span class="input-group-prepend">
+								<button class="btn btn-default i-link i-link-f" type="button" tabindex="-1"><i
+										class="fas fa-link" data-toggle="tooltip" data-placement="left"
+										title="Source: GDSN"></i></button>
+							</span>
+							<select class="form-control form-control-sm mb-0 text-center">
+								<option value=""></option>
+								<option value="L">S003</option>
+								<option value="CTL">S007</option>
+								<option value="G">S009</option>
+								<option value="KG">S024</option>
+								<option value="W200">S101</option>
+								<option value="W300" selected>S109</option>
+							</select>
+						</div>
 						<div class="row">
 							<div class="col-lg-12">
 								<label class="col-form-label col-form-label field-helper-desc pt-0">
@@ -41,42 +44,63 @@
 					<label class="col-sm-3 control-label control-label-sm text-sm-right pt-1">ED Type:
 					</label>
 					<div class="col-sm-5">
-						<select class="form-control form-control-sm mb-0">
-							<option value=""></option>
-							<option value="L">ZBF - Beers Alcohol free</option>
-							<option value="CTL">ZFV - Vegetables & fruit juice</option>
-							<option value="G" selected>ZSF - Alchohol free</option>
-							<option value="KG">ZWF - ine Alcohol free =< 1,2%</option>
-						</select>
+						<div class="input-group input-group-sm">
+							<span class="input-group-prepend">
+								<button class="btn btn-default i-link i-link-f" type="button" tabindex="-1"><i
+										class="fas fa-link" data-toggle="tooltip" data-placement="left"
+										title="Source: GDSN"></i></button>
+							</span>
+							<select class="form-control form-control-sm mb-0">
+								<option value=""></option>
+								<option value="L">ZBF - Beers Alcohol free</option>
+								<option value="CTL">ZFV - Vegetables & fruit juice</option>
+								<option value="G" selected>ZSF - Alchohol free</option>
+								<option value="KG">ZWF - ine Alcohol free =< 1,2%</option>
+							</select>
+						</div>
 					</div>
 				</div>
 				<div class="row">
 					<label class="col-sm-3 control-label control-label-sm text-sm-right pt-1">Excise tax
 						dependent category: </label>
 					<div class="col-sm-5">
-						<select class="form-control form-control-sm mb-0">
-							<option value=""></option>
-							<option value="L">130 - Alcohol freeÂ <= 1,2%</option>
-							<option value="CTL" selected>140 - Alcohol free fermented
-							</option>
-						</select>
+						<div class="input-group input-group-sm">
+							<span class="input-group-prepend">
+								<button class="btn btn-default i-link i-link-f" type="button" tabindex="-1"><i
+										class="fas fa-link" data-toggle="tooltip" data-placement="left"
+										title="Source: GDSN"></i></button>
+							</span>
+							<select class="form-control form-control-sm mb-0">
+								<option value=""></option>
+								<option value="L">130 - Alcohol freeÂ <= 1,2%</option>
+								<option value="CTL" selected>140 - Alcohol free fermented
+								</option>
+							</select>
+						</div>
 					</div>
 				</div>
 				<div class="row">
 					<label class="col-sm-3 control-label control-label-sm text-sm-right pt-1">EPC code:
 					</label>
 					<div class="col-sm-5">
-						<select class="form-control form-control-sm mb-0">
-							<option value=""></option>
-							<option value="L">B000 - Beer</option>
-							<option value="CTL">I000 - Intermediate product</option>
-							<option value="G">S200 - SPIRITUOUS BEVERAGES</option>
-							<option value="KG">S300 - ETHYL ALCOHOL</option>
-							<option value="W200">W200 - STILL WINE & STILL FERMENTED
-								BEVERAGES</option>
-							<option value="W300" selected>W300 - SPARKLING WINE &
-								SPARKLING FERMENTED BEV</option>
-						</select>
+						<div class="input-group input-group-sm">
+							<span class="input-group-prepend">
+								<button class="btn btn-default i-link i-link-f" type="button" tabindex="-1"><i
+										class="fas fa-link" data-toggle="tooltip" data-placement="left"
+										title="Source: GDSN"></i></button>
+							</span>
+							<select class="form-control form-control-sm mb-0">
+								<option value=""></option>
+								<option value="L">B000 - Beer</option>
+								<option value="CTL">I000 - Intermediate product</option>
+								<option value="G">S200 - SPIRITUOUS BEVERAGES</option>
+								<option value="KG">S300 - ETHYL ALCOHOL</option>
+								<option value="W200">W200 - STILL WINE & STILL FERMENTED
+									BEVERAGES</option>
+								<option value="W300" selected>W300 - SPARKLING WINE &
+									SPARKLING FERMENTED BEV</option>
+							</select>
+						</div>
 					</div>
 				</div>
 				<div class="row">
@@ -99,16 +123,30 @@
 					<label class="col-sm-3 control-label control-label-sm text-sm-right pt-1">Degree
 						alcohol %: </label>
 					<div class="col-sm-5">
-						<input type="text" name="degal" class="form-control form-control-sm text-center"
-							autocomplete="off" autocorrect="off" spellcheck="false" value="7,55">
+						<div class="input-group input-group-sm">
+							<span class="input-group-prepend">
+								<button class="btn btn-default i-link i-link-f" type="button" tabindex="-1"><i
+										class="fas fa-link" data-toggle="tooltip" data-placement="left"
+										title="Source: GDSN"></i></button>
+							</span>
+							<input type="text" name="degal" class="form-control form-control-sm text-center"
+								autocomplete="off" autocorrect="off" spellcheck="false" value="7,55">
+						</div>
 					</div>
 				</div>
 				<div class="row">
 					<label class="col-sm-3 control-label control-label-sm text-sm-right pt-1">Degree
 						plato (Beers): </label>
 					<div class="col-sm-5">
-						<input type="text" name="degal" class="form-control form-control-sm text-center"
-							autocomplete="off" autocorrect="off" spellcheck="false" value="13,28">
+						<div class="input-group input-group-sm">
+							<span class="input-group-prepend">
+								<button class="btn btn-default i-link i-link-f" type="button" tabindex="-1"><i
+										class="fas fa-link" data-toggle="tooltip" data-placement="left"
+										title="Source: GDSN"></i></button>
+							</span>
+							<input type="text" name="degal" class="form-control form-control-sm text-center"
+								autocomplete="off" autocorrect="off" spellcheck="false" value="13,28">
+						</div>
 					</div>
 				</div>
 			</div>

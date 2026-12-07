@@ -2,177 +2,171 @@
 
 <head>
 	<style>
-		/* ==========================================================================
-	1. GENERIC & LAYOUT STYLES (Common across all panels)
-	========================================================================== */
-
-		/* --------------------------------------------------------------------------
-	1.1 Viewport, Main Layout & Scrollbars
-	-------------------------------------------------------------------------- */
-
 		/* Target: Fixed layout root containers <html class="fixed"> and <body> to lock height to viewport */
 		html.fixed,
 		html.fixed body {
-			height: 100vh !important;
-			overflow-y: hidden !important;
+		    height: 100vh !important;
+		    overflow-y: hidden !important;
 		}
 
 		/* Target: Main page wrapper <div class="inner-wrapper"> inside fixed viewport layout */
 		html.fixed .inner-wrapper {
-			min-height: 100% !important;
-			height: 100vh !important;
-			box-sizing: border-box !important;
-			overflow: hidden !important;
+		    min-height: 100% !important;
+		    height: 100vh !important;
+		    box-sizing: border-box !important;
+		    overflow: hidden !important;
 		}
 
 		/* Target: Primary content container <section id="mainSection" class="content-body"> */
 		#mainSection {
-			height: calc(100vh - 110px) !important;
-			min-height: auto !important;
-			overflow: hidden !important;
-			padding: 0 !important;
-			background: #fff;
+		    height: calc(100vh - 110px) !important;
+		    min-height: auto !important;
+		    overflow: hidden !important;
+		    padding: 0 !important;
+		    background: #fff;
 		}
 
 		/* Target: Inner body wrapper <div class="body creation-details-body"> inside #mainSection */
 		#mainSection>.body,
 		#mainSection .body,
 		#mainSection .creation-details-body {
-			min-height: auto !important;
-			height: 100% !important;
+		    min-height: auto !important;
+		    height: 100% !important;
 		}
 
 		/* Target: Main layout row inside .creation-details-body to span full available viewport height */
-		.creation-details-body>.row {
-			height: 100%;
+		.creation-details-body > .row {
+		    height: 100%;
 		}
 
 		/* Target: Left sidebar column <div id="fullview-left-col"> as a full-height flex column */
 		#fullview-left-col {
-			display: flex;
-			flex-direction: column;
-			height: 100%;
-			max-height: 100%;
-			padding-bottom: 10px;
-			overflow: hidden !important;
+		    display: flex;
+		    flex-direction: column;
+		    height: 100%;
+		    max-height: 100%;
+		    padding-bottom: 10px;
+		    overflow: hidden !important;
 		}
 
 		/* Target: Top product summary card inside #fullview-left-col kept at its natural height */
-		#fullview-left-col>section.card {
-			flex: 0 0 auto;
+		#fullview-left-col > section.card {
+		    flex: 0 0 auto;
 		}
 
 		/* Target: Left sidebar accordion container <div id="accordion3"> filling remaining vertical space */
 		#fullview-left-col #accordion3 {
-			flex: 1 1 auto;
-			min-height: 0;
-			display: flex;
-			flex-direction: column;
-			overflow: hidden;
+		    flex: 1 1 auto;
+		    min-height: 0;
+		    display: flex;
+		    flex-direction: column;
+		    overflow: hidden;
 		}
 
 		/* Target: Visible accordion cards inside #accordion3; default cards stay at natural height and shrink only if needed */
-		#fullview-left-col #accordion3>.card:not([style*="display: none"]):not([style*="display:none"]) {
-			display: flex !important;
-			flex-direction: column;
-			flex: 0 1 auto;
-			min-height: 0;
+		#fullview-left-col #accordion3 > .card:not([style*="display: none"]):not([style*="display:none"]) {
+		    display: flex !important;
+		    flex-direction: column;
+		    flex: 0 1 auto;
+		    min-height: 0;
 		}
 
 		/* Target: Expanded Change Request (#pChange) and Business Errors (#pBer) cards fill all remaining vertical space */
-		#fullview-left-col #accordion3>#pChange:has(> #accChangeRequest.show),
-		#fullview-left-col #accordion3>#pBer:has(> #accBer.show) {
-			flex: 1 1 auto;
-			min-height: 0;
+		#fullview-left-col #accordion3 > #pChange:has(> #accChangeRequest.show),
+		#fullview-left-col #accordion3 > #pBer:has(> #accBer.show) {
+		    flex: 1 1 auto;
+		    min-height: 0;
 		}
 
 		/* Target: Accordion card headers inside #accordion3 kept fixed at natural height */
-		#fullview-left-col #accordion3>.card>.card-header {
-			flex: 0 0 auto;
+		#fullview-left-col #accordion3 > .card > .card-header {
+		    flex: 0 0 auto;
 		}
 
 		/* Target: Expanded accordion body containers inside #accordion3 as vertical flex containers */
-		#fullview-left-col #accordion3>.card>.collapse.show {
-			flex: 1 1 auto;
-			min-height: 0;
-			display: flex;
-			flex-direction: column;
+		#fullview-left-col #accordion3 > .card > .collapse.show {
+		    flex: 1 1 auto;
+		    min-height: 0;
+		    display: flex;
+		    flex-direction: column;
 		}
 
 		/* Target: Scrollable body for "More information" accordion panel <div id="accMainInfo"> when viewport is short */
-		#fullview-left-col #accMainInfo.show>.card-body {
-			flex: 1 1 auto;
-			min-height: 0;
-			overflow-y: auto;
-			overflow-x: hidden !important;
-			scrollbar-width: thin;
-			scrollbar-color: #adb5bd #f1f1f1;
+		#fullview-left-col #accMainInfo.show > .card-body {
+		    flex: 1 1 auto;
+		    min-height: 0;
+		    overflow-y: auto;
+		    overflow-x: hidden !important;
+		    scrollbar-width: thin;
+		    scrollbar-color: #adb5bd #f1f1f1;
 		}
 
 		/* Target: Visible change request summary (#pChangeMain), detail (#pChangeDet), and BER (#pBerMain) panels as vertical flex layouts */
 		#fullview-left-col #pChangeMain:not([style*="display: none"]):not([style*="display:none"]),
 		#fullview-left-col #pChangeDet:not([style*="display: none"]):not([style*="display:none"]),
 		#fullview-left-col #pBerMain:not([style*="display: none"]):not([style*="display:none"]) {
-			display: flex !important;
-			flex-direction: column;
-			flex: 1 1 auto;
-			min-height: 0;
+		    display: flex !important;
+		    flex-direction: column;
+		    flex: 1 1 auto;
+		    min-height: 0;
 		}
 
 		/* Target: Fixed-height sections (Old value, divider, Comments, footer actions) inside #pChangeMain and #pChangeDet */
-		#fullview-left-col #pChangeMain>.card-footer,
-		#fullview-left-col #pChangeDet>.row,
-		#fullview-left-col #pChangeDet>hr {
-			flex: 0 0 auto;
+		#fullview-left-col #pChangeMain > .card-footer,
+		#fullview-left-col #pChangeDet > .row,
+		#fullview-left-col #pChangeDet > hr {
+		    flex: 0 0 auto;
 		}
 
 		/* Target: Ensure horizontal divider keeps full width inside flex column #pChangeDet */
-		#fullview-left-col #pChangeDet>hr {
-			width: 95%;
+		#fullview-left-col #pChangeDet > hr {
+		    width: 95%;
 		}
 
 		/* Target: Main tabs container <div class="tabs"> inside .is-creation-view */
 		.is-creation-view .tabs {
-			margin-bottom: 0 !important;
+		    margin-bottom: 0 !important;
 		}
 
 		/* Target: Tab panes wrapper <div class="tab-content"> inside .is-creation-view */
 		.is-creation-view .tab-content {
-			padding-bottom: 0 !important;
+		    padding-bottom: 0 !important;
 		}
 
 		/* Target: Responsive font sizing for summary subtitle text <p class="text-3 ..."> inside #fullview-left-col */
 		.is-creation-view #fullview-left-col .text-3 {
-			font-size: small !important;
-		}
-
-		/* Target: Info modal trigger link <a> inside <div class="... info-link"> in accordion header */
-		.info-link a {
-			margin-top: -15px;
-		}
-
-		/* Target: Info icon <i> inside .info-link */
-		.info-link a i {
-			font-size: larger;
+		    font-size: small !important;
 		}
 
 		/* Target: Left column accordion section header title <a class="accordion-toggle accordion-header-title"> / .acc-title */
 		.accordion-header-title,
 		.acc-title {
-			font-size: small !important;
+		    font-size: small !important;
 		}
 
-		/* Target: <div class="... second-level-nav"> breadcrumb container below the main navigation tabs */
-		.second-level-nav {
-			font-size: x-small;
+		/* Target: Info modal trigger link <a> inside <div class="... info-link"> in accordion header */
+		.info-link a {
+		    margin-top: -15px;
 		}
 
-		div#pBerMain>.beautify-scroll {
-			flex: 1 1 0 !important;
-			height: auto !important;
-			min-height: 0 !important;
-			max-height: none !important;
-			width: 100%;
+		/* Target: Info icon <i> inside .info-link */
+		.info-link a i {
+		    font-size: larger;
+		}
+
+		/* Target: Dynamically sized scrollable containers inside Update requests (#pChangeMain) and BER (#pBerMain) */
+		div#pChangeMain > .beautify-scroll,
+		div#pBerMain > .beautify-scroll {
+		    flex: 1 1 0 !important;
+		    height: auto !important;
+		    min-height: 0 !important;
+		    max-height: none !important;
+		    width: 100%;
+		}
+
+		/* Target: Second-level section breadcrumb navigation bar <div class="... sln"> */
+		.sln {
+		    font-size: x-small;
 		}
 	</style>
 </head>
@@ -199,7 +193,7 @@
 					<header class="page-header">
 						<!--
 							---------------------------------------------------------------------
-							--------------------------------------------------------------------- 
+							---------------------------------------------------------------------
 							Insert content from 1_top_toolbar_buttons.html
 							---------------------------------------------------------------------
 							---------------------------------------------------------------------
@@ -213,12 +207,12 @@
 						<!-- start: Left panel (information, update request log and activity, ber / gdsn panels) -->
 						<div id="fullview-left-col" class="col-lg-3 pr-0">
 							<!--
-									---------------------------------------------------------------------
-									--------------------------------------------------------------------- 
-									Insert content from 1_left_section_1_top_main_information.html
-									---------------------------------------------------------------------
-									---------------------------------------------------------------------
-								-->
+								---------------------------------------------------------------------
+								---------------------------------------------------------------------
+								Insert content from 1_left_section_1_top_main_information.html
+								---------------------------------------------------------------------
+								---------------------------------------------------------------------
+							-->
 
 							<div class="accordion accordion-sm" id="accordion3">
 								<!-- Start - Accordion element for More information -->
@@ -233,12 +227,12 @@
 									</div>
 									<div id="accMainInfo" class="collapse show" data-parent="#accordion3">
 										<!--
-												---------------------------------------------------------------------
-												--------------------------------------------------------------------- 
-												Insert content from 1_left_section_2_accordion_1_more_information.html
-												---------------------------------------------------------------------
-												---------------------------------------------------------------------
-											-->
+											---------------------------------------------------------------------
+											---------------------------------------------------------------------
+											Insert content from 1_left_section_2_accordion_1_more_information.html
+											---------------------------------------------------------------------
+											---------------------------------------------------------------------
+										-->
 									</div>
 								</div>
 								<!-- End - Accordion element for More information -->
@@ -252,7 +246,7 @@
 
 												<!-- Badge visible in both creation and update flow when panel with id pChangeDet (Detail screen) is visible
 													It identifies the current action for selected row (UR - Update request, U - Update)   -->
-												<span id="actionBadge" class="badge badge-info" data-toggle="tooltip"
+												<span id="actionBadge" class="badge badge-warning" data-toggle="tooltip"
 													data-placement="left" title="Update request"
 													style="float:right;">UR</span>
 
@@ -261,39 +255,39 @@
 										</h4>
 										<div class="card-actions info-link">
 											<!-- Button visible in both creation and update flow when panel with id pChangeMain (Summary screen) is visible
-													It opens popup with information to the user and submit history log (only in the full view).
-													Implementation of each popup found in the relevant files and identified with modal_update_detail   -->
+												It opens popup with information to the user and submit history log (only in the full view).
+												Implementation of each popup found in the relevant files and identified with modal_update_details -->
 											<a href="#modal_update_details" class="modal-with-zoom-anim ws-normal">
 												<i class="fas fa-info"></i></a>
 										</div>
 									</div>
 									<!-- Start - Two panels for the update requests log, history and action. Only one is visible at a specific time.
-											Summary (pChangeMain)
-											Details (pChangeDet)
-										-->
+										Summary (pChangeMain)
+										Details (pChangeDet)
+									-->
 									<div id="accChangeRequest" class="collapse" data-parent="#accordion3">
 										<div id="pChangeMain" class="card-body pt-0 pb-0 pr-1 pl-1"
 											style="background: ghostwhite;">
 											<!--
-													---------------------------------------------------------------------
-													--------------------------------------------------------------------- 
-													Insert content from 1_left_section_2_accordion_2_updates_section_1_summary.html
-													---------------------------------------------------------------------
-													---------------------------------------------------------------------
-												-->
+												---------------------------------------------------------------------
+												---------------------------------------------------------------------
+												Insert content from 1_left_section_2_accordion_2_updates_section_1_summary.html
+												---------------------------------------------------------------------
+												---------------------------------------------------------------------
+											-->
 										</div>
 										<div id="pChangeDet" class="card-body pt-1"
 											style="display: none;background: ghostwhite;">
 											<!--
-													---------------------------------------------------------------------
-													--------------------------------------------------------------------- 
-													Insert content from 1_left_section_2_accordion_2_updates_section_2_details.html
-													---------------------------------------------------------------------
-													---------------------------------------------------------------------
-												-->
+												---------------------------------------------------------------------
+												---------------------------------------------------------------------
+												Insert content from 1_left_section_2_accordion_2_updates_section_2_details.html
+												---------------------------------------------------------------------
+												---------------------------------------------------------------------
+											-->
 										</div>
 									</div>
-									<!-- Start - Two panels for the update requests log, history and action. -->
+									<!-- End - Two panels for the update requests log, history and action. -->
 
 								</div>
 								<!-- End - Accordion element for update requests and log  -->
@@ -311,18 +305,18 @@
 									<div class="collapse" data-parent="#accordion3">
 										<div class="card-body pt-0 pb-0 pr-1 pl-1" style="background: ghostwhite;">
 											<!--
-													---------------------------------------------------------------------
-													--------------------------------------------------------------------- 
-													Insert content from 1_left_section_2_accordion_3_gdsn.html (creation only)
-													---------------------------------------------------------------------
-													---------------------------------------------------------------------
-												-->
+												---------------------------------------------------------------------
+												---------------------------------------------------------------------
+												Insert content from 1_left_section_2_accordion_3_gdsn_errors.html (creation only)
+												---------------------------------------------------------------------
+												---------------------------------------------------------------------
+											-->
 										</div>
 									</div>
 								</div>
 								<!-- End - Accordion element for GDSN errors -->
 								<!-- Start - Accordion element for Business errors (status BER) -->
-								<div class="card card-default">
+								<div id="pBer" class="card card-default">
 									<div class="card-header">
 										<h4 class="card-title m-0">
 											<a id="titleDetBer" class="accordion-toggle accordion-header-title"
@@ -331,8 +325,8 @@
 												Business errors
 											</a>
 										</h4>
-										<div class="card-actions accordion-info-link">
-											<!-- Implementation of the popup found in the relevant files and identified with modal_update_details_ber   -->
+										<div class="card-actions info-link">
+											<!-- Implementation of the popup found in the relevant files and identified with modal_update_details_ber -->
 											<a href="#modal_update_details_ber" class="modal-with-zoom-anim ws-normal">
 												<i class="fas fa-info"></i></a>
 										</div>
@@ -342,8 +336,8 @@
 											style="background: ghostwhite;">
 											<!--
 												---------------------------------------------------------------------
-												--------------------------------------------------------------------- 
-												Insert content from 1_left_section_2_accordion_4_ber_status.html  (beru for update)
+												---------------------------------------------------------------------
+												Insert content from 1_left_section_2_accordion_4_ber_status.html (1_left_section_2_accordion_3_ber_status.html for update)
 												---------------------------------------------------------------------
 												---------------------------------------------------------------------
 											-->
@@ -359,28 +353,28 @@
 						<!-- start: Right panel (Intro week values, form) -->
 						<div id="fullview-right-col" class="col-lg-9 pl-0">
 							<!--
-									---------------------------------------------------------------------
-									--------------------------------------------------------------------- 
-									Insert content from 1_right_section_1_reactivation_details.html  
-									---------------------------------------------------------------------
-									---------------------------------------------------------------------
-								-->
+								---------------------------------------------------------------------
+								---------------------------------------------------------------------
+								Insert content from 1_right_section_1_reactivation_details.html
+								---------------------------------------------------------------------
+								---------------------------------------------------------------------
+							-->
 
 							<!-- start: First and second navigation levels -->
 							<div class="tabs tabs-primary">
 								<ul class="nav nav-tabs nav-justified">
 									<!--
-											---------------------------------------------------------------------
-											--------------------------------------------------------------------- 
-											Insert content from 1_right_section_2_first_navigation_level.html  
-											---------------------------------------------------------------------
-											---------------------------------------------------------------------
-										-->
+										---------------------------------------------------------------------
+										---------------------------------------------------------------------
+										Insert content from 1_right_section_2_first_navigation_level.html
+										---------------------------------------------------------------------
+										---------------------------------------------------------------------
+									-->
 								</ul>
 								<div class="tab-content pt-0">
-									<!-- End - Second navigation level (breadcrumber element) -->
+									<!-- Start - Second navigation level (breadcrumb element) -->
 									<div class="row">
-										<div class="col-lg-12 p-0 m-0 second-level-nav">
+										<div class="col-lg-12 p-0 m-0 sln">
 											<nav aria-label="breadcrumb">
 												<ol class="breadcrumb pt-0 pb-0">
 													<li class="breadcrumb-item"><a id="n1" class="scrollToSectionLink"
@@ -397,20 +391,20 @@
 											</nav>
 										</div>
 									</div>
-									<!-- End - Second navigation level (breadcrumber element) -->
+									<!-- End - Second navigation level (breadcrumb element) -->
 
 									<!--
-											---------------------------------------------------------------------
-											--------------------------------------------------------------------- 
-											Insert content from 1_right_section_3_panels.html  
-											---------------------------------------------------------------------
-											---------------------------------------------------------------------
-										-->
+										---------------------------------------------------------------------
+										---------------------------------------------------------------------
+										Insert content from 1_right_section_3_panels.html
+										---------------------------------------------------------------------
+										---------------------------------------------------------------------
+									-->
 								</div>
 							</div>
 							<!-- end: First and second navigation levels -->
 						</div>
-						<!-- start: Right panel (Intro week values, form) -->
+						<!-- end: Right panel (Intro week values, form) -->
 					</div>
 					<!-- end: Whole content area -->
 				</section>

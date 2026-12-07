@@ -1,60 +1,60 @@
 <style>
 	/* Target: Column 1 <td class="desc-table-lang ..."> language cell in #datatable-desc */
 	.desc-table-lang {
-		text-align: right;
-		width: 1px;
-		background-color: lightyellow;
-		vertical-align: middle;
-		font-weight: bold;
-		font-size: smaller;
+	    text-align: right;
+	    width: 1px;
+	    background-color: lightyellow;
+	    vertical-align: middle;
+	    font-weight: bold;
+	    font-size: smaller;
 	}
 
-	/* Target: Column 1 <td class="... desc-table-lang-english"> for "English" rows */
+	/* Target: Column 1 <td class="... desc-table-lang-english"> for "English" rows in #datatable-desc */
 	.desc-table-lang-english {
-		background-color: lightyellow;
+	    background-color: lightyellow;
 	}
 
-	/* Target: Column 1 <td class="... desc-table-lang-french"> for "French" rows */
+	/* Target: Column 1 <td class="... desc-table-lang-french"> for "French" rows in #datatable-desc */
 	.desc-table-lang-french {
-		background-color: linen;
+	    background-color: linen;
 	}
 
-	/* Target: Column 1 <td class="... desc-table-lang-dutch"> for "Dutch" rows */
+	/* Target: Column 1 <td class="... desc-table-lang-dutch"> for "Dutch" rows in #datatable-desc */
 	.desc-table-lang-dutch {
-		background-color: aliceblue;
+	    background-color: aliceblue;
 	}
 
-	/* Target: Column 1 <td class="... desc-table-lang-german"> for "German" rows */
+	/* Target: Column 1 <td class="... desc-table-lang-german"> for "German" rows in #datatable-desc */
 	.desc-table-lang-german {
-		background-color: ghostwhite;
+	    background-color: ghostwhite;
 	}
 
-	/* Target: Column 1 <td class="... desc-table-lang-bilingual"> for "Z2 - Bilingual NL-FR" rows */
+	/* Target: Column 1 <td class="... desc-table-lang-bilingual"> for "Z2 - Bilingual NL-FR" rows in #datatable-desc */
 	.desc-table-lang-bilingual {
-		background-color: honeydew;
+	    background-color: honeydew;
 	}
 
 	/* Target: Column 2 <td class="desc-table-type"> description type cell ("Short", "Shelf", "Ticket", "E-commerce") in #datatable-desc */
 	.desc-table-type {
-		width: 1px;
-		vertical-align: middle;
-		color: darkgreen;
-		font-size: smaller;
+	    width: 1px;
+	    vertical-align: middle;
+	    color: darkgreen;
+	    font-size: smaller;
 	}
 
 	/* Target: Column 3 <td class="desc-table-uom"> unit of measure cell ("EA", "IP", "CV") in #datatable-desc */
 	.desc-table-uom {
-		text-align: center;
-		width: 1px;
-		vertical-align: middle;
-		font-weight: bold;
-		color: darkgrey;
+	    text-align: center;
+	    width: 1px;
+	    vertical-align: middle;
+	    font-weight: bold;
+	    color: darkgrey;
 	}
 
 	/* Target: Column 4 <td class="input-ai-wrapper"> description input cell container in #datatable-desc */
 	.input-ai-wrapper {
-		position: relative;
-		vertical-align: middle;
+	    position: relative;
+	    vertical-align: middle;
 	}
 </style>
 
@@ -64,9 +64,10 @@
 		<section class="card card-transparent mb-4">
 			<header class="card-header">
 				<h2 class="card-title">Descriptions</h2>
+				<p class="card-subtitle"></p>
 			</header>
 			<div class="card-body">
-				<div class="row new-desc">
+				<div class="row">
 					<div class="col-lg-10 offset-lg-1">
 						<table id="datatable-desc" class="table table-responsive-md table-sm mb-0 table-hover">
 							<thead>
@@ -74,8 +75,20 @@
 									<th class="text-right" style="width: 20%;">Language</th>
 									<th style="width: 20%;">Description</th>
 									<th class="text-center" style="width: 8%;">UoM</th>
-									<th style="width: 45%;"></th>
-									<th style="width: 7%;"></th>
+									<th style="width: 45%;">
+										<!-- <button id="btn-ai-generate" class="btn btn-xs btn-tertiary"
+											style="float:right;">
+											<i class="fas fa-magic mr-1"></i> Generate
+											Descriptions
+										</button> -->
+									</th>
+									<th style="width: 7%;">
+										<!-- <a class="btn btn-xs modal-basic btn btn-transparent"
+											href="#modalInfoGenAI" data-toggle="tooltip" data-placement="bottom"
+											title="DIAMS AI. Click here for more details and useful information to take advantage of the smart features.">
+											<i class="fas fa-info mr-2"></i>
+										</a> -->
+									</th>
 								</tr>
 							</thead>
 							<tbody>
@@ -88,8 +101,9 @@
 									</td>
 									<td class="input-ai-wrapper">
 										<input type="text" name="pshdesc"
-											class="form-control form-control-sm ai-subscribable" autocomplete="off"
-											autocorrect="off" spellcheck="false" data-plugin-maxlength maxlength="25"
+											class="form-control form-control-sm ai-subscribable"
+											autocomplete="off" autocorrect="off" spellcheck="false"
+											data-plugin-maxlength maxlength="25"
 											value="Rice Krispies Bag Pack 4x">
 									</td>
 									<td class="ai-col text-center">
@@ -105,7 +119,8 @@
 									<td class="input-ai-wrapper">
 										<input type="text" class="form-control form-control-sm ai-subscribable"
 											autocomplete="off" autocorrect="off" spellcheck="false"
-											data-plugin-maxlength maxlength="30" value="Rice Krispies Bag Pack 4x400g">
+											data-plugin-maxlength maxlength="30"
+											value="Rice Krispies Bag Pack 4x400g">
 									</td>
 									<td class="ai-col text-center">
 									</td>
@@ -120,7 +135,8 @@
 									<td class="input-ai-wrapper">
 										<input type="text" class="form-control form-control-sm ai-subscribable"
 											autocomplete="off" autocorrect="off" spellcheck="false"
-											data-plugin-maxlength maxlength="30" value="Rice Krispies Bag Pack 4x400g">
+											data-plugin-maxlength maxlength="30"
+											value="Rice Krispies Bag Pack 4x400g">
 									</td>
 									<td class="ai-col text-center">
 									</td>
@@ -135,7 +151,8 @@
 									<td class="input-ai-wrapper">
 										<input type="text" class="form-control form-control-sm ai-subscribable"
 											autocomplete="off" autocorrect="off" spellcheck="false"
-											data-plugin-maxlength maxlength="30" value="Rice Krispies Bag Pack 4x400g">
+											data-plugin-maxlength maxlength="30"
+											value="Rice Krispies Bag Pack 4x400g">
 									</td>
 									<td class="ai-col text-center">
 									</td>
@@ -239,8 +256,9 @@
 									</td>
 									<td class="input-ai-wrapper">
 										<input type="text" name="pshdesc"
-											class="form-control form-control-sm ai-subscribable" autocomplete="off"
-											autocorrect="off" spellcheck="false" data-plugin-maxlength maxlength="25"
+											class="form-control form-control-sm ai-subscribable"
+											autocomplete="off" autocorrect="off" spellcheck="false"
+											data-plugin-maxlength maxlength="25"
 											value="Paquet de sachets de Rice Krispies 4x">
 									</td>
 									<td class="ai-col text-center">
@@ -256,7 +274,8 @@
 									<td class="input-ai-wrapper">
 										<input type="text" class="form-control form-control-sm ai-subscribable"
 											autocomplete="off" autocorrect="off" spellcheck="false"
-											data-plugin-maxlength maxlength="30" value="Rice Krispies en sachet 4x400g">
+											data-plugin-maxlength maxlength="30"
+											value="Rice Krispies en sachet 4x400g">
 									</td>
 									<td class="ai-col text-center">
 									</td>
@@ -271,7 +290,8 @@
 									<td class="input-ai-wrapper">
 										<input type="text" class="form-control form-control-sm ai-subscribable"
 											autocomplete="off" autocorrect="off" spellcheck="false"
-											data-plugin-maxlength maxlength="30" value="Rice Krispies en sachet 4x400g">
+											data-plugin-maxlength maxlength="30"
+											value="Rice Krispies en sachet 4x400g">
 									</td>
 									<td class="ai-col text-center">
 									</td>
@@ -286,7 +306,8 @@
 									<td class="input-ai-wrapper">
 										<input type="text" class="form-control form-control-sm ai-subscribable"
 											autocomplete="off" autocorrect="off" spellcheck="false"
-											data-plugin-maxlength maxlength="30" value="Rice Krispies en sachet 4x400g">
+											data-plugin-maxlength maxlength="30"
+											value="Rice Krispies en sachet 4x400g">
 									</td>
 									<td class="ai-col text-center">
 									</td>
@@ -301,7 +322,8 @@
 									<td class="input-ai-wrapper">
 										<input type="text" class="form-control form-control-sm ai-subscribable"
 											autocomplete="off" autocorrect="off" spellcheck="false"
-											data-plugin-maxlength maxlength="18" value="Rice Krispies en sachet">
+											data-plugin-maxlength maxlength="18"
+											value="Rice Krispies en sachet">
 									</td>
 									<td class="ai-col text-center">
 									</td>
@@ -316,7 +338,8 @@
 									<td class="input-ai-wrapper">
 										<input type="text" class="form-control form-control-sm ai-subscribable"
 											autocomplete="off" autocorrect="off" spellcheck="false"
-											data-plugin-maxlength maxlength="18" value="Rice Krispies en sachet">
+											data-plugin-maxlength maxlength="18"
+											value="Rice Krispies en sachet">
 									</td>
 									<td class="ai-col text-center">
 									</td>
@@ -331,7 +354,8 @@
 									<td class="input-ai-wrapper">
 										<input type="text" class="form-control form-control-sm ai-subscribable"
 											autocomplete="off" autocorrect="off" spellcheck="false"
-											data-plugin-maxlength maxlength="18" value="Rice Krispies en sachet">
+											data-plugin-maxlength maxlength="18"
+											value="Rice Krispies en sachet">
 									</td>
 									<td class="ai-col text-center">
 									</td>
@@ -346,7 +370,8 @@
 									<td class="input-ai-wrapper">
 										<input type="text" class="form-control form-control-sm ai-subscribable"
 											autocomplete="off" autocorrect="off" spellcheck="false"
-											data-plugin-maxlength maxlength="18" value="Rice Krispies en sachet">
+											data-plugin-maxlength maxlength="18"
+											value="Rice Krispies en sachet">
 									</td>
 									<td class="ai-col text-center">
 									</td>
@@ -361,7 +386,8 @@
 									<td class="input-ai-wrapper">
 										<input type="text" class="form-control form-control-sm ai-subscribable"
 											autocomplete="off" autocorrect="off" spellcheck="false"
-											data-plugin-maxlength maxlength="18" value="Rice Krispies en sachet">
+											data-plugin-maxlength maxlength="18"
+											value="Rice Krispies en sachet">
 									</td>
 									<td class="ai-col text-center">
 									</td>
@@ -376,7 +402,8 @@
 									<td class="input-ai-wrapper">
 										<input type="text" class="form-control form-control-sm ai-subscribable"
 											autocomplete="off" autocorrect="off" spellcheck="false"
-											data-plugin-maxlength maxlength="18" value="Rice Krispies en sachet">
+											data-plugin-maxlength maxlength="18"
+											value="Rice Krispies en sachet">
 									</td>
 									<td class="ai-col text-center">
 									</td>
@@ -390,8 +417,9 @@
 									</td>
 									<td class="input-ai-wrapper">
 										<input type="text" name="pshdesc"
-											class="form-control form-control-sm ai-subscribable" autocomplete="off"
-											autocorrect="off" spellcheck="false" data-plugin-maxlength maxlength="25"
+											class="form-control form-control-sm ai-subscribable"
+											autocomplete="off" autocorrect="off" spellcheck="false"
+											data-plugin-maxlength maxlength="25"
 											value="Rijstkrispies Zakpakket 4x">
 									</td>
 									<td class="ai-col text-center">
@@ -407,7 +435,8 @@
 									<td class="input-ai-wrapper">
 										<input type="text" class="form-control form-control-sm ai-subscribable"
 											autocomplete="off" autocorrect="off" spellcheck="false"
-											data-plugin-maxlength maxlength="30" value="Zakje Rijstkrispies 4x400">
+											data-plugin-maxlength maxlength="30"
+											value="Zakje Rijstkrispies 4x400">
 									</td>
 									<td class="ai-col text-center">
 									</td>
@@ -422,7 +451,8 @@
 									<td class="input-ai-wrapper">
 										<input type="text" class="form-control form-control-sm ai-subscribable"
 											autocomplete="off" autocorrect="off" spellcheck="false"
-											data-plugin-maxlength maxlength="30" value="Zakje Rijstkrispies 4x400">
+											data-plugin-maxlength maxlength="30"
+											value="Zakje Rijstkrispies 4x400">
 									</td>
 									<td class="ai-col text-center">
 									</td>
@@ -437,7 +467,8 @@
 									<td class="input-ai-wrapper">
 										<input type="text" class="form-control form-control-sm ai-subscribable"
 											autocomplete="off" autocorrect="off" spellcheck="false"
-											data-plugin-maxlength maxlength="30" value="Zakje Rijstkrispies 4x400">
+											data-plugin-maxlength maxlength="30"
+											value="Zakje Rijstkrispies 4x400">
 									</td>
 									<td class="ai-col text-center">
 									</td>
@@ -541,8 +572,9 @@
 									</td>
 									<td class="input-ai-wrapper">
 										<input type="text" name="pshdesc"
-											class="form-control form-control-sm ai-subscribable" autocomplete="off"
-											autocorrect="off" spellcheck="false" data-plugin-maxlength maxlength="25"
+											class="form-control form-control-sm ai-subscribable"
+											autocomplete="off" autocorrect="off" spellcheck="false"
+											data-plugin-maxlength maxlength="25"
 											value="Rice Krispies Beutelpackung 4x400g">
 									</td>
 									<td class="ai-col text-center">
@@ -558,7 +590,8 @@
 									<td class="input-ai-wrapper">
 										<input type="text" class="form-control form-control-sm ai-subscribable"
 											autocomplete="off" autocorrect="off" spellcheck="false"
-											data-plugin-maxlength maxlength="30" value="Rice Krispies Beutelp. 4x400g">
+											data-plugin-maxlength maxlength="30"
+											value="Rice Krispies Beutelp. 4x400g">
 									</td>
 									<td class="ai-col text-center">
 									</td>
@@ -573,7 +606,8 @@
 									<td class="input-ai-wrapper">
 										<input type="text" class="form-control form-control-sm ai-subscribable"
 											autocomplete="off" autocorrect="off" spellcheck="false"
-											data-plugin-maxlength maxlength="30" value="Rice Krispies Beutelp. 4x400g">
+											data-plugin-maxlength maxlength="30"
+											value="Rice Krispies Beutelp. 4x400g">
 									</td>
 									<td class="ai-col text-center">
 									</td>
@@ -588,7 +622,8 @@
 									<td class="input-ai-wrapper">
 										<input type="text" class="form-control form-control-sm ai-subscribable"
 											autocomplete="off" autocorrect="off" spellcheck="false"
-											data-plugin-maxlength maxlength="30" value="Rice Krispies Beutelp. 4x400g">
+											data-plugin-maxlength maxlength="30"
+											value="Rice Krispies Beutelp. 4x400g">
 									</td>
 									<td class="ai-col text-center">
 									</td>
@@ -603,7 +638,8 @@
 									<td class="input-ai-wrapper">
 										<input type="text" class="form-control form-control-sm ai-subscribable"
 											autocomplete="off" autocorrect="off" spellcheck="false"
-											data-plugin-maxlength maxlength="18" value="Rice Krispies Beutelpackung">
+											data-plugin-maxlength maxlength="18"
+											value="Rice Krispies Beutelpackung">
 									</td>
 									<td class="ai-col text-center">
 									</td>
@@ -618,7 +654,8 @@
 									<td class="input-ai-wrapper">
 										<input type="text" class="form-control form-control-sm ai-subscribable"
 											autocomplete="off" autocorrect="off" spellcheck="false"
-											data-plugin-maxlength maxlength="18" value="Rice Krispies Beutelpackung">
+											data-plugin-maxlength maxlength="18"
+											value="Rice Krispies Beutelpackung">
 									</td>
 									<td class="ai-col text-center">
 									</td>
@@ -633,7 +670,8 @@
 									<td class="input-ai-wrapper">
 										<input type="text" class="form-control form-control-sm ai-subscribable"
 											autocomplete="off" autocorrect="off" spellcheck="false"
-											data-plugin-maxlength maxlength="18" value="Rice Krispies Beutelpackung">
+											data-plugin-maxlength maxlength="18"
+											value="Rice Krispies Beutelpackung">
 									</td>
 									<td class="ai-col text-center">
 									</td>
@@ -648,7 +686,8 @@
 									<td class="input-ai-wrapper">
 										<input type="text" class="form-control form-control-sm ai-subscribable"
 											autocomplete="off" autocorrect="off" spellcheck="false"
-											data-plugin-maxlength maxlength="18" value="Rice Krispies Beutelpackung">
+											data-plugin-maxlength maxlength="18"
+											value="Rice Krispies Beutelpackung">
 									</td>
 									<td class="ai-col text-center">
 									</td>
@@ -663,7 +702,8 @@
 									<td class="input-ai-wrapper">
 										<input type="text" class="form-control form-control-sm ai-subscribable"
 											autocomplete="off" autocorrect="off" spellcheck="false"
-											data-plugin-maxlength maxlength="18" value="Rice Krispies Beutelpackung">
+											data-plugin-maxlength maxlength="18"
+											value="Rice Krispies Beutelpackung">
 									</td>
 									<td class="ai-col text-center">
 									</td>
@@ -678,7 +718,8 @@
 									<td class="input-ai-wrapper">
 										<input type="text" class="form-control form-control-sm ai-subscribable"
 											autocomplete="off" autocorrect="off" spellcheck="false"
-											data-plugin-maxlength maxlength="18" value="Rice Krispies Beutelpackung">
+											data-plugin-maxlength maxlength="18"
+											value="Rice Krispies Beutelpackung">
 									</td>
 									<td class="ai-col text-center">
 									</td>
@@ -692,8 +733,9 @@
 									</td>
 									<td class="input-ai-wrapper">
 										<input type="text" name="pshdesc"
-											class="form-control form-control-sm ai-subscribable" autocomplete="off"
-											autocorrect="off" spellcheck="false" data-plugin-maxlength maxlength="25"
+											class="form-control form-control-sm ai-subscribable"
+											autocomplete="off" autocorrect="off" spellcheck="false"
+											data-plugin-maxlength maxlength="25"
 											value="Paquet de sachets de Rice Krispies 4x">
 									</td>
 									<td class="ai-col text-center">
@@ -709,7 +751,8 @@
 									<td class="input-ai-wrapper">
 										<input type="text" class="form-control form-control-sm ai-subscribable"
 											autocomplete="off" autocorrect="off" spellcheck="false"
-											data-plugin-maxlength maxlength="30" value="Rice Krispies en sachet 4x400g">
+											data-plugin-maxlength maxlength="30"
+											value="Rice Krispies en sachet 4x400g">
 									</td>
 									<td class="ai-col text-center">
 									</td>
@@ -724,7 +767,8 @@
 									<td class="input-ai-wrapper">
 										<input type="text" class="form-control form-control-sm ai-subscribable"
 											autocomplete="off" autocorrect="off" spellcheck="false"
-											data-plugin-maxlength maxlength="30" value="Rice Krispies en sachet 4x400g">
+											data-plugin-maxlength maxlength="30"
+											value="Rice Krispies en sachet 4x400g">
 									</td>
 									<td class="ai-col text-center">
 									</td>
@@ -739,7 +783,8 @@
 									<td class="input-ai-wrapper">
 										<input type="text" class="form-control form-control-sm ai-subscribable"
 											autocomplete="off" autocorrect="off" spellcheck="false"
-											data-plugin-maxlength maxlength="30" value="Rice Krispies en sachet 4x400g">
+											data-plugin-maxlength maxlength="30"
+											value="Rice Krispies en sachet 4x400g">
 									</td>
 									<td class="ai-col text-center">
 									</td>
@@ -754,7 +799,8 @@
 									<td class="input-ai-wrapper">
 										<input type="text" class="form-control form-control-sm ai-subscribable"
 											autocomplete="off" autocorrect="off" spellcheck="false"
-											data-plugin-maxlength maxlength="18" value="Rice Krispies en sachet">
+											data-plugin-maxlength maxlength="18"
+											value="Rice Krispies en sachet">
 									</td>
 									<td class="ai-col text-center">
 									</td>
@@ -769,7 +815,8 @@
 									<td class="input-ai-wrapper">
 										<input type="text" class="form-control form-control-sm ai-subscribable"
 											autocomplete="off" autocorrect="off" spellcheck="false"
-											data-plugin-maxlength maxlength="18" value="Rice Krispies en sachet">
+											data-plugin-maxlength maxlength="18"
+											value="Rice Krispies en sachet">
 									</td>
 									<td class="ai-col text-center">
 									</td>
@@ -784,7 +831,8 @@
 									<td class="input-ai-wrapper">
 										<input type="text" class="form-control form-control-sm ai-subscribable"
 											autocomplete="off" autocorrect="off" spellcheck="false"
-											data-plugin-maxlength maxlength="18" value="Rice Krispies en sachet">
+											data-plugin-maxlength maxlength="18"
+											value="Rice Krispies en sachet">
 									</td>
 									<td class="ai-col text-center">
 									</td>
@@ -799,7 +847,8 @@
 									<td class="input-ai-wrapper">
 										<input type="text" class="form-control form-control-sm ai-subscribable"
 											autocomplete="off" autocorrect="off" spellcheck="false"
-											data-plugin-maxlength maxlength="18" value="Rice Krispies en sachet">
+											data-plugin-maxlength maxlength="18"
+											value="Rice Krispies en sachet">
 									</td>
 									<td class="ai-col text-center">
 									</td>
@@ -814,7 +863,8 @@
 									<td class="input-ai-wrapper">
 										<input type="text" class="form-control form-control-sm ai-subscribable"
 											autocomplete="off" autocorrect="off" spellcheck="false"
-											data-plugin-maxlength maxlength="18" value="Rice Krispies en sachet">
+											data-plugin-maxlength maxlength="18"
+											value="Rice Krispies en sachet">
 									</td>
 									<td class="ai-col text-center">
 									</td>
@@ -829,7 +879,8 @@
 									<td class="input-ai-wrapper">
 										<input type="text" class="form-control form-control-sm ai-subscribable"
 											autocomplete="off" autocorrect="off" spellcheck="false"
-											data-plugin-maxlength maxlength="18" value="Rice Krispies en sachet">
+											data-plugin-maxlength maxlength="18"
+											value="Rice Krispies en sachet">
 									</td>
 									<td class="ai-col text-center">
 									</td>
@@ -843,48 +894,3 @@
 	</div>
 </div>
 <!-- End - Subpanel - Descriptions -->
-
-<!-- Start:  Modal AI GEN info -->
-<div id="modalInfoGenAI" class="modal-block modal-block-info mfp-hide">
-	<section class="card">
-		<header class="card-header">
-			<h2 class="card-title">Information</h2>
-		</header>
-		<div class="card-body">
-			<div class="modal-wrapper">
-				<div class="modal-icon">
-					<i class="fas fa-info-circle"></i>
-				</div>
-				<div class="modal-text">
-					<h4>AI assistant for descriptions</h4>
-					<p>The AI assistant can help you to generate descriptions for your product. For more accurate
-						results, it is recommended that the following values are completed in each relevant section
-						before triggering the request:</p>
-					<ul>
-						<li>Basic Data - Brand</li>
-						<li>Basic Data - Net contents of Base UoM (and Unit)</li>
-						<li>Basic Data - Product type</li>
-						<li>Purchasing Data - Purchasing group (to determine if the product is fresh or not)</li>
-						<li>Codes - Exclusive Lux</li>
-						<li>Codes - Bio</li>
-						<li>Codes - No gluten</li>
-						<li>Codes - Fair trade</li>
-						<li>B2C - Customer information (all languages)</li>
-					</ul>
-					<p>The AI assistant will use the information provided in the fields above along with current task
-						values already provided <span style="color: darkred;">(descriptions, Base UoM, Product category,
-							sellable units of measure,
-							etc.)</span> to generate the descriptions for your product.</p>
-				</div>
-			</div>
-		</div>
-		<footer class="card-footer">
-			<div class="row">
-				<div class="col-md-12 text-right">
-					<button class="btn btn-info modal-dismiss">OK</button>
-				</div>
-			</div>
-		</footer>
-	</section>
-</div>
-<!-- End:  Modal AI GEN info -->

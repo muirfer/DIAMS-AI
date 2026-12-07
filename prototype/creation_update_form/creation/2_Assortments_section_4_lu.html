@@ -1,213 +1,208 @@
 <style>
-	/* Target: all <td> cells inside <tbody class="assortment-table-body"> */
+	/* Target: Table cells <td> inside <tbody class="assortment-table-body"> */
 	.assortment-table-body tr td {
-		vertical-align: middle !important;
+	    vertical-align: middle !important;
+	    padding: 5px;
 	}
 
 	/* Target: Column 1 <td class="assortment-type-cell ..."> assortment type cell */
 	.assortment-type-cell {
-		width: 1px;
-		font-weight: bold;
-		font-size: smaller;
+	    width: 1px;
+	    font-weight: bold;
+	    font-size: smaller;
 	}
 
-	/* Target: Column 1 <td class="... assortment-type-manual"> for "SM Manual" rows */
+	/* Target: Column 1 <td class="... assortment-type-manual"> for "Manual" assortment rows */
 	.assortment-type-manual {
-		background-color: lightyellow;
+	    background-color: lightyellow;
 	}
 
-	/* Target: Column 1 <td class="... assortment-type-local"> for "SM local" rows */
-	.assortment-type-local {
-		background-color: linen;
-	}
-
-	/* Target: Column 1 <td class="... assortment-type-spcat"> for "SM specific categories" rows */
-	.assortment-type-spcat {
-		background-color: aliceblue;
-	}
-
-	/* Target: Column 1 <td class="... assortment-type-aff"> for "Affiliates" rows */
+	/* Target: Column 1 <td class="... assortment-type-aff"> for "Affiliates" assortment rows */
 	.assortment-type-aff {
-		background-color: ghostwhite;
+	    background-color: ghostwhite;
 	}
 
-	/* Target: Column 2 <td class="assortment-lm-cell ..."> layout module code cell */
-	.assortment-lm-cell {
-		width: 1px;
-		color: darkgreen;
-		font-size: smaller;
+	/* Target: Linear meters column cell <td class="assortment-lm-cell"> in assortment tables */
+	.assortment-lm-cell,
+	.assortment-linear-cell {
+	    width: 1px;
+	    color: darkgreen;
+	    font-size: smaller;
+	    font-weight: bold;
 	}
 </style>
 
 <!-- Start - Subpanel - Luxembourg-->
 <div id="section4" class="row mt-5">
-	<div class="col-lg-12">
-		<section class="card card-transparent mb-4">
-			<header class="card-header">
-				<h2 class="card-title">Luxembourg</h2>
-				<p class="card-subtitle"></p>
-			</header>
-			<div class="card-body">
-				<!-- Assortments toolbar -->
-				<div class="row">
-					<div class="col-lg-10 offset-lg-1">
-						<div class="row" style="padding:20px;background:mintcream;">
-							<i class="col-sm-1 fas fa-copy c-link i-link-c" data-toggle="tooltip" data-placement="left"
-								title="Copy from original product" style="margin-top:10px;font-size: larger;"></i>
-							<label class="col-sm-1 control-label control-label-sm text-sm-right pt-1">Filter:
-							</label>
-							<div class="col-sm-3 text-center">
-								<div class="btn-group d-flex" role="group">
-									<a class="btn btn-primary btn-xs w-100 active" role="button" id="btnAllLu">All</a>
-									<a class="btn btn-default btn-xs w-100" role="button"
-										id="btnSelectedLu">Selected</a>
-								</div>
-							</div>
-							<div class="col-sm-4">
-								<select id="luxembourgAssortmentFilter"
-									class="form-control form-control-sm mb-0 assFilter">
-									<option value="all" selected>All</option>
-									<option value="sm-manual">SM manual</option>
-									<option value="sm-affiliates">Affiliates</option>
-								</select>
-							</div>
-							<div class="col-lg-3 text-right">
-								<button class="btn btn-xs btn-link" type="button" onclick="addRow();">
-									<span class="fas fa-file-excel"></span> Download
-									to Excel
-								</button>
-							</div>
-						</div>
-					</div>
-				</div>
-				<!-- Assortments table -->
-				<div class="row">
-					<div class="col-lg-10 offset-lg-1">
-						<table class="table table-responsive-md table-sm mb-0 table-hover">
-							<thead>
-								<tr>
-									<th class="text-center" style="width: 25%;">Type</th>
-									<th class="text-center" style="width: 20%;">Layout module</th>
-									<th style="width: 45%;">Description</th>
-									<th class="text-center" style="width: 10%;"></th>
-								</tr>
-							</thead>
-							<tbody class="assortment-table-body" id="tableBodyLu">
-								<tr class="sm-manual">
-									<td class="assortment-type-cell assortment-type-manual text-center">
-										SM manual</td>
-									<td class="assortment-lm-cell text-center">
-										LASA_201</td>
-									<td>
-										LU Assort SM Center 201</td>
-									<td class="text-center">
-										<div class="switch switch-sm switch-success">
-											<input type="checkbox" name="switch" data-plugin-ios-switch
-												checked="checked" />
-										</div>
-									</td>
-								</tr>
-								<tr class="sm-manual">
-									<td class="assortment-type-cell assortment-type-manual text-center">
-										SM manual</td>
-									<td class="assortment-lm-cell text-center">
-										LASA_213</td>
-									<td>
-										LU Assort City 213</td>
-									<td class="text-center">
-										<div class="switch switch-sm switch-success">
-											<input type="checkbox" name="switch" data-plugin-ios-switch />
-										</div>
-									</td>
-								</tr>
-								<tr class="sm-manual">
-									<td class="assortment-type-cell assortment-type-manual text-center">
-										SM manual</td>
-									<td class="assortment-lm-cell text-center">
-										LASA_231</td>
-									<td>
-										LU Assort SM Border BE</td>
-									<td class="text-center">
-										<div class="switch switch-sm switch-success">
-											<input type="checkbox" name="switch" data-plugin-ios-switch
-												checked="checked" />
-										</div>
-									</td>
-								</tr>
-								<tr class="sm-manual">
-									<td class="assortment-type-cell assortment-type-manual text-center">
-										SM manual</td>
-									<td class="assortment-lm-cell text-center">
-										LASA_232</td>
-									<td>
-										LU Assort SM Border FR</td>
-									<td class="text-center">
-										<div class="switch switch-sm switch-success">
-											<input type="checkbox" name="switch" data-plugin-ios-switch />
-										</div>
-									</td>
-								</tr>
-								<tr class="sm-manual">
-									<td class="assortment-type-cell assortment-type-manual text-center">
-										SM manual</td>
-									<td class="assortment-lm-cell text-center">
-										LASA_233</td>
-									<td>
-										LU Assort SM Border Schmiede</td>
-									<td class="text-center">
-										<div class="switch switch-sm switch-success">
-											<input type="checkbox" name="switch" data-plugin-ios-switch
-												checked="checked" />
-										</div>
-									</td>
-								</tr>
-								<tr class="sm-manual">
-									<td class="assortment-type-cell assortment-type-manual text-center">
-										SM manual</td>
-									<td class="assortment-lm-cell text-center">
-										LASA_234</td>
-									<td>
-										LU Assort SM Border GE</td>
-									<td class="text-center">
-										<div class="switch switch-sm switch-success">
-											<input type="checkbox" name="switch" data-plugin-ios-switch
-												checked="checked" />
-										</div>
-									</td>
-								</tr>
-								<tr class="sm-affiliates">
-									<td class="assortment-type-cell assortment-type-aff text-center">
-										Affiliates</td>
-									<td class="assortment-lm-cell text-center">
-										LASA_228</td>
-									<td>
-										LU Assort Proxy & Shop 228</td>
-									<td class="text-center">
-										<div class="switch switch-sm switch-success">
-											<input type="checkbox" name="switch" data-plugin-ios-switch
-												checked="checked" />
-										</div>
-									</td>
-								</tr>
-								<tr class="sm-affiliates">
-									<td class="assortment-type-cell assortment-type-aff text-center">
-										Affiliates</td>
-									<td class="assortment-lm-cell text-center">
-										LASA_245</td>
-									<td>
-										LU Assort AD 245</td>
-									<td class="text-center">
-										<div class="switch switch-sm switch-success">
-											<input type="checkbox" name="switch" data-plugin-ios-switch />
-										</div>
-									</td>
-								</tr>
-							</tbody>
-						</table>
-					</div>
-				</div>
-			</div>
-		</section>
-	</div>
+    <div class="col-lg-12">
+        <section class="card card-transparent mb-4">
+            <header class="card-header">
+                <h2 class="card-title">Luxembourg</h2>
+                <p class="card-subtitle"></p>
+            </header>
+            <div class="card-body">
+                <!-- Assortments toolbar -->
+                <div class="row">
+                    <div class="col-lg-10 offset-lg-1">
+                        <div class="row p-2" style="background:mintcream;">
+                            <i class="col-sm-1 fas fa-copy c-link i-link-c" data-toggle="tooltip"
+                                data-placement="left" title="Copy from original product"
+                                style="margin-top:10px;font-size: larger;"></i>
+                            <label class="col-sm-1 control-label control-label-sm text-sm-right pt-1">Filter:
+                            </label>
+                            <div class="col-sm-3 text-center">
+                                <div class="btn-group d-flex" role="group">
+                                    <a class="btn btn-primary btn-xs w-100 active" role="button"
+                                        id="btnAllLu">All</a>
+                                    <a class="btn btn-default btn-xs w-100" role="button"
+                                        id="btnSelectedLu">Selected</a>
+                                </div>
+                            </div>
+                            <div class="col-sm-4">
+                                <select id="luxembourgAssortmentFilter"
+                                    class="form-control form-control-sm mb-0 assFilter">
+                                    <option value="all" selected>All</option>
+                                    <option value="sm-manual">SM manual</option>
+                                    <option value="sm-affiliates">Affiliates</option>
+                                </select>
+                            </div>
+                            <div class="col-lg-3 text-right">
+                                <button class="btn btn-xs btn-link" type="button">
+                                    <span class="fas fa-file-excel"></span> Download
+                                    to Excel
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Assortments table -->
+                <div class="row">
+                    <div class="col-lg-10 offset-lg-1">
+                        <table class="table table-responsive-md table-sm mb-0 table-hover">
+                            <thead>
+                                <tr>
+                                    <th class="text-center" style="width: 25%;">Type</th>
+                                    <th class="text-center" style="width: 20%;">Layout module</th>
+                                    <th style="width: 45%;">Description</th>
+                                    <th class="text-center" style="width: 10%;"></th>
+                                </tr>
+                            </thead>
+                            <tbody class="assortment-table-body" id="tableBodyLu">
+                                <tr class="sm-manual">
+                                    <td class="assortment-type-cell assortment-type-manual text-center">
+                                        SM manual</td>
+                                    <td class="assortment-lm-cell text-center">
+                                        LASA_201</td>
+                                    <td>
+                                        LU Assort SM Center 201</td>
+                                    <td class="text-center">
+                                        <div class="switch switch-sm switch-success">
+                                            <input type="checkbox" name="switch" data-plugin-ios-switch
+                                                checked="checked"/>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr class="sm-manual">
+                                    <td class="assortment-type-cell assortment-type-manual text-center">
+                                        SM manual</td>
+                                    <td class="assortment-lm-cell text-center">
+                                        LASA_213</td>
+                                    <td>
+                                        LU Assort City 213</td>
+                                    <td class="text-center">
+                                        <div class="switch switch-sm switch-success">
+                                            <input type="checkbox" name="switch" data-plugin-ios-switch/>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr class="sm-manual">
+                                    <td class="assortment-type-cell assortment-type-manual text-center">
+                                        SM manual</td>
+                                    <td class="assortment-lm-cell text-center">
+                                        LASA_231</td>
+                                    <td>
+                                        LU Assort SM Border BE</td>
+                                    <td class="text-center">
+                                        <div class="switch switch-sm switch-success">
+                                            <input type="checkbox" name="switch" data-plugin-ios-switch
+                                                checked="checked"/>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr class="sm-manual">
+                                    <td class="assortment-type-cell assortment-type-manual text-center">
+                                        SM manual</td>
+                                    <td class="assortment-lm-cell text-center">
+                                        LASA_232</td>
+                                    <td>
+                                        LU Assort SM Border FR</td>
+                                    <td class="text-center">
+                                        <div class="switch switch-sm switch-success">
+                                            <input type="checkbox" name="switch" data-plugin-ios-switch/>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr class="sm-manual">
+                                    <td class="assortment-type-cell assortment-type-manual text-center">
+                                        SM manual</td>
+                                    <td class="assortment-lm-cell text-center">
+                                        LASA_233</td>
+                                    <td>
+                                        LU Assort SM Border Schmiede</td>
+                                    <td class="text-center">
+                                        <div class="switch switch-sm switch-success">
+                                            <input type="checkbox" name="switch" data-plugin-ios-switch
+                                                checked="checked"/>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr class="sm-manual">
+                                    <td class="assortment-type-cell assortment-type-manual text-center">
+                                        SM manual</td>
+                                    <td class="assortment-lm-cell text-center">
+                                        LASA_234</td>
+                                    <td>
+                                        LU Assort SM Border GE</td>
+                                    <td class="text-center">
+                                        <div class="switch switch-sm switch-success">
+                                            <input type="checkbox" name="switch" data-plugin-ios-switch
+                                                checked="checked"/>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr class="sm-affiliates">
+                                    <td class="assortment-type-cell assortment-type-aff text-center">
+                                        Affiliates</td>
+                                    <td class="assortment-lm-cell text-center">
+                                        LASA_228</td>
+                                    <td>
+                                        LU Assort Proxy & Shop 228</td>
+                                    <td class="text-center">
+                                        <div class="switch switch-sm switch-success">
+                                            <input type="checkbox" name="switch" data-plugin-ios-switch
+                                                checked="checked"/>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr class="sm-affiliates">
+                                    <td class="assortment-type-cell assortment-type-aff text-center">
+                                        Affiliates</td>
+                                    <td class="assortment-lm-cell text-center">
+                                        LASA_245</td>
+                                    <td>
+                                        LU Assort AD 245</td>
+                                    <td class="text-center">
+                                        <div class="switch switch-sm switch-success">
+                                            <input type="checkbox" name="switch" data-plugin-ios-switch/>
+                                        </div>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
 </div>
 <!-- End - Subpanel - Luxembourg-->

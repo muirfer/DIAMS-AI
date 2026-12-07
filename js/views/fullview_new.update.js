@@ -104,12 +104,13 @@
          */
         initializeAllFieldsFocusEvent: function () {
             $('input:not(#pPricesNew *, #customOverlayPanel *, #modal_gtin *), select:not(#customOverlayPanel *, #modal_gtin *), textarea:not(#cComment,#fComment,#customOverlayPanel *, #modal_gtin *)').on('focus', function () {
-                let fieldId = $(this).attr('id');
+                let $target = $(this).closest('#f4').length > 0 ? $('#f4') : $(this);
+                let fieldId = $target.attr('id');
 
                 //get field object
                 App.fieldObject = App.updateFields.find(item => item.id === ("r" + fieldId));
 
-                if (App.fieldObject && App.focusableClasses.some(className => $(this).hasClass(className))) {
+                if (App.fieldObject && App.focusableClasses.some(className => $target.hasClass(className))) {
                     App.FVUpdate.showChangeDetailsForCurrentField();
                 } else {
                     App.FVSummaryLog.goBack();
@@ -128,40 +129,62 @@
             /** Same as above but for checkboxes - special case*/
             $('input[type="checkbox"]:not(#pPricesNew *,#customOverlayPanel *,#modal_gtin *)').on('change', function () {
                 let currentValue = $(this).is(':checked');
-                let fieldId = $(this).attr('id');
-                let isComplexStructure = $(this).is('input[type="checkbox"]') && $(this).closest('#f4').length > 0;
+                let isComplexStructure = $(this).closest('#f4').length > 0;
+
+                // Complex multi-select structure (#f4 Dangerous Symbols): mark the whole table structure, never individual checkboxes
+                if (isComplexStructure) {
+                    let $structure = $('#f4');
+                    $(this).closest('tr').toggleClass('ghs-symbol-row-selected', currentValue);
+
+                    App.fieldObject = App.updateFields.find(item => item.id === 'rf4');
+                    if (!App.fieldObject) {
+                        return;
+                    }
+
+                    let hasChangesInStructure = $structure.find('input[type="checkbox"]').toArray().some(function (cb) {
+                        return $(cb).is(':checked') !== $(cb).data('originalValue');
+                    });
+
+                    if (hasChangesInStructure) {
+                        $structure.removeClass('approvedL1 approvedL2 rejected c_requested').addClass('changed');
+
+                        if (App.fieldObject.review) {
+                            App.fieldObject.reviewDone = true;
+                            let tableIcon = $("#" + App.fieldObject.id).find('i:first');
+                            tableIcon.removeClass();
+                            tableIcon.addClass('fas fa-plus');
+                            tableIcon.css("color", 'darkgray');
+                            tableIcon.attr('data-original-title', 'New');
+                        }
+
+                        App.FVUpdate.addNewChange();
+                    } else {
+                        if (App.fieldObject.review) {
+                            $structure.removeClass('changed approvedL1 approvedL2 rejected c_requested');
+                            $structure.addClass(App.fieldObject.initStatus ? App.fieldObject.initStatus : 'changed');
+                            App.fieldObject.reviewDone = false;
+                            App.FVUpdateStepSpecific.showOrHideActionButtons();
+                        } else {
+                            $structure.removeClass('changed');
+                            App.FVUpdate.discard();
+                        }
+                    }
+                    return;
+                }
 
                 if (currentValue === $(this).data('originalValue')) {
                     $(this).removeClass('changed');
                     $(this).parent().removeClass('checkbox-warning');
                     $(this).parent().addClass('checkbox-default');
 
-                    if (!isComplexStructure) {
-                        App.FVUpdate.discard();
-                        App.FVSummaryLog.goBack();
-                    }
+                    App.FVUpdate.discard();
+                    App.FVSummaryLog.goBack();
                 } else if (!$(this).hasClass('changed')) {
                     $(this).addClass('changed');
                     $(this).parent().addClass('checkbox-warning');
                     $(this).parent().removeClass('checkbox-default');
 
-                    if (!isComplexStructure) {
-                        App.FVUpdate.addNewChange();
-                    }
-                }
-
-                //check for complex multi-select structures
-                if (isComplexStructure) {
-                    App.fieldObject = App.updateFields[3];
-                    let changesInStructure = $('#f4').find('.changed').length;
-
-                    console.log(App.fieldObject + " - " + changesInStructure);
-                    if (changesInStructure === 1) {
-                        App.FVUpdate.addNewChange();
-                    } else if (changesInStructure === 0) {
-                        App.FVUpdate.discard();
-                        App.FVSummaryLog.goBack();
-                    }
+                    App.FVUpdate.addNewChange();
                 }
             });
         },
@@ -273,8 +296,16 @@
             // If discarding a supplier GTIN table update (rf11 / rf12), reset the GTIN table in #customOverlayPanel
             if (App.fieldObject.carouselIndex !== undefined && App.FVUom && typeof App.FVUom.resetTableToInitialState === 'function') {
                 App.FVUom.resetTableToInitialState(App.fieldObject.carouselIndex);
+            } else if ($(fieldId).is('table')) {
+                $(fieldId).find('input[type="checkbox"]').each(function () {
+                    let origVal = $(this).data('originalValue');
+                    $(this).prop('checked', origVal);
+                    $(this).closest('tr').toggleClass('ghs-symbol-row-selected', Boolean(origVal));
+                    $(this).removeClass(App.focusableClasses.join(" "));
+                    $(this).parent().removeClass('checkbox-warning checkbox-danger checkbox-success checkbox-primary');
+                });
             } else if ($(fieldId).is('input[type="checkbox"]')) {
-                $(fieldId).prop('checked', $(this).data('originalValue'));
+                $(fieldId).prop('checked', $(fieldId).data('originalValue'));
                 $(fieldId).parent().removeClass('checkbox-warning');
                 $(fieldId).parent().addClass('checkbox-default');
             } else {
@@ -381,9 +412,15 @@
         discardAll: function () {
             $('input[type="text"],input[type="checkbox"], input[type="date"],select').each(function () {
                 if ($(this).is('input[type="checkbox"]')) {
-                    $(this).prop('checked', $(this).data('originalValue'));
-                    $(this).parent().removeClass('checkbox-warning');
-                    $(this).parent().addClass('checkbox-default');
+                    let origVal = $(this).data('originalValue');
+                    $(this).prop('checked', origVal);
+                    if ($(this).closest('#f4').length > 0) {
+                        $(this).closest('tr').toggleClass('ghs-symbol-row-selected', Boolean(origVal));
+                        $(this).parent().removeClass('checkbox-warning checkbox-danger checkbox-success checkbox-primary');
+                    } else {
+                        $(this).parent().removeClass('checkbox-warning');
+                        $(this).parent().addClass('checkbox-default');
+                    }
                 } else {
                     $(this).val($(this).data('originalValue'));
                 }
@@ -391,6 +428,8 @@
                 //$(this).removeClass(App.discardRemoveClass);
                 $(this).removeClass(App.focusableClasses.join(" "));
             });
+
+            $('table[id^="f"]').removeClass(App.focusableClasses.join(" "));
 
             $('[id^="rf"]').hide();
             if (App.FVUom && typeof App.FVUom.resetTableToInitialState === 'function') {
@@ -426,7 +465,7 @@
          * Attach the button to all input elements starting with "f" and position it
          */
         attachGoButtons: function () {
-            $('input[id^="f"]:disabled,select[id^="f"]:disabled,textarea[id^="f"]:disabled:not(#cComment,#fComment),.dTable').hover(
+            $('input[id^="f"]:disabled,select[id^="f"]:disabled,textarea[id^="f"]:disabled:not(#cComment,#fComment),table[id^="f"],.dTable').hover(
                 function () {
                     App.FVUpdate.openNavigationFeatureToField($(this));
                 },
@@ -539,10 +578,10 @@
                     $(fieldId).parent().removeClass();
                     $(fieldId).parent().addClass('checkbox-custom checkbox-warning');
                 } else {
-                    $(fieldId).removeClass('approvedL1 rejected c_requested');
+                    $(fieldId).removeClass('approvedL1 approvedL2 rejected c_requested');
 
                     if (App.fieldObject.review) {
-                        $(fieldId).addClass('changed');
+                        $(fieldId).addClass(App.fieldObject.initStatus ? App.fieldObject.initStatus : 'changed');
                     }
                 }
             }
@@ -585,7 +624,7 @@
                     $(fieldId).parent().removeClass();
                     $(fieldId).parent().addClass('checkbox-custom checkbox-danger');
                 } else {
-                    $(fieldId).removeClass('changed approvedL1');
+                    $(fieldId).removeClass('changed approvedL1 approvedL2 c_requested');
                     $(fieldId).addClass('rejected');
                 }
             }
@@ -602,7 +641,7 @@
          */
         approveChange: function (appLevel) {
             App.fieldObject.reviewDone = true;
-            App.FVUpdate.addCommentOnApproveOrReject(App.Actions.APPROVE);
+            App.FVUpdate.addCommentOnApproveOrReject(App.Actions.APPROVE, appLevel);
             App.FVUpdateStepSpecific.showOrHideActionButtons();
 
             //get field object
@@ -615,7 +654,7 @@
                     $(fieldId).parent().removeClass();
                     $(fieldId).parent().addClass('checkbox-custom checkbox-' + level.checkStyle);
                 } else {
-                    $(fieldId).removeClass('changed approvedL1');
+                    $(fieldId).removeClass('changed approvedL1 approvedL2 rejected c_requested');
                     $(fieldId).addClass(level.inputStyle);
                 }
             }
@@ -657,7 +696,7 @@
             //ADD orange/cyan border to field (except for tables inside #customOverlayPanel)
             let fieldId = "#" + App.fieldObject.id.replace("r", "");
             if (App.fieldObject.carouselIndex === undefined) {
-                $(fieldId).addClass('c_requested');
+                $(fieldId).removeClass('changed approvedL1 approvedL2 rejected').addClass('c_requested');
             }
 
             //show relevant timeline
@@ -685,27 +724,27 @@
          * Add new comment and hide input for new ones
          * @param {} action 
          */
-        addCommentOnApproveOrReject: function (action) {
+        addCommentOnApproveOrReject: function (action, appLevel) {
             var cObject;
-            var color;
+            var colorClass;
             var actionText;
 
             switch (action) {
                 case App.Actions.APPROVE:
-                    color = "darkgreen";
+                    colorClass = (appLevel === 2) ? "timeline-accepted" : "timeline-approved";
                     actionText = "Approved";
                     break;
                 case App.Actions.REJECT:
-                    color = "darkred";
+                    colorClass = "timeline-rejected";
                     actionText = "Rejected";
                     break;
                 case App.Actions.REQUEST:
-                    color = "darkorange";
-                    actionText = "Change requested";
+                    colorClass = "timeline-raised";
+                    actionText = "Raised";
                     break;
                 default:
-                    color = "gray";
-                    actionText = "Unknown";
+                    colorClass = "timeline-updated";
+                    actionText = "Updated";
             }
 
             $('.' + App.fieldObject.timeline).each(function () {
@@ -714,7 +753,9 @@
 
                     //update span with action
                     var spanElement = cObject.find('span:first');
-                    spanElement.css("color", color);
+                    spanElement.removeAttr('style');
+                    spanElement.removeClass();
+                    spanElement.addClass(colorClass);
                     spanElement.text(actionText);
 
                     cObject.show();
@@ -723,9 +764,12 @@
 
             if (!cObject) {
                 cObject = $('.' + App.fieldObject.timeline).first().clone();
-                cObject.find('p:first').text(App.commentText);
-                cObject.find('p:first').prepend('<span style="color:' + color + ';font-size:larger">' + actionText + '</span>');
-                // Append the cloned `<ol>` to the last `<li>`
+                var match = (App.commentText || '').trim().match(/^(?:by\s+)*(.+?)\s+on\s+(\d{2}\/\d{2}\/\d{4}\s+\d{2}:\d{2})$/i);
+                var headerHtml = match
+                    ? '<span class="' + colorClass + '">' + actionText + '</span> - ' + match[2] + '<br>' + match[1]
+                    : '<span class="' + colorClass + '">' + actionText + '</span>' + (App.commentText || '');
+                cObject.find('p:first').html(headerHtml);
+                // Append the cloned `<li>` to `.tm-items`
                 $('#secTimeline .tm-items').append(cObject);
             }
 

@@ -1,197 +1,203 @@
 <style>
-    /* Target: Dynamically sized scrollable timeline container inside Update requests details <div id="pChangeDet"> */
-    div#pChangeDet .beautify-scroll {
-        flex: 1 1 0;
-        height: auto !important;
-        min-height: 0;
-        max-height: none !important;
-    }
+	/* Target: Dynamically sized scrollable timeline container inside Update requests details <div id="pChangeDet"> */
+	div#pChangeDet .beautify-scroll {
+	    flex: 1 1 0;
+	    height: auto !important;
+	    min-height: 0;
+	    max-height: none !important;
+	}
 
-    /* Target: Timeline item text <p> and <span> inside <div id="secTimeline"> modal */
-    #secTimeline .tm-box p,
-    #secTimeline .tm-box span {
-        font-size: x-small !important;
-        line-height: normal;
-    }
+	/* Target: Timeline item text <p> and <span> inside <div id="secTimeline"> modal */
+	#secTimeline .tm-box p,
+	#secTimeline .tm-box span {
+	    font-size: x-small !important;
+	    line-height: normal;
+	}
 
-    /* Target: Initial request status label <span class="timeline-init"> in timeline */
-    .timeline-init {
-        color: darkorange;
-    }
+	/* Target: Raised update request status label <span class="timeline-raised"> in timeline (matches .c_requested) */
+	.timeline-raised {
+	    color: darkcyan;
+	}
 
-    /* Target: Updated request status label <span class="timeline-updated"> in timeline */
-    .timeline-updated {
-        color: darkgreen;
-    }
+	/* Target: Updated field status label <span class="timeline-updated"> in update flow timeline (matches .changed) */
+	.timeline-updated {
+	    color: darkorange;
+	}
 
-    /* Target: Accepted request status label <span class="timeline-accepted"> in timeline */
-    .timeline-accepted {
-        color: darkblue;
-    }
+	/* Target: Approved (Level 1) in update flow and Updated in creation flow <span class="timeline-approved"> in timeline (matches .approvedL1) */
+	.timeline-approved {
+	    color: darkgreen;
+	}
 
-    /* Target: Rejected request status label <span class="timeline-rejected"> in timeline */
-    .timeline-rejected {
-        color: darkred;
-    }
+	/* Target: Accepted (Level 2) status label <span class="timeline-accepted"> in timeline (matches .approvedL2) */
+	.timeline-accepted {
+	    color: darkblue;
+	}
 
-    /* Target: Required rejection comment warning <p id="txtRequired"> in update log popup */
-    p#txtRequired {
-        color: darkred;
-        display: none;
-        font-size: small;
-    }
+	/* Target: Rejected status label <span class="timeline-rejected"> in timeline (matches .rejected) */
+	.timeline-rejected {
+	    color: darkred;
+	}
+
+	/* Target: Required rejection comment warning <p id="txtRequired"> in update log popup */
+	p#txtRequired {
+	    color: darkred;
+	    display: none;
+	    font-size: small;
+	}
 </style>
 
 <!-- Start - Old value -->
 <div class="row old">
-    <div class="col-lg-12">
-        <label class="col-form-label control-label-sm" for="formGroupExampleInput">Old value:</label>
-    </div>
+	<div class="col-lg-12">
+		<label class="col-form-label control-label-sm"
+			for="formGroupExampleInput">Old value:</label>
+	</div>
 </div>
 <div class="row old">
-    <div class="col-sm-12">
-        <div id="if1" class="input-group input-group-sm">
-            <span class="input-group-prepend">
-                <span class="input-group-text input-group-addon-sm">
-                    <i class="fas fa-calendar-alt"></i>
-                </span>
-            </span>
-            <input readonly type="text" data-plugin-datepicker data-plugin-options='{ "format": "dd/mm/yyyy" }'
-                class="form-control form-control-sm" autocomplete="off" value="30/12/2023" />
-        </div>
-        <input id="if2" readonly type="text" class="form-control form-control-sm text-right" value="4321,855">
-        <select id="if3" class="form-control form-control-sm mb-2" disabled>
-            <option value=""></option>
-            <option>001 - Zuivel</option>
-            <option>002 - Tabak zelfbediening en Vensafe</option>
-            <option selected>314 - 0201 - Perfumery & Drugstore Ninove</option>
-        </select>
-        <select id="if4" multiple data-plugin-selectTwo class="form-control form-control-sm populate cust-select"
-            disabled>
-            <option value="01" selected>01</option>
-            <option value="04" selected>04</option>
-            <option value="06" selected>06</option>
-        </select>
-        <input id="if10" type="text" name="pp_ubv" class="form-control form-control-sm" autocomplete="off"
-            value="9876543210001263">
-        <a id="if11" class="btn btn-sm btn-link">Check details on the right
-            panel</a>
-        <a id="if12" class="btn btn-sm btn-link">Check details on the right
-            panel</a>
-        <select id="if13" class="form-control form-control-sm cust-select" disabled>
-            <option value="1234567890123" selected>1234567890123</option>
-            <option value="4321012398765">4321012398765</option>
-            <option value="4321876501239">4321876501239</option>
-            <option value="9876543210123">9876543210123</option>
-            <option value="4321012338851">4321012338851</option>
-            <option value="4321876998853">4321876998853</option>
-            <option value="1273654315522">1273654315522</option>
-        </select>
-    </div>
+	<div class="col-sm-12">
+		<div id="if1" class="input-group input-group-sm">
+			<span class="input-group-prepend">
+				<span class="input-group-text input-group-addon-sm">
+					<i class="fas fa-calendar-alt"></i>
+				</span>
+			</span>
+			<input readonly type="text" data-plugin-datepicker
+				data-plugin-options='{ "format": "dd/mm/yyyy" }'
+				class="form-control form-control-sm" autocomplete="off"
+				value="30/12/2023"/>
+		</div>
+		<input id="if2" readonly type="text"
+			class="form-control form-control-sm text-right" value="4321,855">
+		<select id="if3" class="form-control form-control-sm mb-2" disabled>
+			<option value=""></option>
+			<option>001 - Zuivel</option>
+			<option>002 - Tabak zelfbediening en Vensafe</option>
+			<option selected>314 - 0201 - Perfumery & Drugstore Ninove</option>
+		</select>
+		<select id="if4" multiple data-plugin-selectTwo
+			class="form-control form-control-sm populate cust-select" disabled>
+			<option value="01" selected>01</option>
+			<option value="04" selected>04</option>
+			<option value="06" selected>06</option>
+		</select>
+		<input id="if5" type="text" value="210"
+			class="form-control form-control-sm text-right">
+		<input id="if10" type="text" name="pp_ubv" class="form-control form-control-sm"
+			autocomplete="off" value="9876543210001263">
+		<a id="if11" class="btn btn-sm btn-link">Check details on the right
+			panel</a>
+		<a id="if12" class="btn btn-sm btn-link">Check details on the right
+			panel</a>
+		<select id="if13" class="form-control form-control-sm cust-select" disabled>
+			<option value="1234567890123" selected>1234567890123</option>
+			<option value="4321012398765">4321012398765</option>
+			<option value="4321876501239">4321876501239</option>
+			<option value="9876543210123">9876543210123</option>
+			<option value="4321012338851">4321012338851</option>
+			<option value="4321876998853">4321876998853</option>
+			<option value="1273654315522">1273654315522</option>
+		</select>
+	</div>
 </div>
 <div class="row old">
-    <div class="col-lg-12 text-right">
-        <a id="btnDiscard" href="#" onclick="javascript:App.FVUpdate.discard()"
-            class="control-label-sm text-danger">Restore</a>
-    </div>
+	<div class="col-lg-12 text-right">
+		<a id="btnDiscard" href="#"
+			class="control-label-sm text-danger">Restore</a>
+	</div>
 </div>
 <!-- End - Old value -->
+
+<hr class="dotted dotted-sm old">
+<!-- Start - Timeline -->
 <div id="secTimeline" class="beautify-scroll mb-2 pr-2">
-    <div class="timeline timeline-simple mt-2 mb-2">
-        <div class="tm-body p-0">
-            <ol class="tm-items tm-main">
-                <!-- Update Request raised -->
-                <li class="mb-1 mt-1">
-                    <div class="tm-box p-2">
-                        <p class="text-muted mb-1"><span class="timeline-init">Raised </span> by Amanda Green
-                            (CE) on 03/07/2024 18:25</p>
-                        <p>
-                        </p>
-                    </div>
-                </li>
-                <!-- Rejected -->
-                <li class="mb-1 mt-1">
-                    <div class="tm-box p-2">
-                        <p class="text-muted mb-1"><span class="timeline-rejected">Rejected </span>by Amanda
-                            Green (CE) on 03/07/2024 12:15</p>
-                        <p>
-                            Above the limits. Please recheck.
-                        </p>
-                    </div>
-                </li>
-                <!-- Updated -->
-                <li class="mb-1 mt-1">
-                    <div class="tm-box p-2">
-                        <p class="text-muted mb-1"><span class="timeline-init">Changed </span>by John Smith
-                            (Supplier) on 24/06/2024 15:35</p>
-                        <p>
-                            New item set due to change on product creation date.
-                        </p>
-                    </div>
-                </li>
-                <!-- Approved -->
-                <li class="mb-1 mt-1">
-                    <div class="tm-box p-2">
-                        <p class="text-muted mb-1"><span class="timeline-updated">Approved </span>by Amanda Green
-                            (CE) on 09/07/2024 12:03</p>
-                        <p>
-                            The new value selected is now ok.
-                        </p>
-                    </div>
-                </li>
-                <li class="mb-1 mt-1">
-                    <div class="tm-box p-2">
-                        <p class="text-muted mb-1"><span class="timeline-accepted">Accepted </span>by
-                            Amanda
-                            Green
-                            (CE) on 10/07/2024 09:31</p>
-                        <p>
-                        </p>
-                    </div>
-                </li>
-            </ol>
-        </div>
-    </div>
+	<div class="timeline timeline-simple mt-2 mb-2">
+		<div class="tm-body p-0">
+			<ol class="tm-items tm-main">
+				<!-- Update Request raised -->
+				<li class="mb-1 mt-1">
+					<div class="tm-box p-2">
+						<p class="text-muted mb-1"><span class="timeline-raised">Raised</span> - 03/07/2024 18:25<br>Amanda Green (CE)</p>
+						<p>
+							Updated based on new introduction week selected
+						</p>
+					</div>
+				</li>
+				<!-- Updated -->
+				<li class="mb-1 mt-1">
+					<div class="tm-box p-2">
+						<p class="text-muted mb-1"><span class="timeline-updated">Updated</span> - 05/07/2024 10:50<br>John Smith (Supplier)</p>
+						<p>
+						</p>
+					</div>
+				</li>
+				<!-- Approved -->
+				<li class="mb-1 mt-1">
+					<div class="tm-box p-2">
+						<p class="text-muted mb-1"><span class="timeline-approved">Approved</span> - 08/07/2024 13:50<br>Amanda Green (CE)</p>
+						<p>
+						</p>
+					</div>
+				</li>
+				<!-- Accepted -->
+				<li class="mb-1 mt-1">
+					<div class="tm-box p-2">
+						<p class="text-muted mb-1"><span class="timeline-accepted">Accepted</span> - 08/07/2024 15:32<br>Amanda Green (CE)</p>
+						<p>
+							I agree with John.
+						</p>
+					</div>
+				</li>
+				<!-- Rejected -->
+				<li class="mb-1 mt-1">
+					<div class="tm-box p-2">
+						<p class="text-muted mb-1"><span class="timeline-rejected">Rejected</span> - 08/07/2024 13:50<br>John Smith (Supplier)</p>
+						<p>
+							All symbols are present. There is a confusion
+							with the
+							symbols. Please check on the user manual.
+						</p>
+					</div>
+				</li>
+			</ol>
+		</div>
+	</div>
 </div>
+<!-- End - Timeline -->
 <!-- Start - Comments -->
 <div class="row rComment">
-    <div class="col-lg-6">
-        <label class="col-form-label" for="formGroupExampleInput">Comments:</label>
-    </div>
-    <div class="col-lg-6 text-right">
-        <p class="mb-0" id="txtRequired">
-            Required</p>
-    </div>
+	<div class="col-lg-6">
+		<label class="col-form-label control-label-sm" for="formGroupExampleInput">Comments:</label>
+	</div>
+	<div class="col-lg-6 text-right">
+		<p class="mb-0" id="txtRequired">
+			Required</p>
+	</div>
 </div>
 <div class="row rComment">
-    <div class="col-lg-12">
-        <section class="simple-compose-box mb-3">
-            <form method="get" action="/">
-                <textarea id="cComment" name="message-text" data-plugin-textarea-autosize
-                    placeholder="Additional information..." data-plugin-maxlength maxlength="100" rows="2"
-                    autocomplete="off" autocorrect="off" spellcheck="false"></textarea>
-            </form>
-        </section>
-    </div>
+	<div class="col-lg-12">
+		<section class="simple-compose-box mb-3">
+			<form method="get" action="/">
+				<textarea id="cComment" name="message-text" data-plugin-textarea-autosize
+					placeholder="Additional information..." data-plugin-maxlength maxlength="100" rows="2"
+					autocomplete="off" autocorrect="off" spellcheck="false"></textarea>
+			</form>
+		</section>
+	</div>
 </div>
 <!-- End - Comments -->
 <!-- Start - footer actions -->
 <div class="row" style="background: ghostwhite;">
-    <div class="col-lg-2 text-center">
-        <button id="btnBack" type="button" class="btn btn-xs btn-default" data-toggle="tooltip" data-placement="right"
-            title="Back to change request summary"
-            onclick="javascript:App.CRSummaryLog.backToChangeRequestMainView()">Back</button>
-    </div>
-    <div class="col-lg-10 text-right">
-        <button id="btnUndo" type="button" class="btn btn-xs btn-default" style="border-color: darkred;"
-            onclick="javascript:App.FVUpdate.undoChangeEvaluation()">Undo</button>
-        <button id="btnReject" type="button" class="btn btn-xs btn-danger"
-            onclick="javascript:App.FVUpdate.rejectChange()">Reject</button>
-        <button id="btnApprove" type="button" class="btn btn-xs btn-success"
-            onclick="javascript:App.FVUpdate.approveChange(1)">Approve</button>
-        <button id="btnRequest" type="button" class="btn btn-xs btn-success"
-            onclick="javascript:App.FVUpdate.requestFieldUpdate()">Request
-            update</button>
-    </div>
+	<div class="col-lg-2 text-center">
+		<button id="btnBack" type="button" class="btn btn-xs btn-default" data-toggle="tooltip" data-placement="right"
+			title="Back to change request summary">Back</button>
+	</div>
+	<div class="col-lg-10 text-right">
+		<!-- Buttons below depend on task status and role. See specs -->
+		<button id="btnUndo" type="button" class="btn btn-xs btn-default" style="border-color: darkred;">Undo</button>
+		<button id="btnReject" type="button" class="btn btn-xs btn-danger">Reject</button>
+		<button id="btnApprove" type="button" class="btn btn-xs btn-success">Approve</button>
+		<button id="btnRequest" type="button" class="btn btn-xs btn-success">Request update</button>
+	</div>
 </div>
 <!-- End - footer actions -->

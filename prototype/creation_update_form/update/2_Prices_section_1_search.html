@@ -1,14 +1,40 @@
 <style>
-	/* Target: Table header cell <th id="headerPrices" class="... prices-date-header"> in #modal_pdate */
-	.prices-date-header {
-		font-weight: 600;
-		background: aliceblue;
+	/* Target: General vertical alignment for all table header and data cells inside #pPrices, #modal_pdate, and #modal_phistory */
+	#pPrices table th,
+	#pPrices table td,
+	#modal_pdate table th,
+	#modal_pdate table td,
+	#modal_phistory table th,
+	#modal_phistory table td {
+	    vertical-align: middle;
 	}
 
-	/* Target: General vertical alignment for all table header and data cells inside #pPrices, #modal_pdate, and #modal_phistory */
-	#modal_pdate table th,
-	#modal_pdate table td {
-		vertical-align: middle;
+	/* Target: Filter bar container <div class="row ... prices-filter-bar"> in #pPrices Search criteria */
+	.prices-filter-bar {
+	    background: mintcream;
+	}
+
+	/* Target: Input group append trigger link <a class="btn-tertiary ... prices-input-addon-btn"> in #pPrices and #modal_phistory */
+	.prices-input-addon-btn {
+	    width: 40px;
+	    opacity: 0.7;
+	}
+
+	/* Target: Table header cell <th id="headerPrices" class="... prices-date-header"> in #modal_pdate */
+	.prices-date-header {
+	    font-weight: 600;
+	    background: aliceblue;
+	}
+
+	/* Target: Hidden sort <span> inside #datatable-pdate in #modal_pdate */
+	#datatable-pdate span {
+	    display: none;
+	}
+
+	/* Target: Highlighted date cells <td class="... hdate"> inside #modal_pdate datepicker */
+	.hdate {
+	    background: aliceblue;
+	    border-radius: 15px;
 	}
 </style>
 
@@ -33,7 +59,8 @@
 									<i class="fas fa-calendar-alt"></i>
 								</span>
 							</span>
-							<input type="text" class="form-control form-control-sm text-center" data-plugin-datepicker
+							<input type="text" class="form-control form-control-sm text-center"
+								data-plugin-datepicker
 								data-plugin-options='{ "startDate": "12/07/2024","format": "dd/mm/yyyy", "todayBtn": true, "todayHighlight": true, "weekStart":1,"orientation":"bottom"  }'
 								value="12/07/2024">
 							<span class="input-group-append">
@@ -60,7 +87,6 @@
 </div>
 <!-- End - Subpanel - Search criteria -->
 
-
 <!-- Modal pdate -->
 <div id="modal_pdate" class="zoom-anim-dialog modal-block modal-block-lg mfp-hide">
 	<section class="card">
@@ -85,23 +111,23 @@
 						</thead>
 						<tbody>
 							<tr data-item-id="1"
-								onclick="javascript:App.FVPrices.setPriceDateSelected('1721260800000')">
+>
 								<td class="text-center"><span>20240718</span>18/07/2024</td>
 							</tr>
 							<tr data-item-id="1"
-								onclick="javascript:App.FVPrices.setPriceDateSelected('1721692800000')">
+>
 								<td class="text-center"><span>20240723</span>23/07/2024</td>
 							</tr>
 							<tr data-item-id="1"
-								onclick="javascript:App.FVPrices.setPriceDateSelected('1722124800000')">
+>
 								<td class="text-center"><span>20240728</span>28/07/2024</td>
 							</tr>
 							<tr data-item-id="1"
-								onclick="javascript:App.FVPrices.setPriceDateSelected('1722384000000')">
+>
 								<td class="text-center"><span>20240731</span>31/07/2024</td>
 							</tr>
 							<tr data-item-id="1"
-								onclick="javascript:App.FVPrices.setPriceDateSelected('1722729600000')">
+>
 								<td class="text-center"><span>20240804</span>04/08/2024</td>
 							</tr>
 							<tr data-item-id="1">
@@ -119,7 +145,7 @@
 		<footer class="card-footer">
 			<div class="row">
 				<div class="col-md-12 text-right">
-					<button class="btn btn-default modal-dismiss" onclick="onClosePriceDate()">Confirm</button>
+					<button class="btn btn-default modal-dismiss">Confirm</button>
 				</div>
 			</div>
 		</footer>

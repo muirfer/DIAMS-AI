@@ -1,57 +1,41 @@
 <style>
 	/* Target: Field label <label class="... uom-field-label"> in Units of Measure matrix */
 	.uom-field-label {
-		font-size: smaller !important;
-	}
-
-	/* Target: Reused GTIN warning label/checkbox <... class="... gtin-reuse-highlight"> */
-	.gtin-reuse-highlight {
-		color: darkred;
+	    font-size: smaller !important;
 	}
 
 	/* Target: Slide-out overlay panel <div id="customOverlayPanel"> for GTIN details per supplier in UoM panel (hidden off-screen to the right by default) */
 	#customOverlayPanel {
-		position: fixed !important;
-		right: auto !important;
-		background-color: #fff !important;
-		box-shadow: none !important;
-		z-index: 9999 !important;
-		transform: translateX(100%) !important;
-		visibility: hidden;
-		pointer-events: none;
-		transition: transform 0.3s ease-out, visibility 0.3s ease-out !important;
-		overflow-y: auto !important;
-		overflow-x: hidden !important;
+	    position: fixed !important;
+	    right: auto !important;
+	    background-color: #fff !important;
+	    box-shadow: none !important;
+	    z-index: 9999 !important;
+	    transform: translateX(100%) !important;
+	    visibility: hidden;
+	    pointer-events: none;
+	    transition: transform 0.3s ease-out, visibility 0.3s ease-out !important;
+	    overflow-y: auto !important;
+	    overflow-x: hidden !important;
 	}
 
 	/* Target: Open state of <div id="customOverlayPanel" class="open"> sliding in from right to left over #fullview-right-col */
 	#customOverlayPanel.open {
-		transform: translateX(0) !important;
-		visibility: visible;
-		pointer-events: auto;
-		box-shadow: -5px 0 15px rgba(0, 0, 0, 0.2) !important;
+	    transform: translateX(0) !important;
+	    visibility: visible;
+	    pointer-events: auto;
+	    box-shadow: -5px 0 15px rgba(0, 0, 0, 0.2) !important;
 	}
 
 	/* Target: Progress bar wrapper <div class="... gtin-overlay-progress-wrapper"> inside #loadingIndicator in #customOverlayPanel */
 	.gtin-overlay-progress-wrapper {
-		margin-top: 220px;
+	    margin-top: 220px;
 	}
 
 	/* Target: Animated progress bar <div class="progress-bar ... gtin-overlay-progress-bar"> inside #loadingIndicator in #customOverlayPanel */
 	.gtin-overlay-progress-bar {
-		width: 0%;
-		animation: gtinOverlayProgressFill 1.2s ease-in-out forwards;
-	}
-
-	/* Target: Keyframe animation filling .gtin-overlay-progress-bar from 0% to 100% while #loadingIndicator is visible */
-	@keyframes gtinOverlayProgressFill {
-		0% {
-			width: 0%;
-		}
-
-		100% {
-			width: 100%;
-		}
+	    width: 0%;
+	    animation: gtinOverlayProgressFill 1.2s ease-in-out forwards;
 	}
 
 	/* Target: DataTables wrapper and scroll tables for #datatable-gtinu and #datatable-gtinu-2 to enforce full width and fixed column alignment */
@@ -63,8 +47,8 @@
 	#datatable-gtinu-2_wrapper .dataTables_scrollHeadInner table,
 	#datatable-gtinu_wrapper .dataTables_scrollBody table,
 	#datatable-gtinu-2_wrapper .dataTables_scrollBody table {
-		width: 100% !important;
-		table-layout: fixed !important;
+	    width: 100% !important;
+	    table-layout: fixed !important;
 	}
 
 	/* Target: Table header group <thead> and body group <tbody> inside #datatable-gtinu and #datatable-gtinu-2 to use standard table layout (prevents double scrollbar) */
@@ -72,16 +56,16 @@
 	#datatable-gtinu-2 thead,
 	#datatable-gtinu_wrapper .dataTables_scrollHeadInner table thead,
 	#datatable-gtinu-2_wrapper .dataTables_scrollHeadInner table thead {
-		display: table-header-group !important;
-		width: 100% !important;
+	    display: table-header-group !important;
+	    width: 100% !important;
 	}
 
 	#datatable-gtinu tbody,
 	#datatable-gtinu-2 tbody {
-		display: table-row-group !important;
-		max-height: none !important;
-		overflow: visible !important;
-		width: 100% !important;
+	    display: table-row-group !important;
+	    max-height: none !important;
+	    overflow: visible !important;
+	    width: 100% !important;
 	}
 
 	/* Target: Table rows <tr> inside #datatable-gtinu and #datatable-gtinu-2 to use standard table layout */
@@ -91,135 +75,135 @@
 	#datatable-gtinu-2 tbody tr,
 	#datatable-gtinu_wrapper .dataTables_scrollHeadInner table thead tr,
 	#datatable-gtinu-2_wrapper .dataTables_scrollHeadInner table thead tr {
-		display: table-row;
-		width: 100% !important;
+	    display: table-row;
+	    width: 100% !important;
 	}
 
 	/* Target: Initially hidden new GTIN rows <tr id="rowNewGtin"> and <tr id="rowNewGtin2"> */
 	#datatable-gtinu tbody tr#rowNewGtin,
 	#datatable-gtinu-2 tbody tr#rowNewGtin2 {
-		display: none;
+	    display: none;
 	}
 
 	/* Target: Overlay panel main content section <section id="panelContent"> (hidden until progress bar finishes) */
 	#panelContent {
-		display: none;
+	    display: none;
 	}
 
 	/* Target: Dismiss action button <a id="closeCustomPanel"> inside #customOverlayPanel header */
 	#closeCustomPanel {
-		font-size: x-large;
+	    font-size: x-large;
 	}
 
 	/* Target: Unit of Measure heading <h2 class="card-title gtin-overlay-uom-title"> ("KG") inside #customOverlayPanel */
 	.gtin-overlay-uom-title {
-		font-size: xx-large;
+	    font-size: xx-large;
 	}
 
 	/* Target: Supplier header badge <span class="badge badge-info ... gtin-supplier-badge"> above GTIN tables in #gtinCarousel */
 	.gtin-supplier-badge {
-		font-size: large;
-		width: 100%;
-		opacity: 0.8;
+	    font-size: large;
+	    width: 100%;
+	    opacity: 0.8;
 	}
 
 	/* Target: Table header <thead class="gtin-table-thead"> inside #datatable-gtinu and #datatable-gtinu-2 */
 	.gtin-table-thead,
 	#datatable-gtinu_wrapper .dataTables_scrollHeadInner table thead,
 	#datatable-gtinu-2_wrapper .dataTables_scrollHeadInner table thead {
-		background: snow;
-		font-size: x-small;
+	    background: snow;
+	    font-size: x-small;
 	}
 
 	/* Target: "New" status button <button class="... btnGTINNew"> in #datatable-gtinu and #datatable-gtinu-2 */
 	.btnGTINNew {
-		color: darkblue;
+	    color: darkblue;
 	}
 
 	/* Target: Existing row "New" status button <button class="... btnGTINNew gtin-btn-hidden"> hidden by default */
 	.gtin-btn-hidden {
-		display: none;
+	    display: none;
 	}
 
 	/* Target: "New main" status button <button class="... btnGTINMain"> in #datatable-gtinu and #datatable-gtinu-2 */
 	.btnGTINMain {
-		color: darkgreen;
-		display: none;
+	    color: darkgreen;
+	    display: none;
 	}
 
 	/* Target: "Old main" status button <button class="... btnGTINSec"> in #datatable-gtinu and #datatable-gtinu-2 */
 	.btnGTINSec {
-		color: darkorange;
-		display: none;
+	    color: darkorange;
+	    display: none;
 	}
 
 	/* Target: "Delete" status button <button class="... btnGTINRemove"> in #datatable-gtinu and #datatable-gtinu-2 */
 	.btnGTINRemove {
-		color: darkred;
-		display: none;
+	    color: darkred;
+	    display: none;
 	}
 
 	/* Target: Info modal trigger button <a class="... gtin-info-modal-btn"> inside .tdExtra */
 	.gtin-info-modal-btn {
-		background: lightgray;
-		text-align: center;
-		font-size: small;
+	    background: lightgray;
+	    text-align: center;
+	    font-size: small;
 	}
 
 	/* Target: Prepend calendar label button <a class="... gtin-main-date-label-btn"> ("Set as main on") inside #newMainGtinMode */
 	.gtin-main-date-label-btn {
-		background: snow;
-		text-align: center;
-		font-size: small;
+	    background: snow;
+	    text-align: center;
+	    font-size: small;
 	}
 
 	/* Target: New main GTIN datepicker input group <div id="newMainGtinMode"> and <div id="newMainGtinMode2"> (hidden by default) */
 	#newMainGtinMode,
 	#newMainGtinMode2 {
-		display: none;
+	    display: none;
 	}
 
 	/* Target: Undo deletion link <a class="undo-row"> inside #datatable-gtinu and #datatable-gtinu-2 (hidden by default) */
 	#datatable-gtinu .undo-row,
 	#datatable-gtinu-2 .undo-row {
-		display: none;
+	    display: none;
 	}
 
 	/* Target: Invalid GTIN error message label <label id="gtinErrorMsge"> inside #modal_gtin (hidden by default) */
 	#gtinErrorMsge {
-		display: none;
+	    display: none;
 	}
 
 	/* Target: DataTables scrollBody container for #datatable-gtinu and #datatable-gtinu-2 to apply single beautify-scroll scrollbar */
 	#datatable-gtinu_wrapper .dataTables_scrollBody,
 	#datatable-gtinu-2_wrapper .dataTables_scrollBody {
-		overflow-y: auto !important;
-		overflow-x: hidden !important;
-		scrollbar-width: thin;
-		scrollbar-color: #adb5bd #f1f1f1;
+	    overflow-y: auto !important;
+	    overflow-x: hidden !important;
+	    scrollbar-width: thin;
+	    scrollbar-color: #adb5bd #f1f1f1;
 	}
 
 	#datatable-gtinu_wrapper .dataTables_scrollBody::-webkit-scrollbar,
 	#datatable-gtinu-2_wrapper .dataTables_scrollBody::-webkit-scrollbar {
-		width: 6px;
-		height: 6px;
+	    width: 6px;
+	    height: 6px;
 	}
 
 	#datatable-gtinu_wrapper .dataTables_scrollBody::-webkit-scrollbar-track,
 	#datatable-gtinu-2_wrapper .dataTables_scrollBody::-webkit-scrollbar-track {
-		background: #f1f1f1;
-		border-radius: 4px;
+	    background: #f1f1f1;
+	    border-radius: 4px;
 	}
 
 	#datatable-gtinu_wrapper .dataTables_scrollBody::-webkit-scrollbar-thumb,
 	#datatable-gtinu-2_wrapper .dataTables_scrollBody::-webkit-scrollbar-thumb {
-		background-color: #adb5bd;
-		border-radius: 4px;
+	    background-color: #adb5bd;
+	    border-radius: 4px;
 	}
 
 	#datatable-gtinu_wrapper .dataTables_scrollBody::-webkit-scrollbar-thumb:hover,
 	#datatable-gtinu-2_wrapper .dataTables_scrollBody::-webkit-scrollbar-thumb:hover {
-		background-color: #6c757d;
+	    background-color: #6c757d;
 	}
 
 	/* Target: Column width enforcement (5%, 15%, 20%, 55%, 5%) across both scrollHead and scrollBody of #datatable-gtinu and #datatable-gtinu-2 */
@@ -227,49 +211,70 @@
 	#datatable-gtinu-2_wrapper .dataTables_scrollHeadInner table thead th:nth-child(1),
 	#datatable-gtinu tbody td:nth-child(1),
 	#datatable-gtinu-2 tbody td:nth-child(1) {
-		width: 5% !important;
-		text-align: center;
-		vertical-align: middle;
+	    width: 5% !important;
+	    text-align: center;
+	    vertical-align: middle;
 	}
 
 	#datatable-gtinu_wrapper .dataTables_scrollHeadInner table thead th:nth-child(2),
 	#datatable-gtinu-2_wrapper .dataTables_scrollHeadInner table thead th:nth-child(2),
 	#datatable-gtinu tbody td:nth-child(2),
 	#datatable-gtinu-2 tbody td:nth-child(2) {
-		width: 15% !important;
-		text-align: center;
-		vertical-align: middle;
+	    width: 15% !important;
+	    text-align: center;
+	    vertical-align: middle;
 	}
 
 	#datatable-gtinu_wrapper .dataTables_scrollHeadInner table thead th:nth-child(3),
 	#datatable-gtinu-2_wrapper .dataTables_scrollHeadInner table thead th:nth-child(3),
 	#datatable-gtinu tbody td:nth-child(3),
 	#datatable-gtinu-2 tbody td:nth-child(3) {
-		width: 20% !important;
-		vertical-align: middle;
+	    width: 20% !important;
+	    vertical-align: middle;
 	}
 
 	#datatable-gtinu_wrapper .dataTables_scrollHeadInner table thead th:nth-child(4),
 	#datatable-gtinu-2_wrapper .dataTables_scrollHeadInner table thead th:nth-child(4),
 	#datatable-gtinu tbody td:nth-child(4),
 	#datatable-gtinu-2 tbody td:nth-child(4) {
-		width: 55% !important;
-		vertical-align: middle;
+	    width: 55% !important;
+	    vertical-align: middle;
 	}
 
 	#datatable-gtinu_wrapper .dataTables_scrollHeadInner table thead th:nth-child(5),
 	#datatable-gtinu-2_wrapper .dataTables_scrollHeadInner table thead th:nth-child(5),
 	#datatable-gtinu tbody td:nth-child(5),
 	#datatable-gtinu-2 tbody td:nth-child(5) {
-		width: 5% !important;
-		text-align: center;
-		vertical-align: middle;
+	    width: 5% !important;
+	    text-align: center;
+	    vertical-align: middle;
+	}
+
+	.modal-text p {
+	    font-size: small !important;
+	}
+
+	.modal-text p span {
+	    font-size: larger !important;
+	    color: red;
+	}
+
+	/* Target: Keyframe animation filling .gtin-overlay-progress-bar from 0% to 100% while #loadingIndicator is visible */
+	@keyframes gtinOverlayProgressFill {
+	    0% {
+	        width: 0%;
+	    }
+	
+	    100% {
+	        width: 100%;
+	    }
 	}
 </style>
+
 <script>
 	/**
-	* Initialize GTIN input tables in overlay panel
-	*/
+	 * Initialize GTIN input tables in overlay panel
+	 */
 	function datatableGtinInputInit() {
 		var $tables = $('#datatable-gtinu, #datatable-gtinu-2');
 		if (!$tables.length || !$.fn.dataTable) {
@@ -310,467 +315,483 @@
 	}
 </script>
 
-<!-- Start - Subpanel - Measurement Data -->
-<div id="section1" class="row">
-	<div class="col-lg-12">
-		<section class="card card-transparent mb-4">
-			<header class="card-header">
-				<h2 class="card-title">Measurement Data</h2>
-				<p class="card-subtitle"></p>
-			</header>
-			<div class="card-body">
-				<div class="row new-uom">
-					<div class="col-lg-10 offset-lg-1">
-						<section class="card card-featured card-featured-success mb-4">
-							<header class="card-header">
-								<div class="card-actions">
-									<span class="badge badge-success" data-toggle="tooltip" data-placement="bottom"
-										title="Flag indicating which Unit of Measure (UoM) is used as the base UoM that will be used as the stock keeping unit. It must always be the smallest UoM of that product. Is expressed in EA (Each) or KG (Kilogram).">Base
-										UoM</span>
-									<!-- <a href="#" class="card-action card-action-toggle" data-card-toggle></a> -->
-								</div>
+		<!-- Start - Subpanel - Measurement Data -->
+		<div id="section1" class="row">
+			<div class="col-lg-12">
+				<section class="card card-transparent mb-4">
+					<header class="card-header">
+						<h2 class="card-title">Measurement Data</h2>
+						<p class="card-subtitle"></p>
+					</header>
+					<div class="card-body">
+						<div class="row new-uom">
+							<div class="col-lg-10 offset-lg-1">
+								<section class="card card-featured card-featured-success mb-4">
+									<header class="card-header">
+										<div class="card-actions">
+											<span class="badge badge-success" data-toggle="tooltip"
+												data-placement="bottom"
+												title="Flag indicating which Unit of Measure (UoM) is used as the base UoM that will be used as the stock keeping unit. It must always be the smallest UoM of that product. Is expressed in EA (Each) or KG (Kilogram).">Base
+												UoM</span>
+											<!-- <a href="#" class="card-action card-action-toggle" data-card-toggle></a> -->
+										</div>
 
-								<h2 class="card-title">EA</h2>
-								<!-- <p class="card-subtitle">Base UoM</p> -->
-							</header>
-							<div class="card-body pl-3 pb-1 pt-0 pr-3">
-								<!-- Start: ID and GTIN values -->
-								<div class="row" style="background: linen;">
-									<div class="col-lg-3 pl-1 p-0 offset-lg-2">
-										<div class="form-group p-2 text-center">
-											<label class="m-0 uom-field-label">Main GTIN</label>
-											<div class="input-group">
-												<select id="f13" class="form-control form-control-sm mb-0 text-center">
-													<option value="1234567890231" selected>1234567890231
-													</option>
-													<option value="1234567265623">1234567265623</option>
-													<option value="1234564515225">1234564515225</option>
-													<option value="1234561227859">1234561227859</option>
-													<option value="1234561965468">1234561965468</option>
-												</select>
-												<span class="input-group-append">
-													<a class="btn-tertiary openCustomPanel text-center"
-														data-original-title="" title="Open GTIN details" href="#"
-														onclick="App.FVUom.openOverlayPanel(0); return false;"><i
-															class="fas fa-users"></i></a>
-												</span>
-											</div>
-										</div>
-									</div>
-									<div class="col-lg-3 pl-1 p-0">
-										<div class="form-group p-2 text-center">
-											<label class="m-0 uom-field-label">Nbr of lower
-												levels</label>
-											<input type="text" class="form-control form-control-sm text-center"
-												autocomplete="off" autocorrect="off" spellcheck="false"
-												value="1232,000">
-										</div>
-									</div>
-									<div class="col-lg-3 pl-1 p-0">
-										<div class="form-group p-2 text-center">
-											<label class="m-0 uom-field-label">Hope code</label>
-											<input type="text" class="form-control form-control-sm text-center"
-												autocomplete="off" autocorrect="off" spellcheck="false" value="1234854">
-										</div>
-									</div>
-								</div>
-								<!-- End: ID and GTIN values -->
-								<!-- Start: Flags -->
-								<div class="row">
-									<div class="col-lg-12 pl-1" style="background: ghostwhite;">
-										<div class="row pb-1 pt-2">
-											<div class="col-sm-2 offset-lg-3 checkbox-custom checkbox-default">
-												<input type="checkbox" checked id="chkSales">
-												<label for="chkSales">Sales</label>
-											</div>
-											<div class="col-sm-2 checkbox-custom checkbox-default">
-												<input type="checkbox" id="chkPO">
-												<label for="chkPO">PO</label>
-											</div>
-											<div class="col-sm-2 checkbox-custom checkbox-default">
-												<input type="checkbox" id="chkDeliv">
-												<label for="chkDeliv">Deliv</label>
-											</div>
-											<div class="col-sm-2 checkbox-custom checkbox-default">
-												<input type="checkbox" id="chkSCF">
-												<label for="chkSCF">SCF</label>
-											</div>
-										</div>
-									</div>
-								</div>
-								<!-- End: Flags -->
-								<div class="row">
-									<!-- Start: Weight and volume -->
-									<div class="col-lg-6 p-4">
-										<table class="table table-responsive-md table-sm mb-0">
-											<thead>
-												<tr>
-													<th style="width: 40%;">
-														<button type="button" class="btn btn-xs btn-transparent"
-															style="width:100%"><i class="fa fa-weight-hanging"></i>
-															Weight</button>
-													</th>
-													<th style="width: 60%;">
-														<select class="form-control form-control-sm mb-0 text-center">
-															<option></option>
-															<option selected>KG - Kilogram
+										<h2 class="card-title">EA</h2>
+										<!-- <p class="card-subtitle">Base UoM</p> -->
+									</header>
+									<div class="card-body pl-3 pb-1 pt-0 pr-3">
+										<!-- Start: ID and GTIN values -->
+										<div class="row" style="background: linen;">
+											<div class="col-lg-3 pl-1 p-0 offset-lg-2">
+												<div class="form-group p-2 text-center">
+													<label class="m-0 uom-field-label">Main GTIN</label>
+													<div class="input-group">
+														<select id="f13"
+															class="form-control form-control-sm mb-0 text-center">
+															<option value="1234567890231" selected>1234567890231
 															</option>
-															<option>G - Gram</option>
+															<option value="1234567265623">1234567265623</option>
+															<option value="1234564515225">1234564515225</option>
+															<option value="1234561227859">1234561227859</option>
+															<option value="1234561965468">1234561965468</option>
 														</select>
-
-													</th>
-												</tr>
-											</thead>
-											<tbody>
-												<tr>
-													<td class="text-right uom-field-label">
-														Net
-													</td>
-													<td>
-														<input id="f2" type="text" name="wnet"
-															class="form-control form-control-sm text-right"
-															autocomplete="off" spellcheck="false" autocorrect="off"
-															value="2384,255">
-													</td>
-												</tr>
-												<tr>
-													<td class="text-right uom-field-label">
-														Gross
-													</td>
-													<td>
-														<input type="text" name="wgross"
-															class="form-control form-control-sm text-right"
-															autocomplete="off" spellcheck="false" autocorrect="off"
-															value="3258,965">
-													</td>
-												</tr>
-											</tbody>
-										</table>
-										<table class="table table-responsive-md table-sm mb-0">
-											<thead>
-												<tr>
-													<th style="width: 40%;">
-														<button type="button" class="btn btn-xs btn-transparent"
-															style="width:100%"><i class="fa fa-cube"></i>
-															Volume</button>
-													</th>
-													<th style="width: 60%;">
-														<div class="input-group">
-															<span class="input-group-prepend">
-																<select class="form-control form-control-sm mb-0"
-																	style="background-color: floralwhite;text-align: center;">
-																	<option value=""></option>
-																	<option value="CDM" selected>CDM
-																	</option>
-																</select>
-															</span>
-															<input type="text" name="vol"
-																class="form-control form-control-sm text-right"
-																autocomplete="off" spellcheck="false" autocorrect="off"
-																value="156312,251">
-														</div>
-													</th>
-												</tr>
-											</thead>
-											<tbody>
-											</tbody>
-										</table>
-									</div>
-									<!-- End: Weight and volume -->
-									<!-- Start: Dimensions -->
-									<div class="col-lg-6 p-4">
-										<table class="table table-responsive-md table-sm mb-0">
-											<thead>
-												<tr>
-													<th style="width: 40%;">
-														<button type="button" class="btn btn-xs btn-transparent"
-															style="width:100%"><i class="fa fa-ruler-combined"></i>
-															Dimensions</button>
-													</th>
-													<th style="width: 60%;">
-														<select class="form-control form-control-sm mb-0 text-center">
-															<option></option>
-															<option>CM - Centimeter</option>
-															<option>M - Meter</option>
-															<option selected>DM - Decimeter
-															</option>
-															<option>MM - Milimeter</option>
-														</select>
-													</th>
-												</tr>
-											</thead>
-											<tbody>
-												<tr>
-													<td class="text-right uom-field-label">
-														Length
-													</td>
-													<td>
-														<input type="text" name="dleng"
-															class="form-control form-control-sm text-right"
-															autocomplete="off" spellcheck="false" autocorrect="off"
-															value="128,965">
-													</td>
-												</tr>
-												<tr>
-													<td class="text-right uom-field-label">
-														Width
-													</td>
-													<td>
-														<input type="text" name="dwidt"
-															class="form-control form-control-sm text-right"
-															autocomplete="off" spellcheck="false" autocorrect="off"
-															value="150,115">
-													</td>
-												</tr>
-												<tr>
-													<td class="text-right uom-field-label">
-														Height
-													</td>
-													<td>
-														<input type="text" name="dheig"
-															class="form-control form-control-sm text-right"
-															autocomplete="off" spellcheck="false" autocorrect="off"
-															value="899,999">
-													</td>
-												</tr>
-											</tbody>
-										</table>
-									</div>
-									<!-- End: Dimensions -->
-								</div>
-							</div>
-						</section>
-					</div>
-				</div>
-				<div class="row new-uom">
-					<div class="col-lg-10 offset-lg-1">
-						<section class="card card-featured mb-4">
-							<header class="card-header">
-								<div class="card-actions">
-									<span class="badge badge-info" data-toggle="tooltip" data-placement="bottom"
-										title="Unit of measure that can be entered alternatively to the base unit of measure and represents the different levels of the product hierarchy (case, layer, pallet, ...)">Alt.
-										UoM: EA</span>
-									<!-- <a href="#" class="card-action card-action-toggle" data-card-toggle></a> -->
-								</div>
-
-								<h2 class="card-title">CV</h2>
-								<!-- <p class="card-subtitle">Base UoM</p> -->
-							</header>
-							<div class="card-body pl-3 pb-1 pt-0 pr-3">
-								<!-- Start: ID and GTIN values -->
-								<div class="row" style="background: linen;">
-									<div class="col-lg-3 pl-1 p-0 offset-lg-2">
-										<div class="form-group p-2 text-center">
-											<label class="m-0 uom-field-label">Main GTIN</label>
-											<div class="input-group">
-												<select class="form-control form-control-sm mb-0 text-center">
-													<option value="1234567890231">1234567890231
-													</option>
-													<option value="1234567890231">1234567265623</option>
-													<option value="1234567890231">1234564515225</option>
-													<option value="1234567890231" selected>1234561227859
-													</option>
-													<option value="1234567890231">1234561965468</option>
-												</select>
-												<span class="input-group-append">
-													<a class="btn-tertiary openCustomPanel text-center"
-														data-original-title="" title="Open GTIN details" href="#"
-														onclick="App.FVUom.openOverlayPanel(0); return false;"><i
-															class="fas fa-users"></i></a>
-												</span>
+														<span class="input-group-append">
+															<a class="btn-tertiary openCustomPanel text-center"
+																data-original-title="" title="Open GTIN details"
+																href="#"
+><i
+																	class="fas fa-users"></i></a>
+														</span>
+													</div>
+												</div>
+											</div>
+											<div class="col-lg-3 pl-1 p-0">
+												<div class="form-group p-2 text-center">
+													<label class="m-0 uom-field-label">Nbr of lower
+														levels</label>
+													<input type="text" class="form-control form-control-sm text-center"
+														autocomplete="off" autocorrect="off" spellcheck="false"
+														value="1232,000">
+												</div>
+											</div>
+											<div class="col-lg-3 pl-1 p-0">
+												<div class="form-group p-2 text-center">
+													<label class="m-0 uom-field-label">Hope code</label>
+													<input type="text" class="form-control form-control-sm text-center"
+														autocomplete="off" autocorrect="off" spellcheck="false"
+														value="1234854">
+												</div>
 											</div>
 										</div>
-									</div>
-									<div class="col-lg-3 pl-1 p-0">
-										<div class="form-group p-2 text-center">
-											<label class="m-0 uom-field-label">Nbr of lower
-												levels</label>
-											<input type="text" class="form-control form-control-sm text-center"
-												autocomplete="off" spellcheck="false" autocorrect="off"
-												value="1232,000">
-										</div>
-									</div>
-									<div class="col-lg-3 pl-1 p-0">
-										<div class="form-group p-2 text-center">
-											<label class="m-0 uom-field-label">Hope code</label>
-											<input type="text" class="form-control form-control-sm text-center"
-												autocomplete="off" spellcheck="false" autocorrect="off" value="1234854">
-										</div>
-									</div>
-								</div>
-								<!-- End: ID and GTIN values -->
-								<!-- Start: Flags -->
-								<div class="row">
-									<div class="col-lg-12 pl-1" style="background: ghostwhite;">
-										<div class="row pb-1 pt-2">
-											<div class="col-sm-2 offset-lg-3 checkbox-custom checkbox-default">
-												<input type="checkbox" checked id="chkSales">
-												<label for="chkSales">Sales</label>
-											</div>
-											<div class="col-sm-2 checkbox-custom checkbox-default">
-												<input type="checkbox" id="chkPO">
-												<label for="chkPO">PO</label>
-											</div>
-											<div class="col-sm-2 checkbox-custom checkbox-default">
-												<input type="checkbox" id="chkDeliv">
-												<label for="chkDeliv">Deliv</label>
-											</div>
-											<div class="col-sm-2 checkbox-custom checkbox-default">
-												<input type="checkbox" id="chkSCF">
-												<label for="chkSCF">SCF</label>
+										<!-- End: ID and GTIN values -->
+										<!-- Start: Flags -->
+										<div class="row">
+											<div class="col-lg-12 pl-1" style="background: ghostwhite;">
+												<div class="row pb-1 pt-2">
+													<div class="col-sm-2 offset-lg-3 checkbox-custom checkbox-default">
+														<input type="checkbox" checked id="chkSales">
+														<label for="chkSales">Sales</label>
+													</div>
+													<div class="col-sm-2 checkbox-custom checkbox-default">
+														<input type="checkbox" id="chkPO">
+														<label for="chkPO">PO</label>
+													</div>
+													<div class="col-sm-2 checkbox-custom checkbox-default">
+														<input type="checkbox" id="chkDeliv">
+														<label for="chkDeliv">Deliv</label>
+													</div>
+													<div class="col-sm-2 checkbox-custom checkbox-default">
+														<input type="checkbox" id="chkSCF">
+														<label for="chkSCF">SCF</label>
+													</div>
+												</div>
 											</div>
 										</div>
-									</div>
-								</div>
-								<!-- End: Flags -->
-								<div class="row">
-									<!-- Start: Weight and volume -->
-									<div class="col-lg-6 p-4">
-										<table class="table table-responsive-md table-sm mb-0">
-											<thead>
-												<tr>
-													<th style="width: 40%;">
-														<button type="button" class="btn btn-xs btn-transparent"
-															style="width:100%"><i class="fa fa-weight-hanging"></i>
-															Weight</button>
-													</th>
-													<th style="width: 60%;">
-														<select class="form-control form-control-sm mb-0 text-center">
-															<option></option>
-															<option selected>KG - Kilogram
-															</option>
-															<option>G - Gram</option>
-														</select>
-													</th>
-												</tr>
-											</thead>
-											<tbody>
-												<tr>
-													<td class="text-right uom-field-label">
-														Net
-													</td>
-													<td>
-														<input type="text" name="wnet"
-															class="form-control form-control-sm text-right"
-															autocomplete="off" spellcheck="false" autocorrect="off"
-															value="2384,255">
-													</td>
-												</tr>
-												<tr>
-													<td class="text-right uom-field-label">
-														Gross
-													</td>
-													<td>
-														<input type="text" name="wgross"
-															class="form-control form-control-sm text-right"
-															autocomplete="off" spellcheck="false" autocorrect="off"
-															value="3258,965">
-													</td>
-												</tr>
-											</tbody>
-										</table>
-										<table class="table table-responsive-md table-sm mb-0">
-											<thead>
-												<tr>
-													<th style="width: 40%;">
-														<button type="button" class="btn btn-xs btn-transparent"
-															style="width:100%"><i class="fa fa-cube"></i>
-															Volume</button>
-													</th>
-													<th style="width: 60%;">
-														<div class="input-group">
-															<span class="input-group-prepend">
+										<!-- End: Flags -->
+										<div class="row">
+											<!-- Start: Weight and volume -->
+											<div class="col-lg-6 p-4">
+												<table class="table table-responsive-md table-sm mb-0">
+													<thead>
+														<tr>
+															<th style="width: 40%;">
+																<button type="button" class="btn btn-xs btn-transparent"
+																	style="width:100%"><i
+																		class="fa fa-weight-hanging"></i>
+																	Weight</button>
+															</th>
+															<th style="width: 60%;">
 																<select
-																	class="form-control form-control-sm mb-0 text-center"
-																	style="background-color: floralwhite;">
-																	<option value=""></option>
-																	<option value="CDM" selected>CDM
+																	class="form-control form-control-sm mb-0 text-center">
+																	<option></option>
+																	<option selected>KG - Kilogram
 																	</option>
+																	<option>G - Gram</option>
 																</select>
-															</span>
-															<input type="text" name="vol"
-																class="form-control form-control-sm text-right"
-																autocomplete="off" spellcheck="false" autocorrect="off"
-																value="156312,251">
-														</div>
-													</th>
-												</tr>
-											</thead>
-											<tbody>
-											</tbody>
-										</table>
+
+															</th>
+														</tr>
+													</thead>
+													<tbody>
+														<tr>
+															<td class="text-right uom-field-label">
+																Net
+															</td>
+															<td>
+																<input id="f2" type="text" name="wnet"
+																	class="form-control form-control-sm text-right"
+																	autocomplete="off" spellcheck="false"
+																	autocorrect="off" value="2384,255">
+															</td>
+														</tr>
+														<tr>
+															<td class="text-right uom-field-label">
+																Gross
+															</td>
+															<td>
+																<input type="text" name="wgross"
+																	class="form-control form-control-sm text-right"
+																	autocomplete="off" spellcheck="false"
+																	autocorrect="off" value="3258,965">
+															</td>
+														</tr>
+													</tbody>
+												</table>
+												<table class="table table-responsive-md table-sm mb-0">
+													<thead>
+														<tr>
+															<th style="width: 40%;">
+																<button type="button" class="btn btn-xs btn-transparent"
+																	style="width:100%"><i class="fa fa-cube"></i>
+																	Volume</button>
+															</th>
+															<th style="width: 60%;">
+																<div class="input-group">
+																	<span class="input-group-prepend">
+																		<select
+																			class="form-control form-control-sm mb-0"
+																			style="background-color: floralwhite;text-align: center;">
+																			<option value=""></option>
+																			<option value="CDM" selected>CDM
+																			</option>
+																		</select>
+																	</span>
+																	<input type="text" name="vol"
+																		class="form-control form-control-sm text-right"
+																		autocomplete="off" spellcheck="false"
+																		autocorrect="off" value="156312,251">
+																</div>
+															</th>
+														</tr>
+													</thead>
+													<tbody>
+													</tbody>
+												</table>
+											</div>
+											<!-- End: Weight and volume -->
+											<!-- Start: Dimensions -->
+											<div class="col-lg-6 p-4">
+												<table class="table table-responsive-md table-sm mb-0">
+													<thead>
+														<tr>
+															<th style="width: 40%;">
+																<button type="button" class="btn btn-xs btn-transparent"
+																	style="width:100%"><i
+																		class="fa fa-ruler-combined"></i>
+																	Dimensions</button>
+															</th>
+															<th style="width: 60%;">
+																<select
+																	class="form-control form-control-sm mb-0 text-center">
+																	<option></option>
+																	<option>CM - Centimeter</option>
+																	<option>M - Meter</option>
+																	<option selected>DM - Decimeter
+																	</option>
+																	<option>MM - Milimeter</option>
+																</select>
+															</th>
+														</tr>
+													</thead>
+													<tbody>
+														<tr>
+															<td class="text-right uom-field-label">
+																Length
+															</td>
+															<td>
+																<input type="text" name="dleng"
+																	class="form-control form-control-sm text-right"
+																	autocomplete="off" spellcheck="false"
+																	autocorrect="off" value="128,965">
+															</td>
+														</tr>
+														<tr>
+															<td class="text-right uom-field-label">
+																Width
+															</td>
+															<td>
+																<input type="text" name="dwidt"
+																	class="form-control form-control-sm text-right"
+																	autocomplete="off" spellcheck="false"
+																	autocorrect="off" value="150,115">
+															</td>
+														</tr>
+														<tr>
+															<td class="text-right uom-field-label">
+																Height
+															</td>
+															<td>
+																<input type="text" name="dheig"
+																	class="form-control form-control-sm text-right"
+																	autocomplete="off" spellcheck="false"
+																	autocorrect="off" value="899,999">
+															</td>
+														</tr>
+													</tbody>
+												</table>
+											</div>
+											<!-- End: Dimensions -->
+										</div>
 									</div>
-									<!-- End: Weight and volume -->
-									<!-- Start: Dimensions -->
-									<div class="col-lg-6 p-4">
-										<table class="table table-responsive-md table-sm mb-0">
-											<thead>
-												<tr>
-													<th style="width: 40%;">
-														<button type="button" class="btn btn-xs btn-transparent"
-															style="width:100%"><i class="fa fa-ruler-combined"></i>
-															Dimensions</button>
-													</th>
-													<th style="width: 60%;">
-														<select class="form-control form-control-sm mb-0 text-center">
-															<option></option>
-															<option>CM - Centimeter</option>
-															<option>M - Meter</option>
-															<option selected>DM - Decimeter
-															</option>
-															<option>MM - Milimeter</option>
-														</select>
-													</th>
-												</tr>
-											</thead>
-											<tbody>
-												<tr>
-													<td class="text-right uom-field-label">
-														Length
-													</td>
-													<td>
-														<input type="text" name="dleng"
-															class="form-control form-control-sm text-right"
-															autocomplete="off" spellcheck="false" autocorrect="off"
-															value="128,965">
-													</td>
-												</tr>
-												<tr>
-													<td class="text-right uom-field-label">
-														Width
-													</td>
-													<td>
-														<input type="text" name="dwidt"
-															class="form-control form-control-sm text-right"
-															autocomplete="off" spellcheck="false" autocorrect="off"
-															value="150,115">
-													</td>
-												</tr>
-												<tr>
-													<td class="text-right uom-field-label">
-														Height
-													</td>
-													<td>
-														<input type="text" name="dheig"
-															class="form-control form-control-sm text-right"
-															autocomplete="off" spellcheck="false" autocorrect="off"
-															value="899,999">
-													</td>
-												</tr>
-											</tbody>
-										</table>
-									</div>
-									<!-- End: Dimensions -->
-								</div>
+								</section>
 							</div>
-						</section>
+						</div>
+						<div class="row new-uom">
+							<div class="col-lg-10 offset-lg-1">
+								<section class="card card-featured mb-4">
+									<header class="card-header">
+										<div class="card-actions">
+											<span class="badge badge-info" data-toggle="tooltip" data-placement="bottom"
+												title="Unit of measure that can be entered alternatively to the base unit of measure and represents the different levels of the product hierarchy (case, layer, pallet, ...)">Alt.
+												UoM: EA</span>
+											<!-- <a href="#" class="card-action card-action-toggle" data-card-toggle></a> -->
+										</div>
+
+										<h2 class="card-title">CV</h2>
+										<!-- <p class="card-subtitle">Base UoM</p> -->
+									</header>
+									<div class="card-body pl-3 pb-1 pt-0 pr-3">
+										<!-- Start: ID and GTIN values -->
+										<div class="row" style="background: linen;">
+											<div class="col-lg-3 pl-1 p-0 offset-lg-2">
+												<div class="form-group p-2 text-center">
+													<label class="m-0 uom-field-label">Main GTIN</label>
+													<div class="input-group">
+														<select class="form-control form-control-sm mb-0 text-center">
+															<option value="1234567890231">1234567890231
+															</option>
+															<option value="1234567890231">1234567265623</option>
+															<option value="1234567890231">1234564515225</option>
+															<option value="1234567890231" selected>1234561227859
+															</option>
+															<option value="1234567890231">1234561965468</option>
+														</select>
+														<span class="input-group-append">
+															<a class="btn-tertiary openCustomPanel text-center"
+																data-original-title="" title="Open GTIN details"
+																href="#"
+><i
+																	class="fas fa-users"></i></a>
+														</span>
+													</div>
+												</div>
+											</div>
+											<div class="col-lg-3 pl-1 p-0">
+												<div class="form-group p-2 text-center">
+													<label class="m-0 uom-field-label">Nbr of lower
+														levels</label>
+													<input type="text" class="form-control form-control-sm text-center"
+														autocomplete="off" spellcheck="false" autocorrect="off"
+														value="1232,000">
+												</div>
+											</div>
+											<div class="col-lg-3 pl-1 p-0">
+												<div class="form-group p-2 text-center">
+													<label class="m-0 uom-field-label">Hope code</label>
+													<input type="text" class="form-control form-control-sm text-center"
+														autocomplete="off" spellcheck="false" autocorrect="off"
+														value="1234854">
+												</div>
+											</div>
+										</div>
+										<!-- End: ID and GTIN values -->
+										<!-- Start: Flags -->
+										<div class="row">
+											<div class="col-lg-12 pl-1" style="background: ghostwhite;">
+												<div class="row pb-1 pt-2">
+													<div class="col-sm-2 offset-lg-3 checkbox-custom checkbox-default">
+														<input type="checkbox" checked id="chkSales">
+														<label for="chkSales">Sales</label>
+													</div>
+													<div class="col-sm-2 checkbox-custom checkbox-default">
+														<input type="checkbox" id="chkPO">
+														<label for="chkPO">PO</label>
+													</div>
+													<div class="col-sm-2 checkbox-custom checkbox-default">
+														<input type="checkbox" id="chkDeliv">
+														<label for="chkDeliv">Deliv</label>
+													</div>
+													<div class="col-sm-2 checkbox-custom checkbox-default">
+														<input type="checkbox" id="chkSCF">
+														<label for="chkSCF">SCF</label>
+													</div>
+												</div>
+											</div>
+										</div>
+										<!-- End: Flags -->
+										<div class="row">
+											<!-- Start: Weight and volume -->
+											<div class="col-lg-6 p-4">
+												<table class="table table-responsive-md table-sm mb-0">
+													<thead>
+														<tr>
+															<th style="width: 40%;">
+																<button type="button" class="btn btn-xs btn-transparent"
+																	style="width:100%"><i
+																		class="fa fa-weight-hanging"></i>
+																	Weight</button>
+															</th>
+															<th style="width: 60%;">
+																<select
+																	class="form-control form-control-sm mb-0 text-center">
+																	<option></option>
+																	<option selected>KG - Kilogram
+																	</option>
+																	<option>G - Gram</option>
+																</select>
+															</th>
+														</tr>
+													</thead>
+													<tbody>
+														<tr>
+															<td class="text-right uom-field-label">
+																Net
+															</td>
+															<td>
+																<input type="text" name="wnet"
+																	class="form-control form-control-sm text-right"
+																	autocomplete="off" spellcheck="false"
+																	autocorrect="off" value="2384,255">
+															</td>
+														</tr>
+														<tr>
+															<td class="text-right uom-field-label">
+																Gross
+															</td>
+															<td>
+																<input type="text" name="wgross"
+																	class="form-control form-control-sm text-right"
+																	autocomplete="off" spellcheck="false"
+																	autocorrect="off" value="3258,965">
+															</td>
+														</tr>
+													</tbody>
+												</table>
+												<table class="table table-responsive-md table-sm mb-0">
+													<thead>
+														<tr>
+															<th style="width: 40%;">
+																<button type="button" class="btn btn-xs btn-transparent"
+																	style="width:100%"><i class="fa fa-cube"></i>
+																	Volume</button>
+															</th>
+															<th style="width: 60%;">
+																<div class="input-group">
+																	<span class="input-group-prepend">
+																		<select
+																			class="form-control form-control-sm mb-0 text-center"
+																			style="background-color: floralwhite;">
+																			<option value=""></option>
+																			<option value="CDM" selected>CDM
+																			</option>
+																		</select>
+																	</span>
+																	<input type="text" name="vol"
+																		class="form-control form-control-sm text-right"
+																		autocomplete="off" spellcheck="false"
+																		autocorrect="off" value="156312,251">
+																</div>
+															</th>
+														</tr>
+													</thead>
+													<tbody>
+													</tbody>
+												</table>
+											</div>
+											<!-- End: Weight and volume -->
+											<!-- Start: Dimensions -->
+											<div class="col-lg-6 p-4">
+												<table class="table table-responsive-md table-sm mb-0">
+													<thead>
+														<tr>
+															<th style="width: 40%;">
+																<button type="button" class="btn btn-xs btn-transparent"
+																	style="width:100%"><i
+																		class="fa fa-ruler-combined"></i>
+																	Dimensions</button>
+															</th>
+															<th style="width: 60%;">
+																<select
+																	class="form-control form-control-sm mb-0 text-center">
+																	<option></option>
+																	<option>CM - Centimeter</option>
+																	<option>M - Meter</option>
+																	<option selected>DM - Decimeter
+																	</option>
+																	<option>MM - Milimeter</option>
+																</select>
+															</th>
+														</tr>
+													</thead>
+													<tbody>
+														<tr>
+															<td class="text-right uom-field-label">
+																Length
+															</td>
+															<td>
+																<input type="text" name="dleng"
+																	class="form-control form-control-sm text-right"
+																	autocomplete="off" spellcheck="false"
+																	autocorrect="off" value="128,965">
+															</td>
+														</tr>
+														<tr>
+															<td class="text-right uom-field-label">
+																Width
+															</td>
+															<td>
+																<input type="text" name="dwidt"
+																	class="form-control form-control-sm text-right"
+																	autocomplete="off" spellcheck="false"
+																	autocorrect="off" value="150,115">
+															</td>
+														</tr>
+														<tr>
+															<td class="text-right uom-field-label">
+																Height
+															</td>
+															<td>
+																<input type="text" name="dheig"
+																	class="form-control form-control-sm text-right"
+																	autocomplete="off" spellcheck="false"
+																	autocorrect="off" value="899,999">
+															</td>
+														</tr>
+													</tbody>
+												</table>
+											</div>
+											<!-- End: Dimensions -->
+										</div>
+									</div>
+								</section>
+							</div>
+						</div>
 					</div>
-				</div>
+				</section>
 			</div>
-		</section>
-	</div>
-</div>
-<!-- End - Subpanel - Measurement Data -->
+		</div>
+		<!-- End - Subpanel - Measurement Data -->
+
 <!-- Start: overlay panel for GTIN details -->
 <div id="customOverlayPanel">
 	<div id="loadingIndicator" class="text-center p-4">
@@ -786,7 +807,7 @@
 			<div class="card-actions">
 				<!-- <a href="#" class="card-action card-action-toggle" data-card-toggle></a> -->
 				<a href="#" id="closeCustomPanel" class="card-action card-action-dismiss mt-3 mr-3"
-					onclick="App.FVUom.closeOverlayPanel(); return false;"></a>
+></a>
 			</div>
 			<h2 class="card-title" id="overlayPanelTitle">GTINs per supplier</h2>
 			<p class="card-subtitle d-inline-block mb-0" id="overlayPanelSubtitle">Scroll through all suppliers using
@@ -797,10 +818,10 @@
 				<button type="button" class="btn btn-default btn-xs dropdown-toggle" data-toggle="dropdown"><span
 						class="caret"></span></button>
 				<div class="dropdown-menu" role="menu">
-					<a class="dropdown-item text-1" href="#" onclick="App.FVUom.moveTo(0); return false;">0050013489
+					<a class="dropdown-item text-1" href="#">0050013489
 						-
 						Coca-Cola Company</a>
-					<a class="dropdown-item text-1" href="#" onclick="App.FVUom.moveTo(1); return false;">0051185194
+					<a class="dropdown-item text-1" href="#">0051185194
 						-
 						Unilever</a>
 				</div>
@@ -930,7 +951,7 @@
 																</td>
 																<td
 																	class="actions-hover actions-fade tCell-7 text-center">
-																	<a onclick="javascript:removeNew(this)"
+																	<a
 																		class="delete-row" data-original-title=""
 																		title="Remove new GTIN"><i
 																			class="far fa-trash-alt"></i></a>
@@ -971,11 +992,11 @@
 																<td class="tdExtra"></td>
 																<td
 																	class="actions-hover actions-fade tCell-7 text-center">
-																	<a onclick="javascript:markAsDeleted(this)"
+																	<a
 																		class="delete-row" data-original-title=""
 																		title="Mark for deletion"><i
 																			class="far fa-trash-alt"></i></a>
-																	<a onclick="javascript:undo(this)" class="undo-row"
+																	<a class="undo-row"
 																		data-original-title="" title="Undo changes"><i
 																			class="fa fa-undo"></i></a>
 																</td>
@@ -1015,11 +1036,11 @@
 																<td class="tdExtra"></td>
 																<td
 																	class="actions-hover actions-fade tCell-7 text-center">
-																	<a onclick="javascript:markAsDeleted(this)"
+																	<a
 																		class="delete-row" data-original-title=""
 																		title="Mark for deletion"><i
 																			class="far fa-trash-alt"></i></a>
-																	<a onclick="javascript:undo(this)" class="undo-row"
+																	<a class="undo-row"
 																		data-original-title="" title="Undo changes"><i
 																			class="fa fa-undo"></i></a>
 																</td>
@@ -1059,11 +1080,11 @@
 																<td class="tdExtra"></td>
 																<td
 																	class="actions-hover actions-fade tCell-7 text-center">
-																	<a onclick="javascript:markAsDeleted(this)"
+																	<a
 																		class="delete-row" data-original-title=""
 																		title="Mark for deletion"><i
 																			class="far fa-trash-alt"></i></a>
-																	<a onclick="javascript:undo(this)" class="undo-row"
+																	<a class="undo-row"
 																		data-original-title="" title="Undo changes"><i
 																			class="fa fa-undo"></i></a>
 																</td>
@@ -1103,11 +1124,11 @@
 																<td class="tdExtra"></td>
 																<td
 																	class="actions-hover actions-fade tCell-7 text-center">
-																	<a onclick="javascript:markAsDeleted(this)"
+																	<a
 																		class="delete-row" data-original-title=""
 																		title="Mark for deletion"><i
 																			class="far fa-trash-alt"></i></a>
-																	<a onclick="javascript:undo(this)" class="undo-row"
+																	<a class="undo-row"
 																		data-original-title="" title="Undo changes"><i
 																			class="fa fa-undo"></i></a>
 																</td>
@@ -1147,11 +1168,11 @@
 																<td class="tdExtra"></td>
 																<td
 																	class="actions-hover actions-fade tCell-7 text-center">
-																	<a onclick="javascript:markAsDeleted(this)"
+																	<a
 																		class="delete-row" data-original-title=""
 																		title="Mark for deletion"><i
 																			class="far fa-trash-alt"></i></a>
-																	<a onclick="javascript:undo(this)" class="undo-row"
+																	<a class="undo-row"
 																		data-original-title="" title="Undo changes"><i
 																			class="fa fa-undo"></i></a>
 																</td>
@@ -1191,11 +1212,11 @@
 																<td class="tdExtra"></td>
 																<td
 																	class="actions-hover actions-fade tCell-7 text-center">
-																	<a onclick="javascript:markAsDeleted(this)"
+																	<a
 																		class="delete-row" data-original-title=""
 																		title="Mark for deletion"><i
 																			class="far fa-trash-alt"></i></a>
-																	<a onclick="javascript:undo(this)" class="undo-row"
+																	<a class="undo-row"
 																		data-original-title="" title="Undo changes"><i
 																			class="fa fa-undo"></i></a>
 																</td>
@@ -1235,11 +1256,11 @@
 																<td class="tdExtra"></td>
 																<td
 																	class="actions-hover actions-fade tCell-7 text-center">
-																	<a onclick="javascript:markAsDeleted(this)"
+																	<a
 																		class="delete-row" data-original-title=""
 																		title="Mark for deletion"><i
 																			class="far fa-trash-alt"></i></a>
-																	<a onclick="javascript:undo(this)" class="undo-row"
+																	<a class="undo-row"
 																		data-original-title="" title="Undo changes"><i
 																			class="fa fa-undo"></i></a>
 																</td>
@@ -1279,11 +1300,11 @@
 																<td class="tdExtra"></td>
 																<td
 																	class="actions-hover actions-fade tCell-7 text-center">
-																	<a onclick="javascript:markAsDeleted(this)"
+																	<a
 																		class="delete-row" data-original-title=""
 																		title="Mark for deletion"><i
 																			class="far fa-trash-alt"></i></a>
-																	<a onclick="javascript:undo(this)" class="undo-row"
+																	<a class="undo-row"
 																		data-original-title="" title="Undo changes"><i
 																			class="fa fa-undo"></i></a>
 																</td>
@@ -1323,11 +1344,11 @@
 																<td class="tdExtra"></td>
 																<td
 																	class="actions-hover actions-fade tCell-7 text-center">
-																	<a onclick="javascript:markAsDeleted(this)"
+																	<a
 																		class="delete-row" data-original-title=""
 																		title="Mark for deletion"><i
 																			class="far fa-trash-alt"></i></a>
-																	<a onclick="javascript:undo(this)" class="undo-row"
+																	<a class="undo-row"
 																		data-original-title="" title="Undo changes"><i
 																			class="fa fa-undo"></i></a>
 																</td>
@@ -1367,11 +1388,11 @@
 																<td class="tdExtra"></td>
 																<td
 																	class="actions-hover actions-fade tCell-7 text-center">
-																	<a onclick="javascript:markAsDeleted(this)"
+																	<a
 																		class="delete-row" data-original-title=""
 																		title="Mark for deletion"><i
 																			class="far fa-trash-alt"></i></a>
-																	<a onclick="javascript:undo(this)" class="undo-row"
+																	<a class="undo-row"
 																		data-original-title="" title="Undo changes"><i
 																			class="fa fa-undo"></i></a>
 																</td>
@@ -1411,11 +1432,11 @@
 																<td class="tdExtra"></td>
 																<td
 																	class="actions-hover actions-fade tCell-7 text-center">
-																	<a onclick="javascript:markAsDeleted(this)"
+																	<a
 																		class="delete-row" data-original-title=""
 																		title="Mark for deletion"><i
 																			class="far fa-trash-alt"></i></a>
-																	<a onclick="javascript:undo(this)" class="undo-row"
+																	<a class="undo-row"
 																		data-original-title="" title="Undo changes"><i
 																			class="fa fa-undo"></i></a>
 																</td>
@@ -1455,11 +1476,11 @@
 																<td class="tdExtra"></td>
 																<td
 																	class="actions-hover actions-fade tCell-7 text-center">
-																	<a onclick="javascript:markAsDeleted(this)"
+																	<a
 																		class="delete-row" data-original-title=""
 																		title="Mark for deletion"><i
 																			class="far fa-trash-alt"></i></a>
-																	<a onclick="javascript:undo(this)" class="undo-row"
+																	<a class="undo-row"
 																		data-original-title="" title="Undo changes"><i
 																			class="fa fa-undo"></i></a>
 																</td>
@@ -1499,11 +1520,11 @@
 																<td class="tdExtra"></td>
 																<td
 																	class="actions-hover actions-fade tCell-7 text-center">
-																	<a onclick="javascript:markAsDeleted(this)"
+																	<a
 																		class="delete-row" data-original-title=""
 																		title="Mark for deletion"><i
 																			class="far fa-trash-alt"></i></a>
-																	<a onclick="javascript:undo(this)" class="undo-row"
+																	<a class="undo-row"
 																		data-original-title="" title="Undo changes"><i
 																			class="fa fa-undo"></i></a>
 																</td>
@@ -1543,11 +1564,11 @@
 																<td class="tdExtra"></td>
 																<td
 																	class="actions-hover actions-fade tCell-7 text-center">
-																	<a onclick="javascript:markAsDeleted(this)"
+																	<a
 																		class="delete-row" data-original-title=""
 																		title="Mark for deletion"><i
 																			class="far fa-trash-alt"></i></a>
-																	<a onclick="javascript:undo(this)" class="undo-row"
+																	<a class="undo-row"
 																		data-original-title="" title="Undo changes"><i
 																			class="fa fa-undo"></i></a>
 																</td>
@@ -1587,11 +1608,11 @@
 																<td class="tdExtra"></td>
 																<td
 																	class="actions-hover actions-fade tCell-7 text-center">
-																	<a onclick="javascript:markAsDeleted(this)"
+																	<a
 																		class="delete-row" data-original-title=""
 																		title="Mark for deletion"><i
 																			class="far fa-trash-alt"></i></a>
-																	<a onclick="javascript:undo(this)" class="undo-row"
+																	<a class="undo-row"
 																		data-original-title="" title="Undo changes"><i
 																			class="fa fa-undo"></i></a>
 																</td>
@@ -1631,11 +1652,11 @@
 																<td class="tdExtra"></td>
 																<td
 																	class="actions-hover actions-fade tCell-7 text-center">
-																	<a onclick="javascript:markAsDeleted(this)"
+																	<a
 																		class="delete-row" data-original-title=""
 																		title="Mark for deletion"><i
 																			class="far fa-trash-alt"></i></a>
-																	<a onclick="javascript:undo(this)" class="undo-row"
+																	<a class="undo-row"
 																		data-original-title="" title="Undo changes"><i
 																			class="fa fa-undo"></i></a>
 																</td>
@@ -1675,11 +1696,11 @@
 																<td class="tdExtra"></td>
 																<td
 																	class="actions-hover actions-fade tCell-7 text-center">
-																	<a onclick="javascript:markAsDeleted(this)"
+																	<a
 																		class="delete-row" data-original-title=""
 																		title="Mark for deletion"><i
 																			class="far fa-trash-alt"></i></a>
-																	<a onclick="javascript:undo(this)" class="undo-row"
+																	<a class="undo-row"
 																		data-original-title="" title="Undo changes"><i
 																			class="fa fa-undo"></i></a>
 																</td>
@@ -1801,7 +1822,7 @@
 																</td>
 																<td
 																	class="actions-hover actions-fade tCell-7 text-center">
-																	<a onclick="javascript:removeNew(this)"
+																	<a
 																		class="delete-row" data-original-title=""
 																		title="Remove new GTIN"><i
 																			class="far fa-trash-alt"></i></a>
@@ -1842,11 +1863,11 @@
 																<td class="tdExtra"></td>
 																<td
 																	class="actions-hover actions-fade tCell-7 text-center">
-																	<a onclick="javascript:markAsDeleted(this)"
+																	<a
 																		class="delete-row" data-original-title=""
 																		title="Mark for deletion"><i
 																			class="far fa-trash-alt"></i></a>
-																	<a onclick="javascript:undo(this)" class="undo-row"
+																	<a class="undo-row"
 																		data-original-title="" title="Undo changes"><i
 																			class="fa fa-undo"></i></a>
 																</td>
@@ -1886,11 +1907,11 @@
 																<td class="tdExtra"></td>
 																<td
 																	class="actions-hover actions-fade tCell-7 text-center">
-																	<a onclick="javascript:markAsDeleted(this)"
+																	<a
 																		class="delete-row" data-original-title=""
 																		title="Mark for deletion"><i
 																			class="far fa-trash-alt"></i></a>
-																	<a onclick="javascript:undo(this)" class="undo-row"
+																	<a class="undo-row"
 																		data-original-title="" title="Undo changes"><i
 																			class="fa fa-undo"></i></a>
 																</td>
@@ -1930,11 +1951,11 @@
 																<td class="tdExtra"></td>
 																<td
 																	class="actions-hover actions-fade tCell-7 text-center">
-																	<a onclick="javascript:markAsDeleted(this)"
+																	<a
 																		class="delete-row" data-original-title=""
 																		title="Mark for deletion"><i
 																			class="far fa-trash-alt"></i></a>
-																	<a onclick="javascript:undo(this)" class="undo-row"
+																	<a class="undo-row"
 																		data-original-title="" title="Undo changes"><i
 																			class="fa fa-undo"></i></a>
 																</td>
@@ -1974,11 +1995,11 @@
 																<td class="tdExtra"></td>
 																<td
 																	class="actions-hover actions-fade tCell-7 text-center">
-																	<a onclick="javascript:markAsDeleted(this)"
+																	<a
 																		class="delete-row" data-original-title=""
 																		title="Mark for deletion"><i
 																			class="far fa-trash-alt"></i></a>
-																	<a onclick="javascript:undo(this)" class="undo-row"
+																	<a class="undo-row"
 																		data-original-title="" title="Undo changes"><i
 																			class="fa fa-undo"></i></a>
 																</td>
@@ -2018,11 +2039,11 @@
 																<td class="tdExtra"></td>
 																<td
 																	class="actions-hover actions-fade tCell-7 text-center">
-																	<a onclick="javascript:markAsDeleted(this)"
+																	<a
 																		class="delete-row" data-original-title=""
 																		title="Mark for deletion"><i
 																			class="far fa-trash-alt"></i></a>
-																	<a onclick="javascript:undo(this)" class="undo-row"
+																	<a class="undo-row"
 																		data-original-title="" title="Undo changes"><i
 																			class="fa fa-undo"></i></a>
 																</td>
@@ -2043,6 +2064,7 @@
 	</section>
 </div>
 <!-- End: overlay panel for GTIN details -->
+
 <!-- Modal Info new Main GTIN -->
 <div id="modalInfoNewMainGtin" class="modal-block modal-block-info mfp-hide">
 	<section class="card">
@@ -2080,6 +2102,7 @@
 	</section>
 </div>
 <!-- End Modal Info new Main GTIN -->
+
 <!-- Modal Gtins -->
 <div id="modal_gtin" class="zoom-anim-dialog modal-block modal-block-lg mfp-hide">
 	<section class="card">
@@ -2101,6 +2124,16 @@
 							message</label>
 					</div>
 				</div>
+				<!-- <div class="form-group row">
+					<label class="col-sm-4 control-label text-sm-right pt-2">GTIN category: </label>
+					<div class="col-sm-8">
+						<select class="form-control gtinInputValues">
+							<option selected>Z01</option>
+							<option>Z02</option>
+							<option>Z03</option>
+						</select>
+					</div>
+				</div> -->
 				<div class="form-group row">
 					<label class="col-sm-4 control-label text-sm-right pt-2">Reason: </label>
 					<div class="col-sm-8">
@@ -2120,13 +2153,14 @@
 		<footer class="card-footer">
 			<div class="row">
 				<div class="col-md-12 text-right">
-					<button class="btn btn-primary" onclick="javascript:addNewGtin()">Add GTIN</button>
+					<button class="btn btn-primary">Add GTIN</button>
 				</div>
 			</div>
 		</footer>
 	</section>
 </div>
 <!-- End Modal Gtins -->
+
 <!-- Modal Info Reason -->
 <div id="modalInfoReason" class="modal-block modal-block-info mfp-hide">
 	<section class="card">

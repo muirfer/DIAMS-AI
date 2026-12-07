@@ -1,12 +1,21 @@
 <style>
-	/* Target: <label class="... uom-field-label"> top GTIN bar labels, <a class="... uom-field-label"> info button, and <td class="... uom-field-label"> Weight/Dimensions table row labels */
+	/* Target: Field label <label class="... uom-field-label"> in Units of Measure matrix */
 	.uom-field-label {
-		font-size: smaller !important;
+	    font-size: smaller !important;
 	}
 
-	/* Target: <span class="gtin-reuse-highlight"> highlighted text inside #modalInfoReuse modal */
+	/* Target: Reused GTIN warning label/checkbox <... class="... gtin-reuse-highlight"> */
 	.gtin-reuse-highlight {
-		color: darkred;
+	    color: darkred;
+	}
+
+	.modal-text p {
+	    font-size: small !important;
+	}
+
+	.modal-text p span {
+	    font-size: larger !important;
+	    color: red;
 	}
 </style>
 
@@ -19,26 +28,30 @@
 				<p class="card-subtitle"></p>
 			</header>
 			<div class="card-body">
-				<div class="row base-uom">
+				<div class="row new-uom">
 					<div class="col-lg-10 offset-lg-1">
 						<section class="card card-featured card-featured-success mb-4">
 							<header class="card-header">
 								<div class="card-actions">
-									<span class="badge badge-success" data-toggle="tooltip" data-placement="bottom"
+									<span class="badge badge-success" data-toggle="tooltip"
+										data-placement="bottom"
 										title="Flag indicating which Unit of Measure (UoM) is used as the base UoM that will be used as the stock keeping unit. It must always be the smallest UoM of that product. Is expressed in EA (Each) or KG (Kilogram).">Base
 										UoM</span>
+									<!-- <a href="#" class="card-action card-action-toggle" data-card-toggle></a> -->
 								</div>
+
 								<h2 class="card-title">EA</h2>
+								<!-- <p class="card-subtitle">Base UoM</p> -->
 							</header>
 							<div class="card-body pl-3 pb-1 pt-0 pr-3">
-
 								<!-- Start: ID and GTIN values -->
 								<div class="row" style="background: linen;">
 									<div class="col-lg-3 pl-1 p-0">
 										<div class="form-group p-2 text-center">
 											<label class="m-0 uom-field-label">GTIN</label>
 											<input type="text" class="form-control form-control-sm text-center"
-												autocomplete="off" autocorrect="off" spellcheck="false" value="">
+												autocomplete="off" autocorrect="off" spellcheck="false"
+												value="1234567890231">
 										</div>
 									</div>
 									<div class="col-lg-3 pl-1 p-0">
@@ -54,16 +67,18 @@
 										<div class="form-group p-2 text-center">
 											<label class="m-0 uom-field-label">Hope code</label>
 											<input type="text" class="form-control form-control-sm text-center"
-												autocomplete="off" autocorrect="off" spellcheck="false" value="1234854">
+												autocomplete="off" autocorrect="off" spellcheck="false"
+												value="1234854">
 										</div>
 									</div>
 									<div class="col-lg-3 pl-1 p-0">
 										<div class="form-group p-2 text-center">
 											<label class="m-0 uom-field-label">Re-used GTIN</label>
 											<div class="input-group input-group-sm">
-												<input type="text" class="form-control form-control-sm text-center"
+												<input type="text"
+													class="form-control form-control-sm text-center"
 													autocomplete="off" spellcheck="false" autocorrect="off"
-													value="1234567890231">
+													value="">
 												<span class="input-group-append">
 													<a class="modal-basic btn btn-default text-center uom-field-label"
 														href="#modalInfoReuse" style="background: lightgray;"
@@ -76,7 +91,6 @@
 									</div>
 								</div>
 								<!-- End: ID and GTIN values -->
-
 								<!-- Start: Flags -->
 								<div class="row">
 									<div class="col-lg-12 pl-1" style="background: ghostwhite;">
@@ -109,7 +123,6 @@
 									</div>
 								</div>
 								<!-- End: Flags -->
-
 								<div class="row">
 									<!-- Start: Weight and volume -->
 									<div class="col-lg-6 p-4">
@@ -118,11 +131,13 @@
 												<tr>
 													<th style="width: 40%;">
 														<button type="button" class="btn btn-xs btn-transparent"
-															style="width:100%"><i class="fa fa-weight-hanging"></i>
+															style="width:100%"><i
+																class="fa fa-weight-hanging"></i>
 															Weight</button>
 													</th>
 													<th style="width: 60%;">
-														<select class="form-control form-control-sm mb-0 text-center">
+														<select
+															class="form-control form-control-sm mb-0 text-center">
 															<option></option>
 															<option selected>KG - Kilogram
 															</option>
@@ -140,8 +155,8 @@
 													<td>
 														<input id="f2" type="text" name="wnet"
 															class="form-control form-control-sm text-right"
-															autocomplete="off" spellcheck="false" autocorrect="off"
-															value="2384,255">
+															autocomplete="off" spellcheck="false"
+															autocorrect="off" value="2384,255">
 													</td>
 												</tr>
 												<tr>
@@ -151,8 +166,8 @@
 													<td>
 														<input type="text" name="wgross"
 															class="form-control form-control-sm text-right"
-															autocomplete="off" spellcheck="false" autocorrect="off"
-															value="3258,965">
+															autocomplete="off" spellcheck="false"
+															autocorrect="off" value="3258,965">
 													</td>
 												</tr>
 											</tbody>
@@ -168,7 +183,8 @@
 													<th style="width: 60%;">
 														<div class="input-group">
 															<span class="input-group-prepend">
-																<select class="form-control form-control-sm mb-0"
+																<select
+																	class="form-control form-control-sm mb-0"
 																	style="background-color: floralwhite;text-align: center;">
 																	<option value=""></option>
 																	<option value="CDM" selected>CDM
@@ -177,8 +193,8 @@
 															</span>
 															<input type="text" name="vol"
 																class="form-control form-control-sm text-right"
-																autocomplete="off" spellcheck="false" autocorrect="off"
-																value="156312,251">
+																autocomplete="off" spellcheck="false"
+																autocorrect="off" value="156312,251">
 														</div>
 													</th>
 												</tr>
@@ -195,11 +211,13 @@
 												<tr>
 													<th style="width: 40%;">
 														<button type="button" class="btn btn-xs btn-transparent"
-															style="width:100%"><i class="fa fa-ruler-combined"></i>
+															style="width:100%"><i
+																class="fa fa-ruler-combined"></i>
 															Dimensions</button>
 													</th>
 													<th style="width: 60%;">
-														<select class="form-control form-control-sm mb-0 text-center">
+														<select
+															class="form-control form-control-sm mb-0 text-center">
 															<option></option>
 															<option>CM - Centimeter</option>
 															<option>M - Meter</option>
@@ -218,8 +236,8 @@
 													<td>
 														<input type="text" name="dleng"
 															class="form-control form-control-sm text-right"
-															autocomplete="off" spellcheck="false" autocorrect="off"
-															value="128,965">
+															autocomplete="off" spellcheck="false"
+															autocorrect="off" value="128,965">
 													</td>
 												</tr>
 												<tr>
@@ -229,8 +247,8 @@
 													<td>
 														<input type="text" name="dwidt"
 															class="form-control form-control-sm text-right"
-															autocomplete="off" spellcheck="false" autocorrect="off"
-															value="150,115">
+															autocomplete="off" spellcheck="false"
+															autocorrect="off" value="150,115">
 													</td>
 												</tr>
 												<tr>
@@ -240,21 +258,20 @@
 													<td>
 														<input type="text" name="dheig"
 															class="form-control form-control-sm text-right"
-															autocomplete="off" spellcheck="false" autocorrect="off"
-															value="899,999">
+															autocomplete="off" spellcheck="false"
+															autocorrect="off" value="899,999">
 													</td>
 												</tr>
 											</tbody>
 										</table>
 									</div>
 									<!-- End: Dimensions -->
-
 								</div>
 							</div>
 						</section>
 					</div>
 				</div>
-				<div class="row alt-uom">
+				<div class="row new-uom">
 					<div class="col-lg-10 offset-lg-1">
 						<section class="card card-featured mb-4">
 							<header class="card-header">
@@ -262,12 +279,13 @@
 									<span class="badge badge-info" data-toggle="tooltip" data-placement="bottom"
 										title="Unit of measure that can be entered alternatively to the base unit of measure and represents the different levels of the product hierarchy (case, layer, pallet, ...)">Alt.
 										UoM: EA</span>
+									<!-- <a href="#" class="card-action card-action-toggle" data-card-toggle></a> -->
 								</div>
 
 								<h2 class="card-title">CV</h2>
+								<!-- <p class="card-subtitle">Base UoM</p> -->
 							</header>
 							<div class="card-body pl-3 pb-1 pt-0 pr-3">
-
 								<!-- Start: ID and GTIN values -->
 								<div class="row" style="background: linen;">
 									<div class="col-lg-3 pl-1 p-0">
@@ -292,14 +310,16 @@
 										<div class="form-group p-2 text-center">
 											<label class="m-0 uom-field-label">Hope code</label>
 											<input type="text" class="form-control form-control-sm text-center"
-												autocomplete="off" spellcheck="false" autocorrect="off" value="1234854">
+												autocomplete="off" spellcheck="false" autocorrect="off"
+												value="1234854">
 										</div>
 									</div>
 									<div class="col-lg-3 pl-1 p-0">
 										<div class="form-group p-2 text-center">
 											<label class="m-0 uom-field-label">Re-used GTIN</label>
 											<div class="input-group input-group-sm">
-												<input type="text" class="form-control form-control-sm text-center"
+												<input type="text"
+													class="form-control form-control-sm text-center"
 													autocomplete="off" spellcheck="false" autocorrect="off"
 													value="1234567890231">
 												<span class="input-group-append">
@@ -310,11 +330,11 @@
 													</a>
 												</span>
 											</div>
+
 										</div>
 									</div>
 								</div>
 								<!-- End: ID and GTIN values -->
-
 								<!-- Start: Flags -->
 								<div class="row">
 									<div class="col-lg-12 pl-1" style="background: ghostwhite;">
@@ -347,7 +367,6 @@
 									</div>
 								</div>
 								<!-- End: Flags -->
-
 								<div class="row">
 									<!-- Start: Weight and volume -->
 									<div class="col-lg-6 p-4">
@@ -356,11 +375,13 @@
 												<tr>
 													<th style="width: 40%;">
 														<button type="button" class="btn btn-xs btn-transparent"
-															style="width:100%"><i class="fa fa-weight-hanging"></i>
+															style="width:100%"><i
+																class="fa fa-weight-hanging"></i>
 															Weight</button>
 													</th>
 													<th style="width: 60%;">
-														<select class="form-control form-control-sm mb-0 text-center">
+														<select
+															class="form-control form-control-sm mb-0 text-center">
 															<option></option>
 															<option selected>KG - Kilogram
 															</option>
@@ -377,8 +398,8 @@
 													<td>
 														<input type="text" name="wnet"
 															class="form-control form-control-sm text-right"
-															autocomplete="off" spellcheck="false" autocorrect="off"
-															value="2384,255">
+															autocomplete="off" spellcheck="false"
+															autocorrect="off" value="2384,255">
 													</td>
 												</tr>
 												<tr>
@@ -388,8 +409,8 @@
 													<td>
 														<input type="text" name="wgross"
 															class="form-control form-control-sm text-right"
-															autocomplete="off" spellcheck="false" autocorrect="off"
-															value="3258,965">
+															autocomplete="off" spellcheck="false"
+															autocorrect="off" value="3258,965">
 													</td>
 												</tr>
 											</tbody>
@@ -415,8 +436,8 @@
 															</span>
 															<input type="text" name="vol"
 																class="form-control form-control-sm text-right"
-																autocomplete="off" spellcheck="false" autocorrect="off"
-																value="156312,251">
+																autocomplete="off" spellcheck="false"
+																autocorrect="off" value="156312,251">
 														</div>
 													</th>
 												</tr>
@@ -433,11 +454,13 @@
 												<tr>
 													<th style="width: 40%;">
 														<button type="button" class="btn btn-xs btn-transparent"
-															style="width:100%"><i class="fa fa-ruler-combined"></i>
+															style="width:100%"><i
+																class="fa fa-ruler-combined"></i>
 															Dimensions</button>
 													</th>
 													<th style="width: 60%;">
-														<select class="form-control form-control-sm mb-0 text-center">
+														<select
+															class="form-control form-control-sm mb-0 text-center">
 															<option></option>
 															<option>CM - Centimeter</option>
 															<option>M - Meter</option>
@@ -456,8 +479,8 @@
 													<td>
 														<input type="text" name="dleng"
 															class="form-control form-control-sm text-right"
-															autocomplete="off" spellcheck="false" autocorrect="off"
-															value="128,965">
+															autocomplete="off" spellcheck="false"
+															autocorrect="off" value="128,965">
 													</td>
 												</tr>
 												<tr>
@@ -467,8 +490,8 @@
 													<td>
 														<input type="text" name="dwidt"
 															class="form-control form-control-sm text-right"
-															autocomplete="off" spellcheck="false" autocorrect="off"
-															value="150,115">
+															autocomplete="off" spellcheck="false"
+															autocorrect="off" value="150,115">
 													</td>
 												</tr>
 												<tr>
@@ -478,15 +501,14 @@
 													<td>
 														<input type="text" name="dheig"
 															class="form-control form-control-sm text-right"
-															autocomplete="off" spellcheck="false" autocorrect="off"
-															value="899,999">
+															autocomplete="off" spellcheck="false"
+															autocorrect="off" value="899,999">
 													</td>
 												</tr>
 											</tbody>
 										</table>
 									</div>
 									<!-- End: Dimensions -->
-
 								</div>
 							</div>
 						</section>

@@ -1,74 +1,74 @@
 <style>
-	/* Target: <th> header cells inside <tr class="suppack-table-thead"> */
+	/* Target: Table header cells <th> inside <thead class="suppack-table-thead"> in Support Packaging table */
 	.suppack-table-thead th {
-		vertical-align: middle !important;
+	    vertical-align: middle !important;
 	}
 
-	/* Target: <code> subtitle tags ("in grams", "for one order unit") inside <tr class="suppack-table-thead"> header cells */
+	/* Target: Subtitle <code> tags inside <thead class="suppack-table-thead"> th */
 	.suppack-table-thead th code {
-		font-size: smaller !important;
+	    font-size: smaller !important;
 	}
 
-	/* Target: all <td> cells inside <tr class="suppack-table-row"> */
+	/* Target: Table data cells <td> inside <tr class="suppack-table-row"> in Support Packaging table */
 	.suppack-table-row td {
-		vertical-align: middle;
+	    vertical-align: middle;
 	}
 
-	/* Target: Column 1 <td class="suppack-type-cell ..."> support packaging type code cell ("ZMP1", "ZCR1", "ZPT1") */
+	/* Target: Column 1 <td class="suppack-type-cell ..."> packaging type cell in Support Packaging table */
 	.suppack-type-cell {
-		width: 1px;
-		font-weight: bold;
+	    width: 1px;
+	    font-weight: bold;
 	}
 
-	/* Target: <p> type description subtitle inside Column 1 <td class="suppack-type-cell ..."> */
+	/* Target: Type description <p> inside <td class="suppack-type-cell"> */
 	.suppack-type-cell p {
-		font-size: x-small;
-		line-height: 15px;
+	    font-size: x-small;
+	    line-height: 15px;
 	}
 
-	/* Target: Column 1 <td class="... suppack-type-zmp1"> for "ZMP1 - Minipallets / Display" rows */
+	/* Target: Column 1 <td class="... suppack-type-zmp1"> for ZMP1 packaging rows */
 	.suppack-type-zmp1 {
-		background-color: lightyellow;
+	    background-color: lightyellow;
 	}
 
-	/* Target: Column 1 <td class="... suppack-type-zcr1"> for "ZCR1 - Crate" rows */
+	/* Target: Column 1 <td class="... suppack-type-zcr1"> for ZCR1 crate rows */
 	.suppack-type-zcr1 {
-		background-color: ghostwhite;
+	    background-color: ghostwhite;
 	}
 
-	/* Target: Column 1 <td class="... suppack-type-zpt1"> for "ZPT1 - Pallets" rows */
+	/* Target: Column 1 <td class="... suppack-type-zpt1"> for ZPT1 pallet rows */
 	.suppack-type-zpt1 {
-		background-color: linen;
+	    background-color: linen;
 	}
 
-	/* Target: Column 2 <div class="suppack-gtin"> GTIN header line inside <td class="suppack-details-cell"> */
+	/* Target: GTIN header <div class="suppack-gtin"> inside <td class="suppack-details-cell"> */
 	.suppack-details-cell .suppack-gtin {
-		color: darkred;
-		font-style: italic;
+	    color: darkred;
+	    font-style: italic;
 	}
 
-	/* Target: Column 2 <div class="suppack-desc-title"> main packaging description inside <td class="suppack-details-cell"> */
+	/* Target: Main title <div class="suppack-desc-title"> inside <td class="suppack-details-cell"> */
 	.suppack-details-cell .suppack-desc-title {
-		font-weight: bold;
+	    font-weight: bold;
 	}
 
-	/* Target: Column 2 <p> supplier and SAP ID lines inside <div class="suppack-suppack-subtitles"> */
-	.suppack-details-cell .suppack-suppack-subtitles p {
-		margin-left: 0;
-		margin-top: -5px;
-		margin-bottom: -5px;
-		font-size: smaller;
+	/* Target: Subtitle paragraphs <p> inside <div class="suppack-subtitles"> in <td class="suppack-details-cell"> */
+	.suppack-details-cell .suppack-subtitles p {
+	    margin-left: 0;
+	    margin-top: -5px;
+	    margin-bottom: -5px;
+	    font-size: smaller;
 	}
 
-	/* Target: Column 2 <p class="suppack-sap-id"> SAP ID line inside <div class="suppack-suppack-subtitles"> */
-	.suppack-details-cell .suppack-suppack-subtitles .suppack-sap-id {
-		color: darkgreen;
+	/* Target: SAP ID line <p class="suppack-sap-id"> inside <div class="suppack-subtitles"> */
+	.suppack-details-cell .suppack-subtitles .suppack-sap-id {
+	    color: darkgreen;
 	}
 
-	/* Target: Column 3 <button class="... suppack-tare-uom-btn"> appended UoM button ("EA", "IP", "PL") in Tare input group */
+	/* Target: Tare weight UoM button <button class="btn btn-default suppack-tare-uom-btn"> in Support Packaging table */
 	.suppack-tare-uom-btn {
-		font-size: smaller !important;
-		background: snow;
+	    font-size: smaller !important;
+	    background: snow;
 	}
 </style>
 
@@ -92,12 +92,12 @@
 										Details</th>
 									<th class="text-center" style="width: 23%;">
 										Tare
-										<br />
+										<br/>
 										<code>in grams</code>
 									</th>
 									<th class="text-center" style="width: 15%;">
 										Num. of crates
-										<br />
+										<br/>
 										<code>for one order unit</code>
 									</th>
 									<th class="text-center" style="width: 7%;">
@@ -130,11 +130,13 @@
 										<div class="row">
 											<div class="col-lg-11 offset-lg-1">
 												<div class="input-group input-group-sm">
-													<input type="text" class="form-control form-control-sm text-center"
+													<input type="text"
+														class="form-control form-control-sm text-center"
 														autocomplete="off" autocorrect="off" spellcheck="false"
 														value="90200,05">
 													<span class="input-group-append">
-														<button class="btn btn-sm btn-default suppack-tare-uom-btn"
+														<button
+															class="btn btn-sm btn-default suppack-tare-uom-btn"
 															type="button">EA</button>
 													</span>
 												</div>
@@ -145,7 +147,8 @@
 										<div class="row">
 											<input type="text" value="158"
 												class="form-control form-control-sm col-lg-8 offset-lg-2 text-center"
-												autocomplete="off" autocorrect="off" spellcheck="false" placeholder="">
+												autocomplete="off" autocorrect="off" spellcheck="false"
+												placeholder="">
 										</div>
 									</td>
 									<td class="text-center actions-hover actions-fade">
@@ -176,11 +179,13 @@
 										<div class="row">
 											<div class="col-lg-11 offset-lg-1">
 												<div class="input-group input-group-sm">
-													<input type="text" class="form-control form-control-sm text-center"
+													<input type="text"
+														class="form-control form-control-sm text-center"
 														autocomplete="off" autocorrect="off" spellcheck="false"
 														value="54325,81">
 													<span class="input-group-append">
-														<button class="btn btn-sm btn-default suppack-tare-uom-btn"
+														<button
+															class="btn btn-sm btn-default suppack-tare-uom-btn"
 															type="button">IP</button>
 													</span>
 												</div>
@@ -191,7 +196,8 @@
 										<div class="row">
 											<input type="text" value="315"
 												class="form-control form-control-sm col-lg-8 offset-lg-2 text-center"
-												autocomplete="off" autocorrect="off" spellcheck="false" placeholder="">
+												autocomplete="off" autocorrect="off" spellcheck="false"
+												placeholder="">
 										</div>
 									</td>
 									<td class="text-center actions-hover actions-fade">
@@ -222,11 +228,13 @@
 										<div class="row">
 											<div class="col-lg-11 offset-lg-1">
 												<div class="input-group input-group-sm">
-													<input type="text" class="form-control form-control-sm text-center"
+													<input type="text"
+														class="form-control form-control-sm text-center"
 														autocomplete="off" autocorrect="off" spellcheck="false"
 														value="19850,18">
 													<span class="input-group-append">
-														<button class="btn btn-sm btn-default suppack-tare-uom-btn"
+														<button
+															class="btn btn-sm btn-default suppack-tare-uom-btn"
 															type="button">PL</button>
 													</span>
 												</div>
@@ -237,7 +245,8 @@
 										<div class="row">
 											<input type="text" value="91"
 												class="form-control form-control-sm col-lg-8 offset-lg-2 text-center"
-												autocomplete="off" autocorrect="off" spellcheck="false" placeholder="">
+												autocomplete="off" autocorrect="off" spellcheck="false"
+												placeholder="">
 										</div>
 									</td>
 									<td class="text-center actions-hover actions-fade">

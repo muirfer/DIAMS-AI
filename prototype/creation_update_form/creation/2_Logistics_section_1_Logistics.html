@@ -1,9 +1,9 @@
 <style>
-	/* Target: <button class="... temp-range-prepend-btn"> prepended temperature range buttons ("Min", "Ideal", "Max") in "Temperatures" input groups */
+	/* Target: Temperature range prepend button <button class="btn btn-default temp-range-prepend-btn"> */
 	.temp-range-prepend-btn {
-		font-size: smaller !important;
-		background: snow;
-		width: 75px;
+	    font-size: smaller !important;
+	    background: snow;
+	    width: 75px;
 	}
 </style>
 
@@ -41,24 +41,34 @@
 					<div class="col-sm-5">
 						<div class="input-group input-group-sm">
 							<span class="input-group-prepend">
-								<button class="btn btn-default btn-sm temp-range-prepend-btn" type="button">Min</button>
+								<button class="btn btn-default btn-sm temp-range-prepend-btn"
+									type="button">Min</button>
+								<button class="btn btn-default i-link i-link-f" type="button" tabindex="-1"><i
+										class="fas fa-link" data-toggle="tooltip" data-placement="left"
+										title="Source: GDSN"></i></button>
 							</span>
 							<input type="text" name="tmin" class=" form-control form-control-sm text-right"
 								autocomplete="off" autocorrect="off" spellcheck="false" value="-15">
 						</div>
 						<div class="input-group input-group-sm">
 							<span class="input-group-prepend">
-								<button class="btn btn-default btn-sm temp-range-prepend-btn" type="button">Ideal</button>
+								<button class="btn btn-default btn-sm temp-range-prepend-btn"
+									type="button">Ideal</button>
 							</span>
 							<input type="text" name="tideal" class=" form-control form-control-sm text-right"
 								autocomplete="off" autocorrect="off" spellcheck="false" value="5">
 						</div>
 						<div class="input-group input-group-sm">
 							<span class="input-group-prepend">
-								<button class="btn btn-default btn-sm temp-range-prepend-btn" type="button">Max</button>
+								<button class="btn btn-default btn-sm temp-range-prepend-btn"
+									type="button">Max</button>
+								<button class="btn btn-default i-link i-link-f" type="button" tabindex="-1"><i
+										class="fas fa-link" data-toggle="tooltip" data-placement="left"
+										title="Source: GDSN"></i></button>
 							</span>
 							<input type="text" name="tmax" class=" form-control form-control-sm text-right"
 								autocomplete="off" autocorrect="off" spellcheck="false" value="25">
+
 						</div>
 					</div>
 				</div>
@@ -69,16 +79,30 @@
 					<label class="col-sm-3 control-label control-label-sm text-sm-right pt-1">Total shelf
 						life: </label>
 					<div class="col-sm-5">
-						<input type="text" name="tmax" class=" form-control form-control-sm text-right"
-							autocomplete="off" autocorrect="off" spellcheck="false" value="25">
+						<div class="input-group input-group-sm">
+							<span class="input-group-prepend">
+								<button class="btn btn-default i-link i-link-f" type="button" tabindex="-1"><i
+										class="fas fa-link" data-toggle="tooltip" data-placement="left"
+										title="Source: GDSN"></i></button>
+							</span>
+							<input type="text" name="tmax" class=" form-control form-control-sm text-right"
+								autocomplete="off" autocorrect="off" spellcheck="false" value="25">
+						</div>
 					</div>
 				</div>
 				<div class="row">
 					<label class="col-sm-3 control-label control-label-sm text-sm-right pt-1">Remaining Lifespan
 						in DC: </label>
 					<div class="col-sm-5">
-						<input type="text" name="rsl" class=" form-control form-control-sm text-right"
-							autocomplete="off" autocorrect="off" spellcheck="false" value="118">
+						<div class="input-group input-group-sm">
+							<span class="input-group-prepend">
+								<button class="btn btn-default i-link i-link-f" type="button" tabindex="-1"><i
+										class="fas fa-link" data-toggle="tooltip" data-placement="left"
+										title="Source: GDSN"></i></button>
+							</span>
+							<input type="text" name="rsl" class=" form-control form-control-sm text-right"
+								autocomplete="off" autocorrect="off" spellcheck="false" value="118">
+						</div>
 					</div>
 				</div>
 				<div class="row">
@@ -96,9 +120,16 @@
 					<label class="col-sm-3 control-label control-label-sm text-sm-right pt-1">No date:
 					</label>
 					<div class="col-sm-5">
-						<div class="checkbox-custom ml-1">
-							<input type="checkbox" checked="" id="f11">
-							<label for="f11"></label>
+						<div class="input-group input-group-sm">
+							<span class="input-group-prepend">
+								<button class="btn btn-default i-link i-link-f" type="button" tabindex="-1"><i
+										class="fas fa-link" data-toggle="tooltip" data-placement="left"
+										title="Source: GDSN"></i></button>
+							</span>
+							<div class="checkbox-custom ml-1">
+								<input type="checkbox" checked="" id="f11">
+								<label for="f11"></label>
+							</div>
 						</div>
 					</div>
 				</div>
@@ -106,9 +137,16 @@
 					<label class="col-sm-3 control-label control-label-sm text-sm-right pt-1">Presence of
 						BBD: </label>
 					<div class="col-sm-5">
-						<div class="checkbox-custom ml-1">
-							<input type="checkbox" id="checkboxExample2">
-							<label for="checkboxExample2"></label>
+						<div class="input-group input-group-sm">
+							<span class="input-group-prepend">
+								<button class="btn btn-default i-link i-link-f" type="button" tabindex="-1"><i
+										class="fas fa-link" data-toggle="tooltip" data-placement="left"
+										title="Source: GDSN"></i></button>
+							</span>
+							<div class="checkbox-custom ml-1">
+								<input type="checkbox" id="checkboxExample2">
+								<label for="checkboxExample2"></label>
+							</div>
 						</div>
 					</div>
 				</div>
@@ -116,9 +154,16 @@
 					<label class="col-sm-3 control-label control-label-sm text-sm-right pt-1">Presence of
 						packaging date: </label>
 					<div class="col-sm-5">
-						<div class="checkbox-custom ml-1">
-							<input type="checkbox" id="checkboxExample2">
-							<label for="checkboxExample2"></label>
+						<div class="input-group input-group-sm">
+							<span class="input-group-prepend">
+								<button class="btn btn-default i-link i-link-f" type="button" tabindex="-1"><i
+										class="fas fa-link" data-toggle="tooltip" data-placement="left"
+										title="Source: GDSN"></i></button>
+							</span>
+							<div class="checkbox-custom ml-1">
+								<input type="checkbox" id="checkboxExample2">
+								<label for="checkboxExample2"></label>
+							</div>
 						</div>
 					</div>
 				</div>
@@ -157,8 +202,15 @@
 					<label class="col-sm-3 control-label control-label-sm text-sm-right pt-1">Stacking
 						factor: </label>
 					<div class="col-sm-5">
-						<input type="text" name="stfct" class=" form-control form-control-sm text-right"
-							autocomplete="off" autocorrect="off" spellcheck="false" value="61">
+						<div class="input-group input-group-sm">
+							<span class="input-group-prepend">
+								<button class="btn btn-default i-link i-link-f" type="button" tabindex="-1"><i
+										class="fas fa-link" data-toggle="tooltip" data-placement="left"
+										title="Source: GDSN"></i></button>
+							</span>
+							<input type="text" name="stfct" class=" form-control form-control-sm text-right"
+								autocomplete="off" autocorrect="off" spellcheck="false" value="61">
+						</div>
 					</div>
 				</div>
 				<div class="row">
@@ -273,9 +325,10 @@
 									<i class="fas fa-calendar-alt"></i>
 								</span>
 							</span>
-							<input type="text" data-plugin-datepicker data-plugin-options='{ "format": "dd/mm/yyyy" }'
-								class="form-control form-control-sm dateInput" autocomplete="off" autocorrect="off"
-								spellcheck="false" value="07/05/2024">
+							<input type="text" data-plugin-datepicker
+								data-plugin-options='{ "format": "dd/mm/yyyy" }'
+								class="form-control form-control-sm dateInput" autocomplete="off"
+								autocorrect="off" spellcheck="false" value="07/05/2024">
 						</div>
 					</div>
 				</div>
@@ -292,15 +345,18 @@
 								<span class="btn btn-default btn-file">
 									<span class="fileupload-exists">Change</span>
 									<span class="fileupload-new">Select file</span>
-									<input type="file" onchange="uploadAndShowImage()" />
+									<input type="file"/>
 								</span>
-								<a href="#" onclick="removeAndHideImage()" class="btn btn-default fileupload-exists"
+								<a href="#"
+									class="btn btn-default fileupload-exists"
 									data-dismiss="fileupload">Remove</a>
 							</div>
 						</div>
-						<img id="img" class="uploaded-image-preview mt-3" src="img/packaging.webp" />
+						<img id="img" class="uploaded-image-preview mt-3" src="img/packaging.webp"/>
+
 					</div>
 				</div>
+
 			</div>
 		</section>
 	</div>

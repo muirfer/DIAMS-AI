@@ -1,150 +1,159 @@
 <style>
 	/* Target: Column 1 <td class="desc-table-lang ..."> language cell in #datatable-desc */
 	.desc-table-lang {
-		text-align: right;
-		width: 1px;
-		background-color: lightyellow;
-		vertical-align: middle;
-		font-weight: bold;
-		font-size: smaller;
+	    text-align: right;
+	    width: 1px;
+	    background-color: lightyellow;
+	    vertical-align: middle;
+	    font-weight: bold;
+	    font-size: smaller;
 	}
 
-	/* Target: Column 1 <td class="... desc-table-lang-english"> for "English" rows */
+	/* Target: Column 1 <td class="... desc-table-lang-english"> for "English" rows in #datatable-desc */
 	.desc-table-lang-english {
-		background-color: lightyellow;
+	    background-color: lightyellow;
 	}
 
-	/* Target: Column 1 <td class="... desc-table-lang-french"> for "French" rows */
+	/* Target: Column 1 <td class="... desc-table-lang-french"> for "French" rows in #datatable-desc */
 	.desc-table-lang-french {
-		background-color: linen;
+	    background-color: linen;
 	}
 
-	/* Target: Column 1 <td class="... desc-table-lang-dutch"> for "Dutch" rows */
+	/* Target: Column 1 <td class="... desc-table-lang-dutch"> for "Dutch" rows in #datatable-desc */
 	.desc-table-lang-dutch {
-		background-color: aliceblue;
+	    background-color: aliceblue;
 	}
 
-	/* Target: Column 1 <td class="... desc-table-lang-german"> for "German" rows */
+	/* Target: Column 1 <td class="... desc-table-lang-german"> for "German" rows in #datatable-desc */
 	.desc-table-lang-german {
-		background-color: ghostwhite;
+	    background-color: ghostwhite;
 	}
 
-	/* Target: Column 1 <td class="... desc-table-lang-bilingual"> for "Z2 - Bilingual NL-FR" rows */
+	/* Target: Column 1 <td class="... desc-table-lang-bilingual"> for "Z2 - Bilingual NL-FR" rows in #datatable-desc */
 	.desc-table-lang-bilingual {
-		background-color: honeydew;
+	    background-color: honeydew;
 	}
 
 	/* Target: Column 2 <td class="desc-table-type"> description type cell ("Short", "Shelf", "Ticket", "E-commerce") in #datatable-desc */
 	.desc-table-type {
-		width: 1px;
-		vertical-align: middle;
-		color: darkgreen;
-		font-size: smaller;
+	    width: 1px;
+	    vertical-align: middle;
+	    color: darkgreen;
+	    font-size: smaller;
 	}
 
 	/* Target: Column 3 <td class="desc-table-uom"> unit of measure cell ("EA", "IP", "CV") in #datatable-desc */
 	.desc-table-uom {
-		text-align: center;
-		width: 1px;
-		vertical-align: middle;
-		font-weight: bold;
-		color: darkgrey;
+	    text-align: center;
+	    width: 1px;
+	    vertical-align: middle;
+	    font-weight: bold;
+	    color: darkgrey;
 	}
 
 	/* Target: Column 4 <td class="input-ai-wrapper"> description input cell container in #datatable-desc */
 	.input-ai-wrapper {
-		position: relative;
-		vertical-align: middle;
+	    position: relative;
+	    vertical-align: middle;
 	}
 
-	/* Target: <span class="ai-notification-badge">AI</span> badge dynamically injected into Column 5 (<td class="ai-col">) */
+	/* Target: AI translation suggestion notification badge <span class="ai-notification-badge"> inside .input-ai-wrapper */
 	.ai-notification-badge {
-		right: 15px;
-		top: 50%;
-		transform: translateY(-50%);
-		z-index: 100;
-		cursor: pointer;
-		font-size: 1em;
-		font-weight: bold;
-		color: #fff;
-		background: #efad4c;
-		border-radius: 4px;
-		padding: 2px 5px;
-		box-shadow: 0 0 5px rgba(0, 0, 0, 0.1);
-		display: none;
-		animation: bounceIn 0.3s;
+	    right: 15px;
+	    top: 50%;
+	    transform: translateY(-50%);
+	    z-index: 100;
+	    cursor: pointer;
+	    font-size: 1em;
+	    font-weight: bold;
+	    color: #fff;
+	    background: #efad4c;
+	    border-radius: 4px;
+	    padding: 2px 5px;
+	    box-shadow: 0 0 5px rgba(0, 0, 0, 0.1);
+	    display: none;
+	    animation: bounceIn 0.3s;
 	}
 
-	/* Target: <span class="ai-notification-badge"> on hover */
+	/* Target: Hover state for <span class="ai-notification-badge"> */
 	.ai-notification-badge:hover {
-		transform: translateY(-50%) scale(1.1);
+	    transform: translateY(-50%) scale(1.1);
 	}
 
-	/* Target: <div class="ai-popover"> floating AI suggestion popover inside Column 4 (.input-ai-wrapper) */
+	/* Target: Floating AI suggestion popover <div class="ai-popover"> below description input */
 	.ai-popover {
-		position: absolute;
-		top: 40px;
-		right: 10px;
-		width: 100%;
-		max-width: 400px;
-		background-color: #fff3cd;
-		border: 1px solid #ffeeba;
-		border-radius: 5px;
-		padding: 10px;
-		z-index: 101;
-		display: none;
-		box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+	    position: absolute;
+	    top: 40px;
+	    right: 10px;
+	    width: 100%;
+	    max-width: 400px;
+	    background-color: #fff3cd;
+	    border: 1px solid #ffeeba;
+	    border-radius: 5px;
+	    padding: 10px;
+	    z-index: 101;
+	    display: none;
+	    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
 	}
 
-	/* Target: <div class="popover-content"> suggested text container inside .ai-popover */
+	/* Target: Suggestion text container <div class="popover-content"> inside .ai-popover */
 	.ai-popover .popover-content {
-		font-style: italic;
-		color: #856404;
-		margin-bottom: 10px;
+	    font-style: italic;
+	    color: #856404;
+	    margin-bottom: 10px;
 	}
 
-	/* Target: <div class="popover-actions"> button bar inside .ai-popover */
+	/* Target: Action buttons container <div class="popover-actions"> inside .ai-popover */
 	.ai-popover .popover-actions {
-		text-align: right;
+	    text-align: right;
 	}
 
-	/* Target: <button class="... btn-accept"> accept suggestion button inside .ai-popover */
+	/* Target: Accept button <button class="... btn-accept"> inside .ai-popover */
 	.ai-popover .btn-accept {
-		color: #fff;
-		background-color: #28a745;
-		border-color: #28a745;
-		padding: 2px 8px;
-		margin-left: 5px;
+	    color: #fff;
+	    background-color: #28a745;
+	    border-color: #28a745;
+	    padding: 2px 8px;
+	    margin-left: 5px;
 	}
 
-	/* Target: <button class="... btn-reject"> reject suggestion button inside .ai-popover */
+	/* Target: Reject button <button class="... btn-reject"> inside .ai-popover */
 	.ai-popover .btn-reject {
-		color: #fff;
-		background-color: #dc3545;
-		border-color: #dc3545;
-		padding: 2px 8px;
-		margin-left: 5px;
+	    color: #fff;
+	    background-color: #dc3545;
+	    border-color: #dc3545;
+	    padding: 2px 8px;
+	    margin-left: 5px;
 	}
 
-	/* Target: entrance animation for .ai-notification-badge */
+	.modal-text p {
+	    font-size: small !important;
+	}
+
+	.modal-text p span {
+	    font-size: larger !important;
+	    color: red;
+	}
+
+	/* Target: Bounce-in keyframe animation for .ai-notification-badge */
 	@keyframes bounceIn {
-		0% {
-			opacity: 0;
-			transform: scale(0.3);
-		}
-
-		50% {
-			opacity: 1;
-			transform: scale(1.05);
-		}
-
-		70% {
-			transform: scale(0.9);
-		}
-
-		100% {
-			transform: scale(1);
-		}
+	    0% {
+	        opacity: 0;
+	        transform: scale(0.3);
+	    }
+	
+	    50% {
+	        opacity: 1;
+	        transform: scale(1.05);
+	    }
+	
+	    70% {
+	        transform: scale(0.9);
+	    }
+	
+	    100% {
+	        transform: scale(1);
+	    }
 	}
 </style>
 
@@ -159,6 +168,657 @@
 					Measure section before completing the descriptions.</p>
 			</header>
 			<div class="card-body">
+				<!-- <div class="row old-desc" style="background:mintcream;margin-bottom: 5px;">
+					<div class="col-lg-4">
+						<a class="modal-basic btn btn-transparent" href="#modalInfoGenAI">
+							<label><i class="fas fa-info mr-2"></i>DIAMS AI.
+								Click here for more details.</label>
+						</a>
+					</div>
+					<div class="col-lg-4 text-right" style="margin-top:8px;">
+						<button id="btn-ai-generate" class="btn btn-sm btn-tertiary">
+							<i class="fas fa-magic mr-1"></i> Generate
+							Descriptions
+						</button>
+					</div>
+				</div>
+				<div class="row old-desc">
+					<div class="col-lg-2 offset-lg-2 text-center">
+						<span class="badge badge-info section-col-badge">English</span>
+					</div>
+					<div class="col-lg-2 text-center">
+						<span class="badge badge-info section-col-badge">French</span>
+					</div>
+					<div class="col-lg-2 text-center">
+						<span class="badge badge-info section-col-badge">Dutch</span>
+					</div>
+					<div class="col-lg-2 text-center">
+						<span class="badge badge-info section-col-badge">German</span>
+					</div>
+					<div class="col-lg-2 text-center">
+						<span class="badge badge-info section-col-badge">Z2 -
+							Bilingual NL-FR</span>
+					</div>
+				</div>
+				<div class="row old-desc form-group">
+					<label class="col-sm-2 control-label control-label-sm text-sm-right pt-1">Product
+						short description:
+					</label>
+					<div class="col-lg-2">
+						<div class="input-group">
+							<span class="input-group-prepend">
+								<button class="btn btn-default i-link i-link-f" type="button" tabindex="-1"><i
+										class="fas fa-link" data-toggle="tooltip" data-placement="left"
+										title="Source: GDSN"></i></button>
+							</span>
+							<textarea name="pshdesc" class="form-control form-control-sm texta-fixed ai-subscribable" rows="2"
+								data-plugin-maxlength maxlength="25" spellcheck="false"
+								autocorrect="off">Rice Krispies Bag Pack 4x</textarea>
+						</div>
+					</div>
+					<div class="col-lg-2">
+						<textarea name="pshdesc" class="form-control form-control-sm texta-fixed ai-subscribable" rows="2"
+							data-plugin-maxlength maxlength="25" spellcheck="false"
+							autocorrect="off">Paquet de sachets de Rice Krispies 4x</textarea>
+					</div>
+					<div class="col-lg-2">
+						<textarea name="pshdesc" class="form-control form-control-sm texta-fixed ai-subscribable" rows="2"
+							data-plugin-maxlength maxlength="25" spellcheck="false"
+							autocorrect="off">Rijstkrispies Zakpakket 4x</textarea>
+					</div>
+					<div class="col-lg-2">
+						<textarea name="pshdesc" class="form-control form-control-sm texta-fixed ai-subscribable" rows="2"
+							data-plugin-maxlength maxlength="25" spellcheck="false"
+							autocorrect="off">Rice Krispies Beutelpackung 4x400g</textarea>
+					</div>
+					<div class="col-lg-2">
+						<textarea name="pshdesc" class="form-control form-control-sm texta-fixed ai-subscribable" rows="2"
+							data-plugin-maxlength maxlength="25" spellcheck="false"
+							autocorrect="off">Paquet de sachets de Rice Krispies 4x</textarea>
+					</div>
+				</div>
+				<div class="row old-desc form-group">
+					<label class="col-sm-2 control-label control-label-sm text-sm-right pt-1">Product
+						shelf description:
+					</label>
+					<div class="col-lg-2">
+						<section class="col-sm-12 form-group-vertical">
+							<div class="row">
+								<div class="input-group">
+									<span class="input-group-prepend">
+										<button class="btn btn-default baseUoM uom-prepend-btn" type="button"
+											tabindex="-1">EA&nbsp;</button>
+										<button class="btn btn-default i-link i-link-f" type="button"
+											tabindex="-1"><i class="fas fa-link" data-toggle="tooltip"
+												data-placement="left" title="Source: GDSN"></i></button>
+									</span>
+									<textarea class="form-control form-control-sm texta-fixed ai-subscribable" rows="2"
+										data-plugin-maxlength maxlength="30" spellcheck="false"
+										autocorrect="off">Rice Krispies Bag Pack 4x400g</textarea>
+								</div>
+							</div>
+							<div class="row secIP">
+								<div class="input-group">
+									<span class="input-group-prepend">
+										<button class="btn btn-default uom-prepend-btn" type="button"
+											tabindex="-1">IP&nbsp;&nbsp;</button>
+									</span>
+									<textarea class="form-control form-control-sm texta-fixed ai-subscribable" rows="2"
+										data-plugin-maxlength maxlength="30" spellcheck="false"
+										autocorrect="off">Rice Krispies Bag Pack 4x400g</textarea>
+								</div>
+							</div>
+							<div class="row secCV">
+								<div class="input-group">
+									<span class="input-group-prepend">
+										<button class="btn btn-default uom-prepend-btn" type="button"
+											tabindex="-1">CV&nbsp;</button>
+										<button class="btn btn-default i-link i-link-f" type="button"
+											tabindex="-1"><i class="fas fa-link" data-toggle="tooltip"
+												data-placement="left" title="Source: GDSN"></i></button>
+									</span>
+									<textarea class="form-control form-control-sm texta-fixed ai-subscribable" rows="2"
+										data-plugin-maxlength maxlength="30" spellcheck="false"
+										autocorrect="off">Rice Krispies Bag Pack 4x400g</textarea>
+								</div>
+							</div>
+						</section>
+					</div>
+					<div class="col-lg-2">
+						<section class="col-sm-12 form-group-vertical">
+							<div class="row">
+								<div class="input-group">
+									<span class="input-group-prepend">
+										<button class="btn btn-default baseUoM uom-prepend-btn" type="button"
+											tabindex="-1">EA&nbsp;</button>
+									</span>
+									<textarea class="form-control form-control-sm texta-fixed ai-subscribable" rows="2"
+										data-plugin-maxlength maxlength="30" spellcheck="false"
+										autocorrect="off">Rice Krispies en sachet 4x400g</textarea>
+								</div>
+							</div>
+							<div class="row secIP">
+								<div class="input-group">
+									<span class="input-group-prepend">
+										<button class="btn btn-default uom-prepend-btn" type="button"
+											tabindex="-1">IP&nbsp;&nbsp;</button>
+									</span>
+									<textarea class="form-control form-control-sm texta-fixed ai-subscribable" rows="2"
+										data-plugin-maxlength maxlength="30" spellcheck="false"
+										autocorrect="off">Rice Krispies en sachet 4x400g</textarea>
+								</div>
+							</div>
+							<div class="row secCV">
+								<div class="input-group">
+									<span class="input-group-prepend">
+										<button class="btn btn-default uom-prepend-btn" type="button"
+											tabindex="-1">CV&nbsp;</button>
+									</span>
+									<textarea class="form-control form-control-sm texta-fixed ai-subscribable" rows="2"
+										data-plugin-maxlength maxlength="30" spellcheck="false"
+										autocorrect="off">Rice Krispies en sachet 4x400g</textarea>
+								</div>
+							</div>
+						</section>
+					</div>
+					<div class="col-lg-2">
+						<section class="col-sm-12 form-group-vertical">
+							<div class="row">
+								<div class="input-group">
+									<span class="input-group-prepend">
+										<button class="btn btn-default baseUoM uom-prepend-btn" type="button"
+											tabindex="-1">EA&nbsp;</button>
+									</span>
+									<textarea class="form-control form-control-sm texta-fixed ai-subscribable" rows="2"
+										data-plugin-maxlength maxlength="30" spellcheck="false"
+										autocorrect="off">Zakje Rijstkrispies 4x400</textarea>
+								</div>
+							</div>
+							<div class="row secIP">
+								<div class="input-group">
+									<span class="input-group-prepend">
+										<button class="btn btn-default uom-prepend-btn" type="button"
+											tabindex="-1">IP&nbsp;&nbsp;</button>
+									</span>
+									<textarea class="form-control form-control-sm texta-fixed ai-subscribable" rows="2"
+										data-plugin-maxlength maxlength="30" spellcheck="false"
+										autocorrect="off">Zakje Rijstkrispies 4x400</textarea>
+								</div>
+							</div>
+							<div class="row secCV">
+								<div class="input-group">
+									<span class="input-group-prepend">
+										<button class="btn btn-default uom-prepend-btn" type="button"
+											tabindex="-1">CV&nbsp;</button>
+									</span>
+									<textarea class="form-control form-control-sm texta-fixed ai-subscribable" rows="2"
+										data-plugin-maxlength maxlength="30" spellcheck="false"
+										autocorrect="off">Zakje Rijstkrispies 4x400</textarea>
+								</div>
+							</div>
+						</section>
+					</div>
+					<div class="col-lg-2">
+						<section class="col-sm-12 form-group-vertical">
+							<div class="row">
+								<div class="input-group">
+									<span class="input-group-prepend">
+										<button class="btn btn-default baseUoM uom-prepend-btn" type="button"
+											tabindex="-1">EA&nbsp;</button>
+									</span>
+									<textarea class="form-control form-control-sm texta-fixed ai-subscribable" rows="2"
+										data-plugin-maxlength maxlength="30" spellcheck="false"
+										autocorrect="off">Rice Krispies Beutelp. 4x400g</textarea>
+								</div>
+							</div>
+							<div class="row secIP">
+								<div class="input-group">
+									<span class="input-group-prepend">
+										<button class="btn btn-default uom-prepend-btn" type="button"
+											tabindex="-1">IP&nbsp;&nbsp;</button>
+									</span>
+									<textarea class="form-control form-control-sm texta-fixed ai-subscribable" rows="2"
+										data-plugin-maxlength maxlength="30" spellcheck="false"
+										autocorrect="off">Rice Krispies Beutelp. 4x400g</textarea>
+								</div>
+							</div>
+							<div class="row secCV">
+								<div class="input-group">
+									<span class="input-group-prepend">
+										<button class="btn btn-default uom-prepend-btn" type="button"
+											tabindex="-1">CV&nbsp;</button>
+									</span>
+									<textarea class="form-control form-control-sm texta-fixed ai-subscribable" rows="2"
+										data-plugin-maxlength maxlength="30" spellcheck="false"
+										autocorrect="off">Rice Krispies Beutelp. 4x400g</textarea>
+								</div>
+							</div>
+						</section>
+					</div>
+					<div class="col-lg-2">
+						<section class="col-sm-12 form-group-vertical">
+							<div class="row">
+								<div class="input-group">
+									<span class="input-group-prepend">
+										<button class="btn btn-default baseUoM uom-prepend-btn" type="button"
+											tabindex="-1">EA&nbsp;</button>
+									</span>
+									<textarea class="form-control form-control-sm texta-fixed ai-subscribable" rows="2"
+										data-plugin-maxlength maxlength="30" spellcheck="false"
+										autocorrect="off">Rice Krispies en sachet 4x400g</textarea>
+								</div>
+							</div>
+							<div class="row secIP">
+								<div class="input-group">
+									<span class="input-group-prepend">
+										<button class="btn btn-default uom-prepend-btn" type="button"
+											tabindex="-1">IP&nbsp;&nbsp;</button>
+									</span>
+									<textarea class="form-control form-control-sm texta-fixed ai-subscribable" rows="2"
+										data-plugin-maxlength maxlength="30" spellcheck="false"
+										autocorrect="off">Rice Krispies en sachet 4x400g</textarea>
+								</div>
+							</div>
+							<div class="row secCV">
+								<div class="input-group">
+									<span class="input-group-prepend">
+										<button class="btn btn-default uom-prepend-btn" type="button"
+											tabindex="-1">CV&nbsp;</button>
+									</span>
+									<textarea class="form-control form-control-sm texta-fixed ai-subscribable" rows="2"
+										data-plugin-maxlength maxlength="30" spellcheck="false"
+										autocorrect="off">Rice Krispies en sachet 4x400g</textarea>
+								</div>
+							</div>
+						</section>
+					</div>
+				</div>
+				<div class="row old-desc form-group">
+					<label class="col-sm-2 control-label control-label-sm text-sm-right pt-1">Product
+						ticket description:
+					</label>
+					<div class="col-lg-2">
+						<section class="col-sm-12 form-group-vertical">
+							<div class="row">
+								<div class="input-group">
+									<span class="input-group-prepend">
+										<button class="btn btn-default baseUoM uom-prepend-btn" type="button"
+											tabindex="-1">EA&nbsp;</button>
+										<button class="btn btn-default i-link i-link-f" type="button"
+											tabindex="-1"><i class="fas fa-link" data-toggle="tooltip"
+												data-placement="left" title="Source: GDSN"></i></button>
+									</span>
+									<textarea class="form-control form-control-sm texta-fixed ai-subscribable" rows="2"
+										data-plugin-maxlength maxlength="18" spellcheck="false"
+										autocorrect="off">Rice Krispies Bag</textarea>
+								</div>
+							</div>
+							<div class="row secIP">
+								<div class="input-group">
+									<span class="input-group-prepend">
+										<button class="btn btn-default baseUoM uom-prepend-btn" type="button"
+											tabindex="-1">IP&nbsp;</button>
+										<button class="btn btn-default i-link i-link-f" type="button"
+											tabindex="-1"><i class="fas fa-link" data-toggle="tooltip"
+												data-placement="left" title="Source: GDSN"></i></button>
+									</span>
+									<textarea class="form-control form-control-sm texta-fixed ai-subscribable" rows="2"
+										data-plugin-maxlength maxlength="18" spellcheck="false"
+										autocorrect="off">Rice Krispies Bag</textarea>
+								</div>
+							</div>
+							<div class="row secCV">
+								<div class="input-group">
+									<span class="input-group-prepend">
+										<button class="btn btn-default uom-prepend-btn" type="button"
+											tabindex="-1">CV&nbsp;</button>
+									</span>
+									<textarea class="form-control form-control-sm texta-fixed ai-subscribable" rows="2"
+										data-plugin-maxlength maxlength="18" spellcheck="false"
+										autocorrect="off">Rice Krispies Bag</textarea>
+								</div>
+							</div>
+						</section>
+					</div>
+					<div class="col-lg-2">
+						<section class="col-sm-12 form-group-vertical">
+							<div class="row">
+								<div class="input-group">
+									<span class="input-group-prepend">
+										<button class="btn btn-default baseUoM uom-prepend-btn" type="button"
+											tabindex="-1">EA&nbsp;</button>
+									</span>
+									<textarea class="form-control form-control-sm texta-fixed ai-subscribable" rows="2"
+										data-plugin-maxlength maxlength="18" spellcheck="false"
+										autocorrect="off">Rice Krispies en sachet</textarea>
+								</div>
+							</div>
+							<div class="row secIP">
+								<div class="input-group">
+									<span class="input-group-prepend">
+										<button class="btn btn-default uom-prepend-btn" type="button"
+											tabindex="-1">IP&nbsp;&nbsp;</button>
+									</span>
+									<textarea class="form-control form-control-sm texta-fixed ai-subscribable" rows="2"
+										data-plugin-maxlength maxlength="18" spellcheck="false"
+										autocorrect="off">Rice Krispies en sachet</textarea>
+								</div>
+							</div>
+							<div class="row secCV">
+								<div class="input-group">
+									<span class="input-group-prepend">
+										<button class="btn btn-default uom-prepend-btn" type="button"
+											tabindex="-1">CV&nbsp;</button>
+									</span>
+									<textarea class="form-control form-control-sm texta-fixed ai-subscribable" rows="2"
+										data-plugin-maxlength maxlength="18" spellcheck="false"
+										autocorrect="off">Rice Krispies en sachet</textarea>
+								</div>
+							</div>
+						</section>
+					</div>
+					<div class="col-lg-2">
+						<section class="col-sm-12 form-group-vertical">
+							<div class="row">
+								<div class="input-group">
+									<span class="input-group-prepend">
+										<button class="btn btn-default baseUoM uom-prepend-btn" type="button"
+											tabindex="-1">EA&nbsp;</button>
+									</span>
+									<textarea class="form-control form-control-sm texta-fixed ai-subscribable" rows="2"
+										data-plugin-maxlength maxlength="18" spellcheck="false"
+										autocorrect="off">Zakje rijstkrispies</textarea>
+								</div>
+							</div>
+							<div class="row secIP">
+								<div class="input-group">
+									<span class="input-group-prepend">
+										<button class="btn btn-default uom-prepend-btn" type="button"
+											tabindex="-1">IP&nbsp;&nbsp;</button>
+									</span>
+									<textarea class="form-control form-control-sm texta-fixed ai-subscribable" rows="2"
+										data-plugin-maxlength maxlength="18" spellcheck="false"
+										autocorrect="off">Zakje rijstkrispies</textarea>
+								</div>
+							</div>
+							<div class="row secCV">
+								<div class="input-group">
+									<span class="input-group-prepend">
+										<button class="btn btn-default uom-prepend-btn" type="button"
+											tabindex="-1">CV&nbsp;</button>
+									</span>
+									<textarea class="form-control form-control-sm texta-fixed ai-subscribable" rows="2"
+										data-plugin-maxlength maxlength="18" spellcheck="false"
+										autocorrect="off">Zakje rijstkrispies</textarea>
+								</div>
+							</div>
+						</section>
+					</div>
+					<div class="col-lg-2">
+						<section class="col-sm-12 form-group-vertical">
+							<div class="row">
+								<div class="input-group">
+									<span class="input-group-prepend">
+										<button class="btn btn-default baseUoM uom-prepend-btn" type="button"
+											tabindex="-1">EA&nbsp;</button>
+									</span>
+									<textarea class="form-control form-control-sm texta-fixed ai-subscribable" rows="2"
+										data-plugin-maxlength maxlength="18" spellcheck="false"
+										autocorrect="off">Rice Krispies Beutelpackung</textarea>
+								</div>
+							</div>
+							<div class="row secIP">
+								<div class="input-group">
+									<span class="input-group-prepend">
+										<button class="btn btn-default uom-prepend-btn" type="button"
+											tabindex="-1">IP&nbsp;&nbsp;</button>
+									</span>
+									<textarea class="form-control form-control-sm texta-fixed ai-subscribable" rows="2"
+										data-plugin-maxlength maxlength="18" spellcheck="false"
+										autocorrect="off">Rice Krispies Beutelpackung</textarea>
+								</div>
+							</div>
+							<div class="row secCV">
+								<div class="input-group">
+									<span class="input-group-prepend">
+										<button class="btn btn-default uom-prepend-btn" type="button"
+											tabindex="-1">CV&nbsp;</button>
+									</span>
+									<textarea class="form-control form-control-sm texta-fixed ai-subscribable" rows="2"
+										data-plugin-maxlength maxlength="18" spellcheck="false"
+										autocorrect="off">Rice Krispies Beutelpackung</textarea>
+								</div>
+							</div>
+						</section>
+					</div>
+					<div class="col-lg-2">
+						<section class="col-sm-12 form-group-vertical">
+							<div class="row">
+								<div class="input-group">
+									<span class="input-group-prepend">
+										<button class="btn btn-default baseUoM uom-prepend-btn" type="button"
+											tabindex="-1">EA&nbsp;</button>
+									</span>
+									<textarea class="form-control form-control-sm texta-fixed ai-subscribable" rows="2"
+										data-plugin-maxlength maxlength="18" spellcheck="false"
+										autocorrect="off">Rice Krispies en sachet</textarea>
+								</div>
+							</div>
+							<div class="row secIP">
+								<div class="input-group">
+									<span class="input-group-prepend">
+										<button class="btn btn-default uom-prepend-btn" type="button"
+											tabindex="-1">IP&nbsp;&nbsp;</button>
+									</span>
+									<textarea class="form-control form-control-sm texta-fixed ai-subscribable" rows="2"
+										data-plugin-maxlength maxlength="18" spellcheck="false"
+										autocorrect="off">Rice Krispies en sachet</textarea>
+								</div>
+							</div>
+							<div class="row secCV">
+								<div class="input-group">
+									<span class="input-group-prepend">
+										<button class="btn btn-default uom-prepend-btn" type="button"
+											tabindex="-1">CV&nbsp;</button>
+									</span>
+									<textarea class="form-control form-control-sm texta-fixed ai-subscribable" rows="2"
+										data-plugin-maxlength maxlength="18" spellcheck="false"
+										autocorrect="off">Rice Krispies en sachet</textarea>
+								</div>
+							</div>
+						</section>
+					</div>
+				</div>
+				<div class="row old-desc form-group">
+					<label class="col-sm-2 control-label control-label-sm text-sm-right pt-1">E-commerce
+						description:
+					</label>
+					<div class="col-lg-2">
+						<section class="col-sm-12 form-group-vertical">
+							<div class="row">
+								<div class="input-group">
+									<span class="input-group-prepend">
+										<button class="btn btn-default baseUoM uom-prepend-btn" type="button"
+											tabindex="-1">EA&nbsp;</button>
+									</span>
+									<textarea class="form-control form-control-sm texta-fixed ai-subscribable" rows="2"
+										data-plugin-maxlength maxlength="18" spellcheck="false"
+										autocorrect="off">Rice Krispies Bag</textarea>
+								</div>
+							</div>
+							<div class="row secIP">
+								<div class="input-group">
+									<span class="input-group-prepend">
+										<button class="btn btn-default uom-prepend-btn" type="button"
+											tabindex="-1">IP&nbsp;&nbsp;</button>
+									</span>
+									<textarea class="form-control form-control-sm texta-fixed ai-subscribable" rows="2"
+										data-plugin-maxlength maxlength="18" spellcheck="false"
+										autocorrect="off">Rice Krispies Bag</textarea>
+								</div>
+							</div>
+							<div class="row secCV">
+								<div class="input-group">
+									<span class="input-group-prepend">
+										<button class="btn btn-default uom-prepend-btn" type="button"
+											tabindex="-1">CV&nbsp;</button>
+									</span>
+									<textarea class="form-control form-control-sm texta-fixed ai-subscribable" rows="2"
+										data-plugin-maxlength maxlength="18" spellcheck="false"
+										autocorrect="off">Rice Krispies Bag</textarea>
+								</div>
+							</div>
+						</section>
+					</div>
+					<div class="col-lg-2">
+						<section class="col-sm-12 form-group-vertical">
+							<div class="row">
+								<div class="input-group">
+									<span class="input-group-prepend">
+										<button class="btn btn-default baseUoM uom-prepend-btn" type="button"
+											tabindex="-1">EA&nbsp;</button>
+									</span>
+									<textarea class="form-control form-control-sm texta-fixed ai-subscribable" rows="2"
+										data-plugin-maxlength maxlength="18" spellcheck="false"
+										autocorrect="off">Rice Krispies en sachet</textarea>
+								</div>
+							</div>
+							<div class="row secIP">
+								<div class="input-group">
+									<span class="input-group-prepend">
+										<button class="btn btn-default uom-prepend-btn" type="button"
+											tabindex="-1">IP&nbsp;&nbsp;</button>
+									</span>
+									<textarea class="form-control form-control-sm texta-fixed ai-subscribable" rows="2"
+										data-plugin-maxlength maxlength="18" spellcheck="false"
+										autocorrect="off">Rice Krispies en sachet</textarea>
+								</div>
+							</div>
+							<div class="row secCV">
+								<div class="input-group">
+									<span class="input-group-prepend">
+										<button class="btn btn-default uom-prepend-btn" type="button"
+											tabindex="-1">CV&nbsp;</button>
+									</span>
+									<textarea class="form-control form-control-sm texta-fixed ai-subscribable" rows="2"
+										data-plugin-maxlength maxlength="18" spellcheck="false"
+										autocorrect="off">Rice Krispies en sachet</textarea>
+								</div>
+							</div>
+						</section>
+					</div>
+					<div class="col-lg-2">
+						<section class="col-sm-12 form-group-vertical">
+							<div class="row">
+								<div class="input-group">
+									<span class="input-group-prepend">
+										<button class="btn btn-default baseUoM uom-prepend-btn" type="button"
+											tabindex="-1">EA&nbsp;</button>
+									</span>
+									<textarea class="form-control form-control-sm texta-fixed ai-subscribable" rows="2"
+										data-plugin-maxlength maxlength="18" spellcheck="false"
+										autocorrect="off">Zakje rijstkrispies</textarea>
+								</div>
+							</div>
+							<div class="row secIP">
+								<div class="input-group">
+									<span class="input-group-prepend">
+										<button class="btn btn-default uom-prepend-btn" type="button"
+											tabindex="-1">IP&nbsp;&nbsp;</button>
+									</span>
+									<textarea class="form-control form-control-sm texta-fixed ai-subscribable" rows="2"
+										data-plugin-maxlength maxlength="18" spellcheck="false"
+										autocorrect="off">Zakje rijstkrispies</textarea>
+								</div>
+							</div>
+							<div class="row secCV">
+								<div class="input-group">
+									<span class="input-group-prepend">
+										<button class="btn btn-default uom-prepend-btn" type="button"
+											tabindex="-1">CV&nbsp;</button>
+									</span>
+									<textarea class="form-control form-control-sm texta-fixed ai-subscribable" rows="2"
+										data-plugin-maxlength maxlength="18" spellcheck="false"
+										autocorrect="off">Zakje rijstkrispies</textarea>
+								</div>
+							</div>
+						</section>
+					</div>
+					<div class="col-lg-2">
+						<section class="col-sm-12 form-group-vertical">
+							<div class="row">
+								<div class="input-group">
+									<span class="input-group-prepend">
+										<button class="btn btn-default baseUoM uom-prepend-btn" type="button"
+											tabindex="-1">EA&nbsp;</button>
+									</span>
+									<textarea class="form-control form-control-sm texta-fixed ai-subscribable" rows="2"
+										data-plugin-maxlength maxlength="18" spellcheck="false"
+										autocorrect="off">Rice Krispies Beutelpackung</textarea>
+								</div>
+							</div>
+							<div class="row secIP">
+								<div class="input-group">
+									<span class="input-group-prepend">
+										<button class="btn btn-default uom-prepend-btn" type="button"
+											tabindex="-1">IP&nbsp;&nbsp;</button>
+									</span>
+									<textarea class="form-control form-control-sm texta-fixed ai-subscribable" rows="2"
+										data-plugin-maxlength maxlength="18" spellcheck="false"
+										autocorrect="off">Rice Krispies Beutelpackung</textarea>
+								</div>
+							</div>
+							<div class="row secCV">
+								<div class="input-group">
+									<span class="input-group-prepend">
+										<button class="btn btn-default uom-prepend-btn" type="button"
+											tabindex="-1">CV&nbsp;</button>
+									</span>
+									<textarea class="form-control form-control-sm texta-fixed ai-subscribable" rows="2"
+										data-plugin-maxlength maxlength="18" spellcheck="false"
+										autocorrect="off">Rice Krispies Beutelpackung</textarea>
+								</div>
+							</div>
+						</section>
+					</div>
+					<div class="col-lg-2">
+						<section class="col-sm-12 form-group-vertical">
+							<div class="row">
+								<div class="input-group">
+									<span class="input-group-prepend">
+										<button class="btn btn-default baseUoM uom-prepend-btn" type="button"
+											tabindex="-1">EA&nbsp;</button>
+									</span>
+									<textarea class="form-control form-control-sm texta-fixed ai-subscribable" rows="2"
+										data-plugin-maxlength maxlength="18" spellcheck="false"
+										autocorrect="off">Rice Krispies en sachet</textarea>
+								</div>
+							</div>
+							<div class="row secIP">
+								<div class="input-group">
+									<span class="input-group-prepend">
+										<button class="btn btn-default uom-prepend-btn" type="button"
+											tabindex="-1">IP&nbsp;&nbsp;</button>
+									</span>
+									<textarea class="form-control form-control-sm texta-fixed ai-subscribable" rows="2"
+										data-plugin-maxlength maxlength="18" spellcheck="false"
+										autocorrect="off">Rice Krispies en sachet</textarea>
+								</div>
+							</div>
+							<div class="row secCV">
+								<div class="input-group">
+									<span class="input-group-prepend">
+										<button class="btn btn-default uom-prepend-btn" type="button"
+											tabindex="-1">CV&nbsp;</button>
+									</span>
+									<textarea class="form-control form-control-sm texta-fixed ai-subscribable" rows="2"
+										data-plugin-maxlength maxlength="18" spellcheck="false"
+										autocorrect="off">Rice Krispies en sachet</textarea>
+								</div>
+							</div>
+						</section>
+					</div>
+				</div> -->
 				<div class="row new-desc">
 					<div class="col-lg-10 offset-lg-1">
 						<table id="datatable-desc" class="table table-responsive-md table-sm mb-0 table-hover">
@@ -175,8 +835,8 @@
 										</button>
 									</th>
 									<th style="width: 7%;">
-										<a class="btn btn-xs modal-basic btn btn-transparent" href="#modalInfoGenAI"
-											data-toggle="tooltip" data-placement="bottom"
+										<a class="btn btn-xs modal-basic btn btn-transparent"
+											href="#modalInfoGenAI" data-toggle="tooltip" data-placement="bottom"
 											title="DIAMS AI. Click here for more details and useful information to take advantage of the smart features.">
 											<i class="fas fa-info mr-2"></i>
 										</a>
@@ -192,10 +852,18 @@
 									<td class="desc-table-uom">
 									</td>
 									<td class="input-ai-wrapper">
-										<input type="text" name="pshdesc"
-											class="form-control form-control-sm ai-subscribable" autocomplete="off"
-											autocorrect="off" spellcheck="false" data-plugin-maxlength maxlength="25"
-											value="Rice Krispies Bag Pack 4x">
+										<div class="input-group">
+											<span class="input-group-prepend">
+												<button class="btn btn-default i-link i-link-f" type="button"
+													tabindex="-1"><i class="fas fa-link" data-toggle="tooltip"
+														data-placement="left" title="Source: GDSN"></i></button>
+											</span>
+											<input type="text" name="pshdesc"
+												class="form-control form-control-sm ai-subscribable"
+												autocomplete="off" autocorrect="off" spellcheck="false"
+												data-plugin-maxlength maxlength="25"
+												value="Rice Krispies Bag Pack 4x">
+										</div>
 									</td>
 									<td class="ai-col text-center">
 									</td>
@@ -210,7 +878,8 @@
 									<td class="input-ai-wrapper">
 										<input type="text" class="form-control form-control-sm ai-subscribable"
 											autocomplete="off" autocorrect="off" spellcheck="false"
-											data-plugin-maxlength maxlength="30" value="Rice Krispies Bag Pack 4x400g">
+											data-plugin-maxlength maxlength="30"
+											value="Rice Krispies Bag Pack 4x400g">
 									</td>
 									<td class="ai-col text-center">
 									</td>
@@ -225,7 +894,8 @@
 									<td class="input-ai-wrapper">
 										<input type="text" class="form-control form-control-sm ai-subscribable"
 											autocomplete="off" autocorrect="off" spellcheck="false"
-											data-plugin-maxlength maxlength="30" value="Rice Krispies Bag Pack 4x400g">
+											data-plugin-maxlength maxlength="30"
+											value="Rice Krispies Bag Pack 4x400g">
 									</td>
 									<td class="ai-col text-center">
 									</td>
@@ -240,7 +910,8 @@
 									<td class="input-ai-wrapper">
 										<input type="text" class="form-control form-control-sm ai-subscribable"
 											autocomplete="off" autocorrect="off" spellcheck="false"
-											data-plugin-maxlength maxlength="30" value="Rice Krispies Bag Pack 4x400g">
+											data-plugin-maxlength maxlength="30"
+											value="Rice Krispies Bag Pack 4x400g">
 									</td>
 									<td class="ai-col text-center">
 									</td>
@@ -344,8 +1015,9 @@
 									</td>
 									<td class="input-ai-wrapper">
 										<input type="text" name="pshdesc"
-											class="form-control form-control-sm ai-subscribable" autocomplete="off"
-											autocorrect="off" spellcheck="false" data-plugin-maxlength maxlength="25"
+											class="form-control form-control-sm ai-subscribable"
+											autocomplete="off" autocorrect="off" spellcheck="false"
+											data-plugin-maxlength maxlength="25"
 											value="Paquet de sachets de Rice Krispies 4x">
 									</td>
 									<td class="ai-col text-center">
@@ -361,7 +1033,8 @@
 									<td class="input-ai-wrapper">
 										<input type="text" class="form-control form-control-sm ai-subscribable"
 											autocomplete="off" autocorrect="off" spellcheck="false"
-											data-plugin-maxlength maxlength="30" value="Rice Krispies en sachet 4x400g">
+											data-plugin-maxlength maxlength="30"
+											value="Rice Krispies en sachet 4x400g">
 									</td>
 									<td class="ai-col text-center">
 									</td>
@@ -376,7 +1049,8 @@
 									<td class="input-ai-wrapper">
 										<input type="text" class="form-control form-control-sm ai-subscribable"
 											autocomplete="off" autocorrect="off" spellcheck="false"
-											data-plugin-maxlength maxlength="30" value="Rice Krispies en sachet 4x400g">
+											data-plugin-maxlength maxlength="30"
+											value="Rice Krispies en sachet 4x400g">
 									</td>
 									<td class="ai-col text-center">
 									</td>
@@ -391,7 +1065,8 @@
 									<td class="input-ai-wrapper">
 										<input type="text" class="form-control form-control-sm ai-subscribable"
 											autocomplete="off" autocorrect="off" spellcheck="false"
-											data-plugin-maxlength maxlength="30" value="Rice Krispies en sachet 4x400g">
+											data-plugin-maxlength maxlength="30"
+											value="Rice Krispies en sachet 4x400g">
 									</td>
 									<td class="ai-col text-center">
 									</td>
@@ -406,7 +1081,8 @@
 									<td class="input-ai-wrapper">
 										<input type="text" class="form-control form-control-sm ai-subscribable"
 											autocomplete="off" autocorrect="off" spellcheck="false"
-											data-plugin-maxlength maxlength="18" value="Rice Krispies en sachet">
+											data-plugin-maxlength maxlength="18"
+											value="Rice Krispies en sachet">
 									</td>
 									<td class="ai-col text-center">
 									</td>
@@ -421,7 +1097,8 @@
 									<td class="input-ai-wrapper">
 										<input type="text" class="form-control form-control-sm ai-subscribable"
 											autocomplete="off" autocorrect="off" spellcheck="false"
-											data-plugin-maxlength maxlength="18" value="Rice Krispies en sachet">
+											data-plugin-maxlength maxlength="18"
+											value="Rice Krispies en sachet">
 									</td>
 									<td class="ai-col text-center">
 									</td>
@@ -436,7 +1113,8 @@
 									<td class="input-ai-wrapper">
 										<input type="text" class="form-control form-control-sm ai-subscribable"
 											autocomplete="off" autocorrect="off" spellcheck="false"
-											data-plugin-maxlength maxlength="18" value="Rice Krispies en sachet">
+											data-plugin-maxlength maxlength="18"
+											value="Rice Krispies en sachet">
 									</td>
 									<td class="ai-col text-center">
 									</td>
@@ -451,7 +1129,8 @@
 									<td class="input-ai-wrapper">
 										<input type="text" class="form-control form-control-sm ai-subscribable"
 											autocomplete="off" autocorrect="off" spellcheck="false"
-											data-plugin-maxlength maxlength="18" value="Rice Krispies en sachet">
+											data-plugin-maxlength maxlength="18"
+											value="Rice Krispies en sachet">
 									</td>
 									<td class="ai-col text-center">
 									</td>
@@ -466,7 +1145,8 @@
 									<td class="input-ai-wrapper">
 										<input type="text" class="form-control form-control-sm ai-subscribable"
 											autocomplete="off" autocorrect="off" spellcheck="false"
-											data-plugin-maxlength maxlength="18" value="Rice Krispies en sachet">
+											data-plugin-maxlength maxlength="18"
+											value="Rice Krispies en sachet">
 									</td>
 									<td class="ai-col text-center">
 									</td>
@@ -481,7 +1161,8 @@
 									<td class="input-ai-wrapper">
 										<input type="text" class="form-control form-control-sm ai-subscribable"
 											autocomplete="off" autocorrect="off" spellcheck="false"
-											data-plugin-maxlength maxlength="18" value="Rice Krispies en sachet">
+											data-plugin-maxlength maxlength="18"
+											value="Rice Krispies en sachet">
 									</td>
 									<td class="ai-col text-center">
 									</td>
@@ -495,8 +1176,9 @@
 									</td>
 									<td class="input-ai-wrapper">
 										<input type="text" name="pshdesc"
-											class="form-control form-control-sm ai-subscribable" autocomplete="off"
-											autocorrect="off" spellcheck="false" data-plugin-maxlength maxlength="25"
+											class="form-control form-control-sm ai-subscribable"
+											autocomplete="off" autocorrect="off" spellcheck="false"
+											data-plugin-maxlength maxlength="25"
 											value="Rijstkrispies Zakpakket 4x">
 									</td>
 									<td class="ai-col text-center">
@@ -512,7 +1194,8 @@
 									<td class="input-ai-wrapper">
 										<input type="text" class="form-control form-control-sm ai-subscribable"
 											autocomplete="off" autocorrect="off" spellcheck="false"
-											data-plugin-maxlength maxlength="30" value="Zakje Rijstkrispies 4x400">
+											data-plugin-maxlength maxlength="30"
+											value="Zakje Rijstkrispies 4x400">
 									</td>
 									<td class="ai-col text-center">
 									</td>
@@ -527,7 +1210,8 @@
 									<td class="input-ai-wrapper">
 										<input type="text" class="form-control form-control-sm ai-subscribable"
 											autocomplete="off" autocorrect="off" spellcheck="false"
-											data-plugin-maxlength maxlength="30" value="Zakje Rijstkrispies 4x400">
+											data-plugin-maxlength maxlength="30"
+											value="Zakje Rijstkrispies 4x400">
 									</td>
 									<td class="ai-col text-center">
 									</td>
@@ -542,7 +1226,8 @@
 									<td class="input-ai-wrapper">
 										<input type="text" class="form-control form-control-sm ai-subscribable"
 											autocomplete="off" autocorrect="off" spellcheck="false"
-											data-plugin-maxlength maxlength="30" value="Zakje Rijstkrispies 4x400">
+											data-plugin-maxlength maxlength="30"
+											value="Zakje Rijstkrispies 4x400">
 									</td>
 									<td class="ai-col text-center">
 									</td>
@@ -646,8 +1331,9 @@
 									</td>
 									<td class="input-ai-wrapper">
 										<input type="text" name="pshdesc"
-											class="form-control form-control-sm ai-subscribable" autocomplete="off"
-											autocorrect="off" spellcheck="false" data-plugin-maxlength maxlength="25"
+											class="form-control form-control-sm ai-subscribable"
+											autocomplete="off" autocorrect="off" spellcheck="false"
+											data-plugin-maxlength maxlength="25"
 											value="Rice Krispies Beutelpackung 4x400g">
 									</td>
 									<td class="ai-col text-center">
@@ -663,7 +1349,8 @@
 									<td class="input-ai-wrapper">
 										<input type="text" class="form-control form-control-sm ai-subscribable"
 											autocomplete="off" autocorrect="off" spellcheck="false"
-											data-plugin-maxlength maxlength="30" value="Rice Krispies Beutelp. 4x400g">
+											data-plugin-maxlength maxlength="30"
+											value="Rice Krispies Beutelp. 4x400g">
 									</td>
 									<td class="ai-col text-center">
 									</td>
@@ -678,7 +1365,8 @@
 									<td class="input-ai-wrapper">
 										<input type="text" class="form-control form-control-sm ai-subscribable"
 											autocomplete="off" autocorrect="off" spellcheck="false"
-											data-plugin-maxlength maxlength="30" value="Rice Krispies Beutelp. 4x400g">
+											data-plugin-maxlength maxlength="30"
+											value="Rice Krispies Beutelp. 4x400g">
 									</td>
 									<td class="ai-col text-center">
 									</td>
@@ -693,7 +1381,8 @@
 									<td class="input-ai-wrapper">
 										<input type="text" class="form-control form-control-sm ai-subscribable"
 											autocomplete="off" autocorrect="off" spellcheck="false"
-											data-plugin-maxlength maxlength="30" value="Rice Krispies Beutelp. 4x400g">
+											data-plugin-maxlength maxlength="30"
+											value="Rice Krispies Beutelp. 4x400g">
 									</td>
 									<td class="ai-col text-center">
 									</td>
@@ -708,7 +1397,8 @@
 									<td class="input-ai-wrapper">
 										<input type="text" class="form-control form-control-sm ai-subscribable"
 											autocomplete="off" autocorrect="off" spellcheck="false"
-											data-plugin-maxlength maxlength="18" value="Rice Krispies Beutelpackung">
+											data-plugin-maxlength maxlength="18"
+											value="Rice Krispies Beutelpackung">
 									</td>
 									<td class="ai-col text-center">
 									</td>
@@ -723,7 +1413,8 @@
 									<td class="input-ai-wrapper">
 										<input type="text" class="form-control form-control-sm ai-subscribable"
 											autocomplete="off" autocorrect="off" spellcheck="false"
-											data-plugin-maxlength maxlength="18" value="Rice Krispies Beutelpackung">
+											data-plugin-maxlength maxlength="18"
+											value="Rice Krispies Beutelpackung">
 									</td>
 									<td class="ai-col text-center">
 									</td>
@@ -738,7 +1429,8 @@
 									<td class="input-ai-wrapper">
 										<input type="text" class="form-control form-control-sm ai-subscribable"
 											autocomplete="off" autocorrect="off" spellcheck="false"
-											data-plugin-maxlength maxlength="18" value="Rice Krispies Beutelpackung">
+											data-plugin-maxlength maxlength="18"
+											value="Rice Krispies Beutelpackung">
 									</td>
 									<td class="ai-col text-center">
 									</td>
@@ -753,7 +1445,8 @@
 									<td class="input-ai-wrapper">
 										<input type="text" class="form-control form-control-sm ai-subscribable"
 											autocomplete="off" autocorrect="off" spellcheck="false"
-											data-plugin-maxlength maxlength="18" value="Rice Krispies Beutelpackung">
+											data-plugin-maxlength maxlength="18"
+											value="Rice Krispies Beutelpackung">
 									</td>
 									<td class="ai-col text-center">
 									</td>
@@ -768,7 +1461,8 @@
 									<td class="input-ai-wrapper">
 										<input type="text" class="form-control form-control-sm ai-subscribable"
 											autocomplete="off" autocorrect="off" spellcheck="false"
-											data-plugin-maxlength maxlength="18" value="Rice Krispies Beutelpackung">
+											data-plugin-maxlength maxlength="18"
+											value="Rice Krispies Beutelpackung">
 									</td>
 									<td class="ai-col text-center">
 									</td>
@@ -783,7 +1477,8 @@
 									<td class="input-ai-wrapper">
 										<input type="text" class="form-control form-control-sm ai-subscribable"
 											autocomplete="off" autocorrect="off" spellcheck="false"
-											data-plugin-maxlength maxlength="18" value="Rice Krispies Beutelpackung">
+											data-plugin-maxlength maxlength="18"
+											value="Rice Krispies Beutelpackung">
 									</td>
 									<td class="ai-col text-center">
 									</td>
@@ -797,8 +1492,9 @@
 									</td>
 									<td class="input-ai-wrapper">
 										<input type="text" name="pshdesc"
-											class="form-control form-control-sm ai-subscribable" autocomplete="off"
-											autocorrect="off" spellcheck="false" data-plugin-maxlength maxlength="25"
+											class="form-control form-control-sm ai-subscribable"
+											autocomplete="off" autocorrect="off" spellcheck="false"
+											data-plugin-maxlength maxlength="25"
 											value="Paquet de sachets de Rice Krispies 4x">
 									</td>
 									<td class="ai-col text-center">
@@ -814,7 +1510,8 @@
 									<td class="input-ai-wrapper">
 										<input type="text" class="form-control form-control-sm ai-subscribable"
 											autocomplete="off" autocorrect="off" spellcheck="false"
-											data-plugin-maxlength maxlength="30" value="Rice Krispies en sachet 4x400g">
+											data-plugin-maxlength maxlength="30"
+											value="Rice Krispies en sachet 4x400g">
 									</td>
 									<td class="ai-col text-center">
 									</td>
@@ -829,7 +1526,8 @@
 									<td class="input-ai-wrapper">
 										<input type="text" class="form-control form-control-sm ai-subscribable"
 											autocomplete="off" autocorrect="off" spellcheck="false"
-											data-plugin-maxlength maxlength="30" value="Rice Krispies en sachet 4x400g">
+											data-plugin-maxlength maxlength="30"
+											value="Rice Krispies en sachet 4x400g">
 									</td>
 									<td class="ai-col text-center">
 									</td>
@@ -844,7 +1542,8 @@
 									<td class="input-ai-wrapper">
 										<input type="text" class="form-control form-control-sm ai-subscribable"
 											autocomplete="off" autocorrect="off" spellcheck="false"
-											data-plugin-maxlength maxlength="30" value="Rice Krispies en sachet 4x400g">
+											data-plugin-maxlength maxlength="30"
+											value="Rice Krispies en sachet 4x400g">
 									</td>
 									<td class="ai-col text-center">
 									</td>
@@ -859,7 +1558,8 @@
 									<td class="input-ai-wrapper">
 										<input type="text" class="form-control form-control-sm ai-subscribable"
 											autocomplete="off" autocorrect="off" spellcheck="false"
-											data-plugin-maxlength maxlength="18" value="Rice Krispies en sachet">
+											data-plugin-maxlength maxlength="18"
+											value="Rice Krispies en sachet">
 									</td>
 									<td class="ai-col text-center">
 									</td>
@@ -874,7 +1574,8 @@
 									<td class="input-ai-wrapper">
 										<input type="text" class="form-control form-control-sm ai-subscribable"
 											autocomplete="off" autocorrect="off" spellcheck="false"
-											data-plugin-maxlength maxlength="18" value="Rice Krispies en sachet">
+											data-plugin-maxlength maxlength="18"
+											value="Rice Krispies en sachet">
 									</td>
 									<td class="ai-col text-center">
 									</td>
@@ -889,7 +1590,8 @@
 									<td class="input-ai-wrapper">
 										<input type="text" class="form-control form-control-sm ai-subscribable"
 											autocomplete="off" autocorrect="off" spellcheck="false"
-											data-plugin-maxlength maxlength="18" value="Rice Krispies en sachet">
+											data-plugin-maxlength maxlength="18"
+											value="Rice Krispies en sachet">
 									</td>
 									<td class="ai-col text-center">
 									</td>
@@ -904,7 +1606,8 @@
 									<td class="input-ai-wrapper">
 										<input type="text" class="form-control form-control-sm ai-subscribable"
 											autocomplete="off" autocorrect="off" spellcheck="false"
-											data-plugin-maxlength maxlength="18" value="Rice Krispies en sachet">
+											data-plugin-maxlength maxlength="18"
+											value="Rice Krispies en sachet">
 									</td>
 									<td class="ai-col text-center">
 									</td>
@@ -919,7 +1622,8 @@
 									<td class="input-ai-wrapper">
 										<input type="text" class="form-control form-control-sm ai-subscribable"
 											autocomplete="off" autocorrect="off" spellcheck="false"
-											data-plugin-maxlength maxlength="18" value="Rice Krispies en sachet">
+											data-plugin-maxlength maxlength="18"
+											value="Rice Krispies en sachet">
 									</td>
 									<td class="ai-col text-center">
 									</td>
@@ -934,7 +1638,8 @@
 									<td class="input-ai-wrapper">
 										<input type="text" class="form-control form-control-sm ai-subscribable"
 											autocomplete="off" autocorrect="off" spellcheck="false"
-											data-plugin-maxlength maxlength="18" value="Rice Krispies en sachet">
+											data-plugin-maxlength maxlength="18"
+											value="Rice Krispies en sachet">
 									</td>
 									<td class="ai-col text-center">
 									</td>
@@ -949,7 +1654,7 @@
 </div>
 <!-- End - Subpanel - Descriptions -->
 
-<!-- Start:  Modal AI GEN info -->
+<!-- Modal AI GEN info -->
 <div id="modalInfoGenAI" class="modal-block modal-block-info mfp-hide">
 	<section class="card">
 		<header class="card-header">
@@ -992,4 +1697,4 @@
 		</footer>
 	</section>
 </div>
-<!-- End:  Modal AI GEN info -->
+<!-- End Modal AI GEN info -->

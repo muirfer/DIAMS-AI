@@ -1,17 +1,12 @@
 <style>
-	/* Target: <div class="row p-2 dc-selection-toolbar"> top DC multiselect toolbar */
-	.dc-selection-toolbar {
-		background: mintcream;
-	}
-
-	/* Target: <div class="row dc-main-params-row"> highlighted top row ("Distribution profile", "Replenishment type", "Workbench", "VMI") inside each DC card */
+	/* Target: Highlighted main DC parameters row <div class="row ... dc-main-params-row"> */
 	.dc-main-params-row {
-		background: linen;
+	    background: linen;
 	}
 
-	/* Target: <label class="dc-field-label m-0"> field labels inside each DC card */
+	/* Target: Compact field label <label class="... dc-field-label"> in DC matrix */
 	.dc-field-label {
-		font-size: smaller !important;
+	    font-size: smaller !important;
 	}
 </style>
 
@@ -88,7 +83,8 @@
 														<i class="fas fa-info" data-toggle="popover"></i>
 													</span>
 												</span>
-												<select class="form-control form-control-sm col-lg-12 text-center">
+												<select
+													class="form-control form-control-sm col-lg-12 text-center">
 													<option selected>0 - No limitations</option>
 													<option>1 - Only width/height</option>
 													<option>2 - Only depth/height</option>

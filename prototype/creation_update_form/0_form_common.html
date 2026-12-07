@@ -2,9 +2,57 @@
 
 <head>
 	<style>
-		/* Target: <label class="... control-label-sm"> form field labels across all sections */
+		/* Target: Generic custom scrollbar container <div class="beautify-scroll"> */
+		.beautify-scroll {
+		    overflow-y: auto !important;
+		    overflow-x: hidden !important;
+		    scrollbar-width: thin;
+		    scrollbar-color: #adb5bd #f1f1f1;
+		}
+
+		/* Target: WebKit scrollbar dimensions for .beautify-scroll */
+		.beautify-scroll::-webkit-scrollbar {
+		    width: 6px;
+		    height: 6px;
+		}
+
+		/* Target: WebKit scrollbar track for .beautify-scroll */
+		.beautify-scroll::-webkit-scrollbar-track {
+		    background: #f1f1f1;
+		    border-radius: 4px;
+		}
+
+		/* Target: WebKit scrollbar thumb for .beautify-scroll */
+		.beautify-scroll::-webkit-scrollbar-thumb {
+		    background-color: #adb5bd;
+		    border-radius: 4px;
+		}
+
+		/* Target: WebKit scrollbar thumb hover state for .beautify-scroll */
+		.beautify-scroll::-webkit-scrollbar-thumb:hover {
+		    background-color: #6c757d;
+		}
+
+		/* Target: Initially hidden toggleable elements <... class="toggleable"> */
+		.toggleable {
+		    display: none;
+		}
+
+		/* Target: White navigation link <a class="nLink"> and hover state */
+		.nLink,
+		.nLink:hover {
+		    color: white;
+		}
+
+		/* Target: Standard Bootstrap <div class="form-group"> vertical margin reset */
+		.form-group {
+		    margin-top: 0 !important;
+		    margin-bottom: 0 !important;
+		}
+
+		/* Target: Compact form field label <label class="... control-label-sm"> across all panels */
 		.control-label-sm {
-			font-size: smaller;
+		    font-size: smaller;
 		}
 
 		/* Target: Select2 single/multi-select selection box, selected choice tags, inline search input, and dropdown options to match .form-control-sm font size */
@@ -12,188 +60,227 @@
 		.select2-container--bootstrap .select2-selection--multiple .select2-selection__choice,
 		.select2-container--bootstrap .select2-selection--multiple .select2-search--inline .select2-search__field,
 		.select2-container--bootstrap .select2-results__option {
-			font-size: x-small;
+		    font-size: x-small;
 		}
 
 		/* Target: Select2 single-select container height and padding to match compact .form-control-sm inputs (26px) */
 		.select2-container--bootstrap .select2-selection--single {
-			height: 26px;
-			line-height: 1.3;
-			padding: 4px 24px 4px 10px;
+		    height: 26px;
+		    line-height: 1.3;
+		    padding: 4px 24px 4px 10px;
 		}
 
 		/* Target: Select2 multi-select container height to match compact .form-control-sm inputs (26px) */
 		.select2-container--bootstrap .select2-selection--multiple {
-			min-height: 26px;
-			height: auto;
+		    min-height: 26px;
+		    height: auto;
 		}
 
 		/* Target: Select2 multi-select rendered list line-height reset */
 		.select2-container--bootstrap .select2-selection--multiple .select2-selection__rendered {
-			line-height: 1.3;
+		    line-height: 1.3;
 		}
 
 		/* Target: Select2 multi-select selected choice tags vertical margins to center inside 26px container */
 		.select2-container--bootstrap .select2-selection--multiple .select2-selection__choice {
-			margin: 3px 0 2px 5px;
+		    margin: 3px 0 2px 5px;
 		}
 
 		/* Target: Select2 multi-select inline search input height and width so it does not stretch or wrap the container */
 		.select2-container--bootstrap .select2-selection--multiple .select2-search--inline .select2-search__field {
-			height: 22px;
-			line-height: 1.3;
-			padding: 0 6px;
-			min-width: 2em;
+		    height: 22px;
+		    line-height: 1.3;
+		    padding: 0 6px;
+		    min-width: 2em;
 		}
 
-		/* Target: <span class="input-group-text input-group-addon-sm"> prepend/append icons and text in input groups (e.g., date range calendar icon and "to" separator) */
+		/* Target: Small prepend/append addon <span class="input-group-text input-group-addon-sm"> */
 		.input-group-addon-sm {
-			font-size: xx-small;
+		    font-size: xx-small;
 		}
 
-		/* Target: <label> elements inside <div class="checkbox-custom"> */
+		/* Target: Custom checkbox <label> inside <div class="checkbox-custom"> */
 		.checkbox-custom label {
-			font-size: smaller;
+		    font-size: smaller;
 		}
 
-		/* Target: <p class="... char-limit-indicator"> maximum character counter text below <input> and <textarea> fields */
+		/* Target: Max character length helper <span class="char-limit-indicator"> below inputs */
 		.char-limit-indicator {
-			font-size: smaller;
+		    font-size: smaller;
 		}
 
-		/* Target: <img class="uploaded-image-preview"> image preview element displayed below file upload controls */
+		/* Target: Uploaded section image preview <img class="uploaded-image-preview"> */
 		.uploaded-image-preview {
-			width: inherit;
-			height: 25em;
+		    width: inherit;
+		    height: 25em;
 		}
 
-		/* Target: <label class="... field-helper-desc"> read-only long description text below an <input> or <select> field */
+		/* Target: Green descriptive helper text <p class="field-helper-desc"> or <label class="field-helper-desc"> */
 		.field-helper-desc {
-			color: green;
-			font-size: smaller;
+		    color: green;
+		    font-size: smaller;
 		}
 
-		/* Target: <span class="badge ... section-col-badge"> column header badges in matrix layouts and item header badges in carousels */
+		/* Target: Column header badge <span class="badge ... section-col-badge"> in multi-column matrix layouts */
 		.section-col-badge {
-			font-size: larger;
-			width: 95%;
+		    font-size: larger;
+		    width: 95%;
 		}
 
-		/* Target: <div class="owl-nav"> navigation arrow container in <div class="owl-carousel"> */
+		/* Target: Small dotted horizontal divider <hr class="dotted dotted-sm"> */
+		.dotted-sm {
+		    margin-bottom: 10px !important;
+		    margin-top: 10px !important;
+		    margin-left: 5% !important;
+		}
+
+		/* Target: Extra-small dotted horizontal divider <hr class="dotted dotted-xs"> */
+		.dotted-xs {
+		    margin-bottom: 0px !important;
+		    margin-top: 5px !important;
+		    margin-left: 5% !important;
+		}
+
+		/* Target: Borderless data table cells <table class="... dTable"> tbody tr td */
+		.dTable tbody tr td {
+		    border: none !important;
+		    vertical-align: middle;
+		    padding: 0.5rem;
+		}
+
+		/* Target: Bootstrap tooltip elements <div class="tooltip"> to prevent mouse hover interception and flickering */
+		.tooltip {
+		    pointer-events: none !important;
+		}
+
+		/* Target: Side drawer trigger link <a class="openCustomPanel"> attached to input groups */
+		.openCustomPanel {
+		    width: 1.5rem;
+		    text-align: center;
+		    opacity: 0.7;
+		}
+
+		/* Target: Icon <i> inside <a class="openCustomPanel"> */
+		.openCustomPanel i {
+		    margin-top: 6px;
+		}
+
+		/* Target: GDSN external link indicator icon <a class="... i-link-f"> */
+		.i-link-f {
+		    display: none;
+		    color: darkorange;
+		    font-size: xx-small;
+		    opacity: 0.6;
+		}
+
+		/* Target: Copied value indicator icon <a class="... i-link-c"> */
+		.i-link-c {
+		    display: none;
+		    color: cadetblue;
+		    font-size: xx-small;
+		    opacity: 0.6;
+		}
+
+		/* Target: Custom checkbox alignment inside .input-group when .i-link icon is hidden */
+		.input-group:has(.i-link) .checkbox-custom {
+		    margin-left: 0 !important;
+		    margin-top: 8px !important;
+		}
+
+		/* Target: Custom checkbox alignment inside .input-group when .i-link icon is visible */
+		.input-group:has(.i-link[style*="display: inline-block"]) .checkbox-custom,
+		.input-group:has(.i-link[style*="display: block"]) .checkbox-custom,
+		.input-group:has(.i-link[style*="display: inline"]) .checkbox-custom {
+		    margin-left: 8px !important;
+		    margin-top: 0 !important;
+		}
+
+		/* Target: Unit of measure prepend button <button class="btn btn-default uom-prepend-btn"> (used in Basic Data & Assortments) */
+		.uom-prepend-btn {
+		    font-size: smaller !important;
+		    background: snow;
+		    width: 40px;
+		}
+
+		/* Target: Owl Carousel navigation container <div class="owl-nav"> */
 		.owl-carousel .owl-nav {
-			top: -2.1rem !important;
-			font-size: xxx-large !important;
-			color: brown;
-			width: 5rem;
-			right: 0;
+		    top: -2.1rem !important;
+		    font-size: xxx-large !important;
+		    color: brown;
+		    width: 5rem;
+		    right: 0;
 		}
 
-		/* Target: <button class="owl-prev"> and <button class="owl-next"> carousel navigation buttons (base transition) */
+		/* Target: Smooth scale transition on Owl Carousel prev/next arrow buttons */
 		.owl-carousel .owl-nav button.owl-prev,
 		.owl-carousel .owl-nav button.owl-next {
-			transition: transform 0.15s ease-in-out !important;
+		    transition: transform 0.15s ease-in-out !important;
 		}
 
-		/* Target: active (non-disabled) <button class="owl-prev"> and <button class="owl-next"> on hover/focus */
+		/* Target: Hover/focus state for active Owl Carousel prev/next arrow buttons */
 		.owl-carousel .owl-nav button.owl-prev:not(.disabled):hover,
 		.owl-carousel .owl-nav button.owl-next:not(.disabled):hover,
 		.owl-carousel .owl-nav button.owl-prev:not(.disabled):focus,
 		.owl-carousel .owl-nav button.owl-next:not(.disabled):focus {
-			background: transparent !important;
-			color: brown !important;
-			transform: scale(1.5);
-			outline: none;
+		    background: transparent !important;
+		    color: brown !important;
+		    transform: scale(1.5);
+		    outline: none;
 		}
 
-		/* Target: disabled <button class="owl-prev disabled"> and <button class="owl-next disabled"> */
+		/* Target: Disabled state for Owl Carousel prev/next arrow buttons */
 		.owl-carousel .owl-nav button.owl-prev.disabled,
 		.owl-carousel .owl-nav button.owl-next.disabled {
-			background: transparent !important;
-			color: brown !important;
-			opacity: 0.5 !important;
-			transform: none !important;
-			pointer-events: none !important;
-			cursor: default !important;
+		    background: transparent !important;
+		    color: brown !important;
+		    opacity: 0.5 !important;
+		    transform: none !important;
+		    pointer-events: none !important;
+		    cursor: default !important;
 		}
 
-		/* Target: <div class="... beautify-scroll"> scrollable containers in left accordion panels (logs, timeline, errors) */
-		.beautify-scroll {
-			overflow-y: auto !important;
-			overflow-x: hidden !important;
-			scrollbar-width: thin;
-			scrollbar-color: #adb5bd #f1f1f1;
-		}
-
-		/* Target: WebKit scrollbar dimensions for .beautify-scroll containers */
-		.beautify-scroll::-webkit-scrollbar {
-			width: 6px;
-			height: 6px;
-		}
-
-		/* Target: WebKit scrollbar track for .beautify-scroll containers */
-		.beautify-scroll::-webkit-scrollbar-track {
-			background: #f1f1f1;
-			border-radius: 4px;
-		}
-
-		/* Target: WebKit scrollbar thumb for .beautify-scroll containers */
-		.beautify-scroll::-webkit-scrollbar-thumb {
-			background-color: #adb5bd;
-			border-radius: 4px;
-		}
-
-		/* Target: WebKit scrollbar thumb on hover for .beautify-scroll containers */
-		.beautify-scroll::-webkit-scrollbar-thumb:hover {
-			background-color: #6c757d;
-		}
-
-		/* Target: <button class="... btn-go"> floating "Go" action button for update/correction requests */
-		.btn-go {
-			position: absolute;
-			opacity: 0.6;
-			display: 'none';
-			z-index: 999999;
-		}
-
-		/* Target: <button class="... btn-go go-std-field"> "Go" button positioned over standard inputs, selects, and tables */
-		.go-std-field {
-			top: -4px;
-			right: 0;
-			height: 100%;
-			width: 30%;
-		}
-
-		/* Target: <button class="... btn-go go-chk-field"> "Go" button positioned over <div class="checkbox-custom"> elements */
-		.go-chk-field {
-			top: -8px;
-			left: -8px;
-			height: inherit;
-			width: inherit;
-		}
-
-		/* Target: form controls (<input>, <select>, <textarea>) marked as changed or with an active update request */
+		/* Target: Form controls with pending update request <... class="... changed"> */
 		.changed {
-			border: 3px solid darkorange;
+		    border: 3px solid darkorange;
 		}
 
-		/* Target: form controls (<input>, <select>, <textarea>) approved at Level 1 */
+		/* Target: Form controls approved at Level 1 <... class="... approvedL1"> */
 		.approvedL1 {
-			border: 3px solid darkgreen;
+		    border: 3px solid darkgreen;
 		}
 
-		/* Target: form controls (<input>, <select>, <textarea>) approved at Level 2 */
+		/* Target: Form controls approved at Level 2 <... class="... approvedL2"> */
 		.approvedL2 {
-			border: 3px solid darkblue;
+		    border: 3px solid darkblue;
 		}
 
-		/* Target: form controls (<input>, <select>, <textarea>) with a rejected update request */
+		/* Target: Form controls with rejected update request <... class="... rejected"> */
 		.rejected {
-			border: 3px solid darkred;
+		    border: 3px solid darkred !important;
+		}
+
+		/* Target: Form controls with newly requested change <... class="... c_requested"> */
+		.c_requested {
+		    border: 3px solid darkcyan;
+		}
+
+		/* Target: Read-only clickable form controls in update mode <... class="... clickable-disabled"> */
+		.clickable-disabled {
+		    background: lightgray;
+		}
+
+		/* Target: Quick-action <button class="btn ... btn-go"> attached to requestable fields */
+		.btn-go {
+		    display: none;
+		    font-size: 0.75rem !important;
+		    font-weight: 600;
+		    padding: 0 6px;
+		    margin-left: 0;
 		}
 	</style>
 	<script>
-		// Add a 'focus' event listener to each input text and text are 
-		// toselect all text when focused 
+		// Add a 'focus' event listener to each text input and textarea
+		// to select all text when focused
 		$('input[type="text"],textarea').each(function () {
 			$(this).on('focus', function () {
 				this.select();
@@ -287,7 +374,7 @@
 </p>
 
 
-<!-- Template: Date  field  -->
+<!-- Template: Date field  -->
 <div class="input-group input-group-sm">
 	<span class="input-group-prepend">
 		<span class="input-group-text">
@@ -350,10 +437,9 @@
 		<span class="btn btn-default btn-file">
 			<span class="fileupload-exists">Change</span>
 			<span class="fileupload-new">Select file</span>
-			<input type="file" onchange="uploadAndShowImage()" />
+			<input type="file" />
 		</span>
-		<a href="#" onclick="removeAndHideImage()" class="btn btn-default fileupload-exists"
-			data-dismiss="fileupload">Remove</a>
+		<a href="#" class="btn btn-default fileupload-exists" data-dismiss="fileupload">Remove</a>
 	</div>
 </div>
 <img id="img" class="uploaded-image-preview mt-3" src="img/some_image_here.png" />
@@ -370,7 +456,7 @@
 </div>
 
 
-<!-- Template: field with apend element -->
+<!-- Template: field with append element -->
 <div class="input-group input-group-sm">
 	<input type="text" class="form-control form-control-sm" autocomplete="off" autocorrect="off" spellcheck="false">
 	<span class="input-group-append">
@@ -422,7 +508,7 @@
 		<!-- Input element goes here for field 1 and badge 2  -->
 	</div>
 	<div class="col-sm-3">
-		<!-- Input element goes here for field 1 and badge 1  -->
+		<!-- Input element goes here for field 1 and badge 3  -->
 	</div>
 </div>
 <div class="row">
@@ -434,7 +520,7 @@
 		<!-- Input element goes here for field 2 and badge 2  -->
 	</div>
 	<div class="col-sm-3">
-		<!-- Input element goes here for field 2 and badge 1  -->
+		<!-- Input element goes here for field 2 and badge 3  -->
 	</div>
 </div>
 
@@ -444,7 +530,7 @@
 	data-plugin-options='{ "dots": false, "nav": true, "items": 3 }'>
 	<div class="item">
 		<div class="row">
-			<!-- Badge to identify carouel item -->
+			<!-- Badge to identify carousel item -->
 			<div class="col-lg-12 text-center pt-2">
 				<span class="badge badge-success section-col-badge">ID 1</span>
 			</div>
@@ -453,7 +539,7 @@
 	</div>
 	<div class="item">
 		<div class="row">
-			<!-- Badge to identify carouel item -->
+			<!-- Badge to identify carousel item -->
 			<div class="col-lg-12 text-center pt-2">
 				<span class="badge badge-success section-col-badge">ID 2</span>
 			</div>
@@ -463,8 +549,6 @@
 </div>
 
 <!-- Template: "Go" button to focus on correction / update request -->
-<button type="button" class="mr-1 btn btn-info btn-go go-std-field">Go</button><!-- For standard plain fields -->
-<button type="button" class="mr-1 btn btn-info btn-go go-chk-field">Go</button><!-- For checkboxes -->
-
+<button type="button" class="mr-1 btn btn-info btn-go">Go</button>
 
 </html>

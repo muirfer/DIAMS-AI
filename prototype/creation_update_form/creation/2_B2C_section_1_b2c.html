@@ -1,13 +1,13 @@
 <style>
-	/* Target: <select class="... b2c-content-unit-select"> appended unit dropdown ("L", "CL", "ML", "G", "KG") in "Net content per consumption unit" input groups */
+	/* Target: Unit dropdown <select class="... b2c-content-unit-select"> in B2C general measurements */
 	.b2c-content-unit-select {
-		width: 75px;
-		background-color: floralwhite !important;
+	    width: 75px;
+	    background-color: floralwhite !important;
 	}
 
-	/* Target: <div class="checkbox-custom b2c-ipba-checkbox ..."> centered checkbox wrappers in the "IPBA" matrix row */
+	/* Target: Centered checkbox <div class="checkbox-custom ... b2c-ipba-checkbox"> in B2C Packaging table */
 	.b2c-ipba-checkbox {
-		margin-left: 45%;
+	    margin-left: 45%;
 	}
 </style>
 
@@ -50,16 +50,31 @@
 					<label class="col-sm-3 control-label control-label-sm text-sm-right pt-1">Consumption
 						unit per product: </label>
 					<div class="col-sm-3">
-						<input type="text" name="cupa1" class="form-control form-control-sm text-center"
-							autocomplete="off" autocorrect="off" spellcheck="false" value="132" />
+						<div class="input-group input-group-sm">
+							<span class="input-group-prepend">
+								<button class="btn btn-default i-link i-link-f" type="button" tabindex="-1"><i
+										class="fas fa-link" data-toggle="tooltip" data-placement="left"
+										title="Source: GDSN"></i></button>
+							</span>
+							<input type="text" name="cupa1" class="form-control form-control-sm text-center"
+								autocomplete="off" autocorrect="off" spellcheck="false" value="132">
+						</div>
 					</div>
 					<div class="col-sm-3">
 						<input type="text" name="cupa2" class="form-control form-control-sm text-center"
-							autocomplete="off" autocorrect="off" spellcheck="false" value="725" />
+							autocomplete="off" autocorrect="off" spellcheck="false" value="725">
 					</div>
 					<div class="col-sm-3">
-						<input type="text" name="cupa3" class="form-control form-control-sm text-center"
-							autocomplete="off" autocorrect="off" spellcheck="false" value="75" />
+						<div class="input-group input-group-sm">
+							<span class="input-group-prepend">
+								<button class="btn btn-default i-link i-link-f" type="button" tabindex="-1"><i
+										class="fas fa-link" data-toggle="tooltip" data-placement="left"
+										title="Source: GDSN"></i></button>
+							</span>
+							<input type="text" name="cupa3" class="form-control form-control-sm text-center"
+								autocomplete="off" autocorrect="off" spellcheck="false" value="75">
+						</div>
+
 					</div>
 				</div>
 				<div class="row">
@@ -67,6 +82,11 @@
 						per consumption unit: </label>
 					<div class="col-sm-3">
 						<div class="input-group input-group-sm">
+							<span class="input-group-prepend">
+								<button class="btn btn-default i-link i-link-f" type="button" tabindex="-1"><i
+										class="fas fa-link" data-toggle="tooltip" data-placement="left"
+										title="Source: GDSN"></i></button>
+							</span>
 							<input type="text" name="ncobuom" class="form-control form-control-sm text-right"
 								autocomplete="off" autocorrect="off" spellcheck="false" value="1563,25">
 							<span class="input-group-append">
@@ -83,6 +103,11 @@
 					</div>
 					<div class="col-sm-3">
 						<div class="input-group input-group-sm">
+							<span class="input-group-prepend">
+								<button class="btn btn-default i-link i-link-f" type="button" tabindex="-1"><i
+										class="fas fa-link" data-toggle="tooltip" data-placement="left"
+										title="Source: GDSN"></i></button>
+							</span>
 							<input type="text" name="ncobuom" class="form-control form-control-sm text-right"
 								autocomplete="off" autocorrect="off" spellcheck="false" value="285,50">
 							<span class="input-group-append">

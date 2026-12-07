@@ -1,50 +1,39 @@
 <style>
 	/* Target: Subtitle <p class="card-subtitle purch-po-uom-subtitle"> displaying PO UoM in Purchasing header */
 	.purch-po-uom-subtitle {
-		color: darkgreen;
-	}
-
-	/* Target: Supplier ID badge button <button class="... purch-supplier-id-btn"> or prepend button */
-	.purch-supplier-id-btn {
-		font-size: smaller !important;
-		background: snow;
+	    color: darkgreen;
 	}
 
 	/* Target: Active supplier name label <label class="... purch-supplier-name-active"> */
 	.purch-supplier-name-active {
-		color: darkgreen;
+	    color: darkgreen;
 	}
 
 	/* Target: Inactive supplier name label <label class="... purch-supplier-name-inactive"> */
 	.purch-supplier-name-inactive {
-		color: darkred;
+	    color: darkred;
 	}
 
 	/* Target: Regular/Active supplier checkboxes bar <div class="... purch-supplier-flags-bar"> */
 	.purch-supplier-flags-bar {
-		background: ghostwhite;
+	    background: ghostwhite;
 	}
 
 	/* Target: Highlighted price fields group container <div class="... purch-price-highlight-box"> */
 	.purch-price-highlight-box {
-		background: aliceblue;
+	    background: aliceblue;
 	}
 
 	/* Target: Currency / UoM append container <span class="input-group-append purch-price-per-unit-label-addon"> */
 	.purch-price-per-unit-label-addon,
 	.purch-price-unit-addon {
-		width: 75px;
+	    width: 75px;
 	}
 
 	/* Target: Dropdown <select> inside .purch-price-per-unit-label-addon */
 	.purch-price-per-unit-label-addon select,
 	.purch-price-unit-addon select {
-		background-color: floralwhite !important;
-	}
-
-	/* Target: Price unit indicator <span class="purch-price-per-unit-label"> inside field labels */
-	.purch-price-per-unit-label {
-		color: darkred;
+	    background-color: floralwhite !important;
 	}
 </style>
 
@@ -104,7 +93,8 @@
 								GLN: </label>
 							<div class="col-sm-7">
 								<input type="text" name="sup_gln" class="form-control form-control-sm"
-									autocomplete="off" autocorrect="off" spellcheck="false" value="5411681000008">
+									autocomplete="off" autocorrect="off" spellcheck="false"
+									value="5411681000008">
 							</div>
 						</div>
 						<div class="row">
@@ -139,11 +129,13 @@
 								number used by supplier: </label>
 							<div class="col-sm-7">
 								<input id="f10" type="text" name="pp_ubv" class="form-control form-control-sm"
-									autocomplete="off" autocorrect="off" spellcheck="false" value="9876543210001263">
+									autocomplete="off" autocorrect="off" spellcheck="false"
+									value="9876543210001263">
 							</div>
 						</div>
 						<div class="row">
-							<label class="col-sm-5 control-label control-label-sm text-sm-right pt-1">Communication
+							<label
+								class="col-sm-5 control-label control-label-sm text-sm-right pt-1">Communication
 								unit: </label>
 							<div class="col-sm-7">
 								<select class="form-control form-control-sm mb-0">
@@ -177,7 +169,8 @@
 							</div>
 						</div>
 						<div class="row">
-							<label class="col-sm-5 control-label control-label-sm text-sm-right pt-1">Traceability
+							<label
+								class="col-sm-5 control-label control-label-sm text-sm-right pt-1">Traceability
 								method: </label>
 							<div class="col-sm-7">
 								<select class="form-control form-control-sm mb-0">
@@ -239,7 +232,8 @@
 							</div>
 						</div>
 						<div class="row">
-							<label class="col-sm-5 control-label control-label-sm text-sm-right pt-1">Certificate
+							<label
+								class="col-sm-5 control-label control-label-sm text-sm-right pt-1">Certificate
 								category: </label>
 							<div class="col-sm-1 text-center">
 								<div class="checkbox-custom mt-1">
@@ -250,7 +244,8 @@
 							<div class="col-sm-5 offset-lg-1">
 								<div class="input-group">
 									<span class="input-group-prepend">
-										<span class="input-group-text input-group-addon-sm border-right-0 rounded-0">
+										<span
+											class="input-group-text input-group-addon-sm border-right-0 rounded-0">
 											Valid to
 										</span>
 									</span>
@@ -265,8 +260,9 @@
 								price</label>
 							<div class="col-sm-7">
 								<div class="input-group input-group-sm">
-									<input type="text" name="purch_pr" class="form-control form-control-sm text-right"
-										autocomplete="off" autocorrect="off" spellcheck="false" value="156312,25">
+									<input type="text" name="purch_pr"
+										class="form-control form-control-sm text-right" autocomplete="off"
+										autocorrect="off" spellcheck="false" value="156312,25">
 									<span class="input-group-append purch-price-unit-addon">
 										<select class="form-control form-control-sm mb-0 text-center">
 											<option value="EUR" selected>EUR</option>
@@ -281,8 +277,9 @@
 								price unit</label>
 							<div class="col-sm-7">
 								<div class="input-group input-group-sm">
-									<input type="text" name="base_pu" class="form-control form-control-sm text-right"
-										autocomplete="off" autocorrect="off" spellcheck="false" value="1">
+									<input type="text" name="base_pu"
+										class="form-control form-control-sm text-right" autocomplete="off"
+										autocorrect="off" spellcheck="false" value="1">
 									<span class="input-group-append purch-price-unit-addon">
 										<select class="form-control form-control-sm mb-0 text-center">
 											<option value="KG" selected>KG</option>
@@ -318,7 +315,8 @@
 									<div class="col-sm-12 text-center">
 										<div class="row">
 											<div class="col-lg-12 text-center">
-												<span class="badge badge-info section-col-badge mb-0">0050013489</span>
+												<span
+													class="badge badge-info section-col-badge mb-0">0050013489</span>
 											</div>
 											<div class="col-lg-12 text-center">
 												<label class="purch-supplier-name-active">Coca-Cola
@@ -330,7 +328,8 @@
 								<div class="row mb-1">
 									<div class="col-sm-12 text-center">
 										<div class="row p-1 ml-2 mr-2 purch-supplier-flags-bar">
-											<div class="col-sm-3 offset-sm-2 checkbox-custom checkbox-default mb-0">
+											<div
+												class="col-sm-3 offset-sm-2 checkbox-custom checkbox-default mb-0">
 												<input type="checkbox" id="checkboxReg1">
 												<label for="checkboxReg1">Regular</label>
 											</div>
@@ -383,9 +382,9 @@
 								</div>
 								<div class="row">
 									<div class="col-sm-12 pt-1 pb-1">
-										<input id="f10" type="text" name="pp_ubv" class="form-control form-control-sm"
-											autocomplete="off" autocorrect="off" spellcheck="false"
-											value="1234543210009874">
+										<input id="f10" type="text" name="pp_ubv"
+											class="form-control form-control-sm" autocomplete="off"
+											autocorrect="off" spellcheck="false" value="1234543210009874">
 									</div>
 								</div>
 								<div class="row">
@@ -403,7 +402,8 @@
 										<div class="input-daterange input-group" data-plugin-datepicker=""
 											data-plugin-options='{ "format": "dd/mm/yyyy" }'>
 											<span class="input-group-prepend">
-												<span class="input-group-text input-group-addon-sm" tabindex="-1">
+												<span class="input-group-text input-group-addon-sm"
+													tabindex="-1">
 													<i class="fas fa-calendar-alt"></i>
 												</span>
 											</span>
@@ -490,8 +490,9 @@
 												</span>
 											</span>
 											<input type="text" data-plugin-datepicker
-												class="form-control form-control-sm text-center" autocomplete="off"
-												autocorrect="off" spellcheck="false" value="09/12/2029">
+												class="form-control form-control-sm text-center"
+												autocomplete="off" autocorrect="off" spellcheck="false"
+												value="09/12/2029">
 										</div>
 									</div>
 								</div>
@@ -499,8 +500,9 @@
 									<div class="col-sm-11 pt-1 pb-1 ml-2 pr-2">
 										<div class="input-group input-group-sm">
 											<input type="text" name="purch_pr"
-												class="form-control form-control-sm text-right" autocomplete="off"
-												autocorrect="off" spellcheck="false" value="4582,15">
+												class="form-control form-control-sm text-right"
+												autocomplete="off" autocorrect="off" spellcheck="false"
+												value="4582,15">
 											<span class="input-group-append purch-price-unit-addon">
 												<select class="form-control form-control-sm mb-0 text-center">
 													<option value="EUR" selected>EUR</option>
@@ -514,8 +516,9 @@
 									<div class="col-sm-11 pt-1 pb-1 ml-2 pr-2">
 										<div class="input-group input-group-sm">
 											<input type="text" name="base_pu"
-												class="form-control form-control-sm text-right" autocomplete="off"
-												autocorrect="off" spellcheck="false" value="1">
+												class="form-control form-control-sm text-right"
+												autocomplete="off" autocorrect="off" spellcheck="false"
+												value="1">
 											<span class="input-group-append purch-price-unit-addon">
 												<select class="form-control form-control-sm mb-0 text-center">
 													<option value="KG" selected>KG</option>
@@ -535,8 +538,9 @@
 											</span>
 											<input type="text" data-plugin-datepicker
 												data-plugin-options='{ "format": "dd/mm/yyyy" }'
-												class="form-control form-control-sm dateInput" autocomplete="off"
-												autocorrect="off" spellcheck="false" value="12/10/2027">
+												class="form-control form-control-sm dateInput"
+												autocomplete="off" autocorrect="off" spellcheck="false"
+												value="12/10/2027">
 										</div>
 									</div>
 								</div>
@@ -559,7 +563,8 @@
 								<div class="row mb-1">
 									<div class="col-sm-12 text-center">
 										<div class="row p-1 ml-2 mr-2 purch-supplier-flags-bar">
-											<div class="col-sm-3 offset-sm-2 checkbox-custom checkbox-default mb-0">
+											<div
+												class="col-sm-3 offset-sm-2 checkbox-custom checkbox-default mb-0">
 												<input type="checkbox" id="checkboxReg1">
 												<label for="checkboxReg1">Regular</label>
 											</div>
@@ -612,9 +617,9 @@
 								</div>
 								<div class="row">
 									<div class="col-sm-12 pt-1 pb-1">
-										<input id="f10" type="text" name="pp_ubv" class="form-control form-control-sm"
-											autocomplete="off" autocorrect="off" spellcheck="false"
-											value="1234543210021778">
+										<input id="f10" type="text" name="pp_ubv"
+											class="form-control form-control-sm" autocomplete="off"
+											autocorrect="off" spellcheck="false" value="1234543210021778">
 									</div>
 								</div>
 								<div class="row">
@@ -632,7 +637,8 @@
 										<div class="input-daterange input-group" data-plugin-datepicker=""
 											data-plugin-options='{ "format": "dd/mm/yyyy" }'>
 											<span class="input-group-prepend">
-												<span class="input-group-text input-group-addon-sm" tabindex="-1">
+												<span class="input-group-text input-group-addon-sm"
+													tabindex="-1">
 													<i class="fas fa-calendar-alt"></i>
 												</span>
 											</span>
@@ -719,8 +725,9 @@
 												</span>
 											</span>
 											<input type="text" data-plugin-datepicker
-												class="form-control form-control-sm text-center" autocomplete="off"
-												autocorrect="off" spellcheck="false" value="14/10/2029">
+												class="form-control form-control-sm text-center"
+												autocomplete="off" autocorrect="off" spellcheck="false"
+												value="14/10/2029">
 										</div>
 									</div>
 								</div>
@@ -728,8 +735,9 @@
 									<div class="col-sm-11 pt-1 pb-1 ml-2 pr-2">
 										<div class="input-group input-group-sm">
 											<input type="text" name="purch_pr"
-												class="form-control form-control-sm text-right" autocomplete="off"
-												autocorrect="off" spellcheck="false" value="1554,20">
+												class="form-control form-control-sm text-right"
+												autocomplete="off" autocorrect="off" spellcheck="false"
+												value="1554,20">
 											<span class="input-group-append purch-price-unit-addon">
 												<select class="form-control form-control-sm mb-0 text-center">
 													<option value="EUR">EUR</option>
@@ -743,8 +751,9 @@
 									<div class="col-sm-11 pt-1 pb-1 ml-2 pr-2">
 										<div class="input-group input-group-sm">
 											<input type="text" name="base_pu"
-												class="form-control form-control-sm text-right" autocomplete="off"
-												autocorrect="off" spellcheck="false" value="1">
+												class="form-control form-control-sm text-right"
+												autocomplete="off" autocorrect="off" spellcheck="false"
+												value="1">
 											<span class="input-group-append purch-price-unit-addon">
 												<select class="form-control form-control-sm mb-0 text-center">
 													<option value="KG">KG</option>
@@ -764,8 +773,9 @@
 											</span>
 											<input type="text" data-plugin-datepicker
 												data-plugin-options='{ "format": "dd/mm/yyyy" }'
-												class="form-control form-control-sm dateInput" autocomplete="off"
-												autocorrect="off" spellcheck="false" value="21/04/2026">
+												class="form-control form-control-sm dateInput"
+												autocomplete="off" autocorrect="off" spellcheck="false"
+												value="21/04/2026">
 										</div>
 									</div>
 								</div>

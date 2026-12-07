@@ -1,61 +1,64 @@
 <style>
-	/* Target: all <td> cells inside <tbody class="assortment-table-body"> */
+	/* Target: Table cells <td> inside <tbody class="assortment-table-body"> */
 	.assortment-table-body tr td {
-		vertical-align: middle !important;
-		padding: 5px;
+	    vertical-align: middle !important;
+	    padding: 5px;
 	}
 
-	/* Target: Column 1 <td class="assortment-cluster-cell ..."> cluster code cell */
+	/* Target: Cluster column cell <td class="assortment-cluster-cell ..."> in BE/LU assortment tables */
 	.assortment-cluster-cell {
-		width: 1px;
-		font-weight: bold;
-		font-size: smaller;
+	    text-align: center;
+	    width: 1px;
+	    vertical-align: middle;
+	    font-weight: bold;
 	}
 
-	/* Target: Column 1 <td class="... assortment-cluster-c1"> for Cluster C1 rows */
-	.assortment-cluster-c1 {
-		background-color: lightyellow;
+	/* Target: Cluster C1 background <td class="... assortment-cluster-cell-c1"> */
+	.assortment-cluster-cell-c1 {
+	    background-color: lightyellow;
 	}
 
-	/* Target: Column 1 <td class="... assortment-cluster-c2"> for Cluster C2 rows */
-	.assortment-cluster-c2 {
-		background-color: linen;
+	/* Target: Cluster C2 background <td class="... assortment-cluster-cell-c2"> */
+	.assortment-cluster-cell-c2 {
+	    background-color: linen;
 	}
 
-	/* Target: Column 1 <td class="... assortment-cluster-c3"> for Cluster C3 rows */
-	.assortment-cluster-c3 {
-		background-color: aliceblue;
+	/* Target: Cluster C3 background <td class="... assortment-cluster-cell-c3"> */
+	.assortment-cluster-cell-c3 {
+	    background-color: aliceblue;
 	}
 
-	/* Target: Column 1 <td class="... assortment-cluster-c4"> for Cluster C4 rows */
-	.assortment-cluster-c4 {
-		background-color: ghostwhite;
+	/* Target: Cluster C4 background <td class="... assortment-cluster-cell-c4"> */
+	.assortment-cluster-cell-c4 {
+	    background-color: ghostwhite;
 	}
 
-	/* Target: Column 2 <td class="assortment-linear-cell ..."> linear code cell */
+	/* Target: Linear meters column cell <td class="assortment-lm-cell"> in assortment tables */
+	.assortment-lm-cell,
 	.assortment-linear-cell {
-		width: 1px;
-		color: darkgreen;
-		font-size: smaller;
-		font-weight: bold;
+	    width: 1px;
+	    color: darkgreen;
+	    font-size: smaller;
+	    font-weight: bold;
 	}
 
-	/* Target: Column 6 <i class="... jda-expand-icon"> chevron icon to expand/collapse additional JDA cluster rows */
+	/* Target: Expand/collapse icon <i class="... jda-expand-icon"> in JDA Planogram table */
 	.jda-expand-icon {
-		font-size: large;
-		color: darkgreen;
+	    font-size: large;
+	    color: darkgreen;
 	}
 
-	/* Target: Column 3 <div class="jda-detail-title"> main JDA planogram title line */
+	/* Target: Main title <div class="jda-detail-title"> inside JDA Planogram details cell */
 	.jda-detail-title {
-		font-weight: bold;
+	    font-weight: bold;
 	}
 
-	/* Target: Column 3 <p> category and subcategory lines inside <div class="jda-detail-subtitles"> */
+	/* Target: Subtitle lines <p> inside <div class="jda-detail-subtitles"> in JDA Planogram details cell */
 	.jda-detail-subtitles p {
-		margin-top: -5px;
-		margin-bottom: -5px;
-		font-size: smaller;
+	    margin-left: 0;
+	    margin-top: -5px;
+	    margin-bottom: -5px;
+	    font-size: smaller;
 	}
 </style>
 
@@ -87,7 +90,8 @@
 							</thead>
 							<tbody class="assortment-table-body" id="tableBody">
 								<tr id="row1">
-									<td id="cat" class="assortment-cluster-cell assortment-cluster-cell-c1 text-center">
+									<td id="cat"
+										class="assortment-cluster-cell assortment-cluster-cell-c1 text-center">
 										C1</td>
 									<td class="assortment-linear-cell text-center">
 										L06</td>
@@ -104,13 +108,14 @@
 									<td class="text-center">
 										130835</td>
 									<td class="text-center">
-										<a href="#" onclick="javascript:App.FVAssortment.showMoreJDA()"><i
+										<a href="#"><i
 												id="expJdaIcon"
 												class="fas fa-solid fa-chevron-down jda-expand-icon"></i></a>
 									</td>
 								</tr>
 								<tr id="row2" class="hCluster" style="display: none;">
-									<td id="cat" class="assortment-cluster-cell assortment-cluster-cell-c1 text-center">
+									<td id="cat"
+										class="assortment-cluster-cell assortment-cluster-cell-c1 text-center">
 										C1</td>
 									<td class="assortment-linear-cell text-center">
 										L08</td>
@@ -130,7 +135,8 @@
 									</td>
 								</tr>
 								<tr id="row3" class="hCluster" style="display: none;">
-									<td id="cat" class="assortment-cluster-cell assortment-cluster-cell-c1 text-center">
+									<td id="cat"
+										class="assortment-cluster-cell assortment-cluster-cell-c1 text-center">
 										C1</td>
 									<td class="assortment-linear-cell text-center">
 										L06</td>
@@ -150,7 +156,8 @@
 									</td>
 								</tr>
 								<tr id="row7" class="hCluster" style="display: none;">
-									<td id="cat" class="assortment-cluster-cell assortment-cluster-cell-c2 text-center">
+									<td id="cat"
+										class="assortment-cluster-cell assortment-cluster-cell-c2 text-center">
 										C2</td>
 									<td class="assortment-linear-cell text-center">
 										L11</td>
@@ -170,7 +177,8 @@
 									</td>
 								</tr>
 								<tr id="row4" class="hCluster" style="display: none;">
-									<td id="cat" class="assortment-cluster-cell assortment-cluster-cell-c3 text-center">
+									<td id="cat"
+										class="assortment-cluster-cell assortment-cluster-cell-c3 text-center">
 										C3</td>
 									<td class="assortment-linear-cell text-center">
 										L07</td>
@@ -190,7 +198,8 @@
 									</td>
 								</tr>
 								<tr id="row5" class="hCluster" style="display: none;">
-									<td id="cat" class="assortment-cluster-cell assortment-cluster-cell-c3 text-center">
+									<td id="cat"
+										class="assortment-cluster-cell assortment-cluster-cell-c3 text-center">
 										C3</td>
 									<td class="assortment-linear-cell text-center">
 										L11</td>
@@ -210,7 +219,8 @@
 									</td>
 								</tr>
 								<tr id="row6" class="hCluster" style="display: none;">
-									<td id="cat" class="assortment-cluster-cell assortment-cluster-cell-c3 text-center">
+									<td id="cat"
+										class="assortment-cluster-cell assortment-cluster-cell-c3 text-center">
 										C3</td>
 									<td class="assortment-linear-cell text-center">
 										L15</td>
@@ -230,7 +240,8 @@
 									</td>
 								</tr>
 								<tr id="row8" class="hCluster" style="display: none;">
-									<td id="cat" class="assortment-cluster-cell assortment-cluster-cell-c4 text-center">
+									<td id="cat"
+										class="assortment-cluster-cell assortment-cluster-cell-c4 text-center">
 										C4</td>
 									<td class="assortment-linear-cell text-center">
 										L20</td>
@@ -250,7 +261,8 @@
 									</td>
 								</tr>
 								<tr id="row9" class="hCluster" style="display: none;">
-									<td id="cat" class="assortment-cluster-cell assortment-cluster-cell-c4 text-center">
+									<td id="cat"
+										class="assortment-cluster-cell assortment-cluster-cell-c4 text-center">
 										C4</td>
 									<td class="assortment-linear-cell text-center">
 										L30</td>

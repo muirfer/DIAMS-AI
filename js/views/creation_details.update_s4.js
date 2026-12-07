@@ -31,7 +31,7 @@
                 $(fieldId + " input[type='checkbox']").removeAttr("disabled");
 
                 if (field.review) {
-                    $(fieldId).addClass("changed");
+                    $(fieldId).addClass("c_requested");
                 }
             });
 

@@ -1,30 +1,30 @@
 <style>
-	/* Target: <div class="widget-summary-col ... summary-icon-col"> left icon column in top summary widget */
+	/* Target: Icon column container <div class="widget-summary-col widget-summary-col-icon summary-icon-col"> in left summary header */
 	.summary-icon-col {
-		vertical-align: middle !important;
+	    vertical-align: middle !important;
 	}
 
-	/* Target: <div class="h7 ..."> SAP ID value inside <div class="... header-top-value"> */
+	/* Target: GTIN / SAP ID summary value container <div class="... header-top-value"> value text */
 	.header-top-value div {
-		color: darkgreen;
-		font-size: smaller;
+	    color: darkgreen;
+	    font-size: smaller;
 	}
 
-	/* Target: <p class="text-3 ..."> Label (SAP ID", "Hope - Base UoM") inside <div class="... header-top-value"> */
+	/* Target: GTIN / SAP ID label <p> inside .header-top-value */
 	.header-top-value p {
-		line-height: normal;
+	    line-height: normal;
 	}
 </style>
 
 <!-- start: Product description, filliere, category, SAP ID and hope code -->
-<section class="card card-featured-top card-featured-primary mt-0">
+<section class="card card-featured-top card-featured-secondary mt-0">
 	<div class="card-body pl-0 pb-0 pt-0">
 		<div class="widget-summary widget-summary-sm">
 			<div class="widget-summary-col widget-summary-col-icon summary-icon-col bg-secondary pt-1">
-				<!-- Product reactivation: Replace class bg-secondary with bg-tertiary -->
+				<!-- Product reactivation: Replace class bg-secondary with bg-tertiary (and card-featured-secondary with card-featured-tertiary) -->
 				<div class="summary-icon ml-1 mr-1" data-toggle="tooltip" data-placement="right"
 					title="Product update process">
-					<!-- Product reactivation: Replace tooltip with "Produce reactivation process" -->
+					<!-- Product reactivation: Replace tooltip with "Product reactivation process" -->
 					<i class="fa fa-regular fa-pen"></i><!-- For product update -->
 					<i class="fa fa-regular fa-registered"></i><!-- For product reactivation -->
 				</div>

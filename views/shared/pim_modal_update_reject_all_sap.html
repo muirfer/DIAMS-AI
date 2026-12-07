@@ -1,0 +1,48 @@
+<div id="modal_update_reject_all" class="zoom-anim-dialog modal-block modal-block-danger mfp-hide">
+	<section class="card">
+		<header class="card-header">
+			<h2 class="card-title">Confirm</h2>
+		</header>
+		<div class="card-body">
+			<div class="modal-wrapper">
+				<div class="modal-icon">
+					<i class="fas fa-question-circle"></i>
+				</div>
+				<div class="modal-text">
+					<h4>Reject all changes</h4>
+					<p>This action will discard the entire update request, restore all original values and
+						unblock the product. Requestor will be notified about the rejection. Confirm to continue
+					</p>
+					<div class="row">
+						<div class="col-lg-12">
+							<label class="col-form-label" for="formGroupExampleInput">Enter
+								justification:</label>
+						</div>
+					</div>
+					<div class="row">
+						<div class="col-md-12">
+							<textarea id="fComment" name="message-text" data-plugin-maxlength maxlength="200"
+								rows="4" style="width: 100%;"></textarea>
+						</div>
+					</div>
+					<div class="row">
+						<div class="col-md-12">
+							<div class="checkbox-custom checkbox-danger">
+								<input type="checkbox" id="chkInSAP">
+								<label for="chkInSAP">To be directly done in SAP</label>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+		<footer class="card-footer">
+			<div class="row">
+				<div class="col-md-12 text-right">
+					<button id="btnRejectAll" class="btn btn-danger modal-confirm">Confirm</button>
+					<button class="btn btn-default modal-dismiss">Cancel</button>
+				</div>
+			</div>
+		</footer>
+	</section>
+</div>

@@ -1,0 +1,893 @@
+{
+  "outputDir": "prototype/creation_update_form",
+  "cssSource": "css/views/fullview_details.css",
+  "level0CssAssignment": {
+    "0_main_layout.html": {
+      "sections": ["1.1"],
+      "excludeSelectorPatterns": [
+        "^\\.main-panel \\.scrollable-content",
+        "^\\.beautify-scroll"
+      ],
+      "includeSelectorPatterns": [
+        "^\\.accordion-header-title",
+        "^\\.info-link ",
+        "^\\.sln$",
+        "^div#pBerMain"
+      ]
+    },
+    "0_form_common.html": {
+      "sections": ["1.4", "1.5"],
+      "includeSelectorPatterns": [
+        "^\\.beautify-scroll"
+      ]
+    }
+  },
+  "files": [
+    {
+      "output": "0_main_layout.html",
+      "level": 0,
+      "parts": [
+        { "type": "template", "path": "tools/prototype/templates/0_main_layout.html" }
+      ]
+    },
+    {
+      "output": "0_form_common.html",
+      "level": 0,
+      "script": "tools/prototype/scripts/0_form_common.js",
+      "parts": [
+        { "type": "template", "path": "tools/prototype/templates/0_form_common.html" }
+      ]
+    },
+
+    {
+      "output": "creation/1_top_toolbar_buttons.html",
+      "level": 1,
+      "parts": [
+        { "type": "template", "path": "tools/prototype/templates/creation/1_top_toolbar_buttons.html" }
+      ]
+    },
+    {
+      "output": "creation/1_left_section_1_top_main_information.html",
+      "level": 1,
+      "parts": [
+        {
+          "type": "marker",
+          "source": "views/shared/pim_creation_top_card.html",
+          "start": "<!-- start: Product description, filliere and category -->",
+          "end": "<!-- end: Product description, filliere and category -->"
+        }
+      ]
+    },
+    {
+      "output": "creation/1_left_section_2_accordion_1_more_information.html",
+      "level": 1,
+      "parts": [
+        {
+          "type": "elementById",
+          "source": "pim_new_creation_details_ce_cec.html",
+          "id": "accMainInfo",
+          "inner": true
+        }
+      ]
+    },
+    {
+      "output": "creation/1_left_section_2_accordion_2_updates_section_1_summary.html",
+      "level": 1,
+      "contextTokens": ["#pChangeMain"],
+      "parts": [
+        { "type": "template", "path": "tools/prototype/templates/creation/1_left_section_2_accordion_2_updates_section_1_summary.html" },
+        {
+          "type": "elementById",
+          "source": "views/shared/pim_modal_update_details_creation_ce.html",
+          "id": "modal_update_details",
+          "commentBefore": "<!-- Start Modal - Full view - details -->",
+          "commentAfter": "<!-- End Modal - Full view - details -->"
+        }
+      ]
+    },
+    {
+      "output": "creation/1_left_section_2_accordion_2_updates_section_2_details.html",
+      "level": 1,
+      "contextTokens": ["#pChangeDet"],
+      "parts": [
+        { "type": "template", "path": "tools/prototype/templates/creation/1_left_section_2_accordion_2_updates_section_2_details.html" }
+      ]
+    },
+    {
+      "output": "creation/1_left_section_2_accordion_3_gdsn_errors.html",
+      "level": 1,
+      "parts": [
+        {
+          "type": "elementById",
+          "source": "pim_new_creation_details_supplier_gdsn.html",
+          "id": "pChangeMain",
+          "inner": true
+        }
+      ]
+    },
+    {
+      "output": "creation/1_left_section_2_accordion_4_ber_status.html",
+      "level": 1,
+      "contextTokens": ["#pBerMain"],
+      "parts": [
+        {
+          "type": "elementById",
+          "source": "pim_new_creation_details_mds_ber.html",
+          "id": "pBerMain",
+          "inner": true
+        },
+        {
+          "type": "elementById",
+          "source": "views/shared/pim_modal_update_details_ber.html",
+          "id": "modal_update_details_ber",
+          "commentBefore": "<!-- Start Modal - Full view - BER details -->",
+          "commentAfter": "<!-- End Modal - Full view - BER details -->"
+        }
+      ]
+    },
+    {
+      "output": "creation/1_right_section_1_reactivation_details.html",
+      "level": 1,
+      "parts": [
+        {
+          "type": "marker",
+          "source": "views/shared/pim_creation_reactivation_panel.html",
+          "start": "<!-- start: (re) activation panel -->",
+          "end": "<!-- end: (re) activation panel  -->"
+        }
+      ]
+    },
+    {
+      "output": "creation/1_right_section_2_first_navigation_level.html",
+      "level": 1,
+      "parts": [
+        {
+          "type": "ulInner",
+          "source": "views/shared/pim_creation_nav_tabs.html",
+          "class": "nav nav-tabs nav-justified"
+        }
+      ]
+    },
+    {
+      "output": "creation/1_right_section_3_panels.html",
+      "level": 1,
+      "parts": [
+        { "type": "template", "path": "tools/prototype/templates/creation/1_right_section_3_panels.html" }
+      ]
+    },
+
+    {
+      "output": "creation/2_Assortments_section_1_basic_info.html",
+      "level": 2,
+      "parts": [
+        { "type": "marker", "source": "views/pim_creation_details_pAssortment.html", "start": "<!-- Start - Subpanel - Basic information -->", "end": "<!-- End - Subpanel - Basic information -->" }
+      ]
+    },
+    {
+      "output": "creation/2_Assortments_section_2_srp.html",
+      "level": 2,
+      "parts": [
+        { "type": "marker", "source": "views/pim_creation_details_pAssortment.html", "start": "<!-- Start - Subpanel - SRP -->", "end": "<!-- End - Subpanel - SRP -->" }
+      ]
+    },
+    {
+      "output": "creation/2_Assortments_section_3_be.html",
+      "level": 2,
+      "parts": [
+        { "type": "marker", "source": "views/pim_creation_details_pAssortment.html", "start": "<!-- Start - Subpanel - for Belgium-->", "end": "<!-- End - Subpanel - Belgium-->" }
+      ]
+    },
+    {
+      "output": "creation/2_Assortments_section_4_lu.html",
+      "level": 2,
+      "parts": [
+        { "type": "marker", "source": "views/pim_creation_details_pAssortment.html", "start": "<!-- Start - Subpanel - Luxembourg-->", "end": "<!-- End - Subpanel - Luxembourg-->" }
+      ]
+    },
+    {
+      "output": "creation/2_Assortments_section_5_ds_plano.html",
+      "level": 2,
+      "parts": [
+        { "type": "marker", "source": "views/pim_creation_details_pAssortment.html", "start": "<!-- Start - Subpanel - Planogram JDA - DS -->", "end": "<!-- End - Subpanel - Planogram JDA - DS -->" }
+      ]
+    },
+    {
+      "output": "creation/2_Assortments_section_6_ds_no_plano.html",
+      "level": 2,
+      "parts": [
+        { "type": "marker", "source": "views/pim_creation_details_pAssortment.html", "start": "<!-- Start - Subpanel - No Planogram - DS -->", "end": "<!-- End - Subpanel - No Planogram - DS -->" }
+      ]
+    },
+    {
+      "output": "creation/2_B2C_section_1_b2c.html",
+      "level": 2,
+      "parts": [
+        { "type": "marker", "source": "views/pim_creation_details_pB2C.html", "start": "<!-- Start - Subpanel - B2C -->", "end": "<!-- End - Subpanel - B2C -->" }
+      ]
+    },
+    {
+      "output": "creation/2_B2C_section_2_nutritional_info.html",
+      "level": 2,
+      "parts": [
+        { "type": "marker", "source": "views/pim_creation_details_pB2C.html", "start": "<!-- Start - Subpanel - Nutritional Information -->", "end": "<!-- End - Subpanel - Nutritional Information -->" }
+      ]
+    },
+    {
+      "output": "creation/2_B2C_section_3_customer_info.html",
+      "level": 2,
+      "parts": [
+        { "type": "marker", "source": "views/pim_creation_details_pB2C.html", "start": "<!-- Start - Subpanel - Customer information -->", "end": "<!-- End - Subpanel - Customer information -->" }
+      ]
+    },
+    {
+      "output": "creation/2_basic_data_section_1_basic_data.html",
+      "level": 2,
+      "parts": [
+        { "type": "marker", "source": "views/pim_creation_details_overview.html", "start": "<!-- Start - Subpanel - Basic Data -->", "end": "<!-- End - Subpanel - Basic Data -->" }
+      ]
+    },
+    {
+      "output": "creation/2_basic_data_section_2_descriptions.html",
+      "level": 2,
+      "extraCssTokens": [
+        ".ai-notification-badge",
+        ".ai-popover",
+        ".popover-content",
+        ".popover-actions",
+        ".btn-accept",
+        ".btn-reject"
+      ],
+      "parts": [
+        { "type": "marker", "source": "views/pim_creation_details_overview.html", "start": "<!-- Start - Subpanel - Descriptions -->", "end": "<!-- End - Subpanel - Descriptions -->" },
+        { "type": "marker", "source": "views/pim_creation_details_overview.html", "start": "<!-- Modal AI GEN info -->", "end": "<!-- End Modal AI GEN info -->" }
+      ]
+    },
+    {
+      "output": "creation/2_basic_data_section_3_cdt.html",
+      "level": 2,
+      "parts": [
+        { "type": "marker", "source": "views/pim_creation_details_overview.html", "start": "<!-- Start - Subpanel - CDT -->", "end": "<!-- End - Subpanel - CDT -->" }
+      ]
+    },
+    {
+      "output": "creation/2_Codes_section_1_Legislated_code.html",
+      "level": 2,
+      "parts": [
+        { "type": "marker", "source": "views/pim_creation_details_pCodes.html", "start": "<!-- Start - Subpanel - Legislated code -->", "end": "<!-- End - Subpanel - Legislated code -->" }
+      ]
+    },
+    {
+      "output": "creation/2_Codes_section_2_Label_claim.html",
+      "level": 2,
+      "parts": [
+        { "type": "marker", "source": "views/pim_creation_details_pCodes.html", "start": "<!-- Start - Subpanel - Label claim -->", "end": "<!-- End - Subpanel - Label claim -->" }
+      ]
+    },
+    {
+      "output": "creation/2_Codes_section_3_Type_pr_intro_exclusivity.html",
+      "level": 2,
+      "parts": [
+        { "type": "marker", "source": "views/pim_creation_details_pCodes.html", "start": "<!-- Start - Subpanel - Type of product introduction and exclusivity -->", "end": "<!-- End - Subpanel - Type of product introduction and exclusivity -->" }
+      ]
+    },
+    {
+      "output": "creation/2_Codes_section_4_Others.html",
+      "level": 2,
+      "parts": [
+        { "type": "marker", "source": "views/pim_creation_details_pCodes.html", "start": "<!-- Start - Subpanel - Others -->", "end": "<!-- End - Subpanel - Others -->" }
+      ]
+    },
+    {
+      "output": "creation/2_FostPlus_section_1_info.html",
+      "level": 2,
+      "parts": [
+        { "type": "marker", "source": "views/pim_creation_details_pFostPlus.html", "start": "<!-- Start - Subpanel - Information -->", "end": "<!-- End - Subpanel - Information -->" }
+      ]
+    },
+    {
+      "output": "creation/2_FostPlus_section_2_num_cons_units.html",
+      "level": 2,
+      "parts": [
+        { "type": "marker", "source": "views/pim_creation_details_pFostPlus.html", "start": "<!-- Start - Subpanel - Number of consumer units -->", "end": "<!-- End - Subpanel - Number of consumer units -->" }
+      ]
+    },
+    {
+      "output": "creation/2_FostPlus_section_3_packaging.html",
+      "level": 2,
+      "parts": [
+        { "type": "marker", "source": "views/pim_creation_details_pFostPlus.html", "start": "<!-- Start - Subpanel - Primary packaging -->", "end": "<!-- End - Subpanel - Primary packaging -->" },
+        { "type": "marker", "source": "views/pim_creation_details_pFostPlus.html", "start": "<!-- Modal Fost+ Add Primary Packaging -->", "end": "<!-- End Modal Fost+ Add Primary Packaging -->" },
+        { "type": "marker", "source": "views/pim_creation_details_pFostPlus.html", "start": "<!-- Modal Fost+ Edit Primary Packaging -->", "end": "<!-- End Modal Fost+ Edit Primary Packaging -->" }
+      ]
+    },
+    {
+      "output": "creation/2_Links_section_1_links.html",
+      "level": 2,
+      "parts": [
+        { "type": "marker", "source": "views/pim_creation_details_pLinks.html", "start": "<!-- Start - Subpanel - Links -->", "end": "<!-- End - Subpanel - Links -->" }
+      ]
+    },
+    {
+      "output": "creation/2_Logistics_section_1_Logistics.html",
+      "level": 2,
+      "parts": [
+        { "type": "marker", "source": "views/pim_creation_details_pLogistics.html", "start": "<!-- Start - Subpanel - Logistics -->", "end": "<!-- End - Subpanel - Logistics -->" }
+      ]
+    },
+    {
+      "output": "creation/2_Logistics_section_2_DCs.html",
+      "level": 2,
+      "parts": [
+        { "type": "marker", "source": "views/pim_creation_details_pLogistics.html", "start": "<!-- Start - Subpanel - Distribution center -->", "end": "<!-- End - Subpanel - Distribution center -->" }
+      ]
+    },
+    {
+      "output": "creation/2_Logistics_section_3_Replenishment.html",
+      "level": 2,
+      "parts": [
+        { "type": "marker", "source": "views/pim_creation_details_pLogistics.html", "start": "<!-- Start - Subpanel - Replenishment - Only for tasks activation-reactivation  -->", "end": "<!-- End - Subpanel - Replenishment - Only for tasks activation-reactivation -->" }
+      ]
+    },
+    {
+      "output": "creation/2_Logistics_section_4_Replenishment_argos.html",
+      "level": 2,
+      "parts": [
+        { "type": "marker", "source": "views/pim_creation_details_pLogistics.html", "start": "<!-- Start - Subpanel - Replenishment Argos -->", "end": "<!-- End - Subpanel - Replenishment For Suppliers-->" }
+      ]
+    },
+    {
+      "output": "creation/2_Measurement_section_1_UoM.html",
+      "level": 2,
+      "parts": [
+        { "type": "marker", "source": "views/pim_creation_details_pUoM.html", "start": "<!-- Start - Subpanel - Measurement Data -->", "end": "<!-- End - Subpanel - Measurement Data -->" },
+        { "type": "marker", "source": "views/pim_creation_details_pUoM.html", "start": "<!-- Modal Gtins -->", "end": "<!-- End Modal Gtins -->" }
+      ]
+    },
+    {
+      "output": "creation/2_Measurement_section_2_sup_pack.html",
+      "level": 2,
+      "parts": [
+        { "type": "marker", "source": "views/pim_creation_details_pUoM.html", "start": "<!-- Start - Subpanel - Support Packaging -->", "end": "<!-- End - Subpanel - Support Packaging -->" }
+      ]
+    },
+    {
+      "output": "creation/2_Measurement_section_3_empties.html",
+      "level": 2,
+      "parts": [
+        { "type": "marker", "source": "views/pim_creation_details_pUoM.html", "start": "<!-- Start - Subpanel - Empties -->", "end": "<!-- End - Subpanel - Empties -->" }
+      ]
+    },
+    {
+      "output": "creation/2_Prices_section_1_info.html",
+      "level": 2,
+      "parts": [
+        { "type": "marker", "source": "views/pim_creation_details_pPricesNew.html", "start": "<!-- Start - Subpanel - Main information -->", "end": "<!-- End - Subpanel - Main information -->" }
+      ]
+    },
+    {
+      "output": "creation/2_Prices_section_2_price_structure.html",
+      "level": 2,
+      "parts": [
+        { "type": "marker", "source": "views/pim_creation_details_pPricesNew.html", "start": "<!-- Start - Subpanel - Price structure -->", "end": "<!-- End - Subpanel - Price structure -->" },
+        { "type": "marker", "source": "views/pim_creation_details_pPricesNew.html", "start": "<!-- Modal 1 -->", "end": "<!-- End Modal 1 -->" },
+        { "type": "marker", "source": "views/pim_creation_details_pPricesNew.html", "start": "<!-- Modal 2 -->", "end": "<!-- End Modal 2 -->" },
+        { "type": "marker", "source": "views/pim_creation_details_pPricesNew.html", "start": "<!-- Modal 3 -->", "end": "<!-- End Modal 3 -->" }
+      ]
+    },
+    {
+      "output": "creation/2_Prices_section_3_sales_prices.html",
+      "level": 2,
+      "parts": [
+        { "type": "marker", "source": "views/pim_creation_details_pPricesNew.html", "start": "<!-- Start - Subpanel - Sales prices -->", "end": "<!-- End - Subpanel - Sales prices -->" }
+      ]
+    },
+    {
+      "output": "creation/2_Prices_section_4_sales_prices_ds.html",
+      "level": 2,
+      "parts": [
+        { "type": "marker", "source": "views/pim_creation_details_pPricesNew.html", "start": "<!-- Start - Subpanel - Sales prices for DS -->", "end": "<!-- End - Subpanel - Sales prices for DS -->" }
+      ]
+    },
+    {
+      "output": "creation/2_Purchasing_section_1_data.html",
+      "level": 2,
+      "parts": [
+        { "type": "marker", "source": "views/pim_creation_details_pPurchasing.html", "start": "<!-- Start - Subpanel - Purchasing data -->", "end": "<!-- End - Subpanel - Purchasing data -->" }
+      ]
+    },
+    {
+      "output": "creation/2_Purchasing_section_2_pricing.html",
+      "level": 2,
+      "parts": [
+        { "type": "marker", "source": "views/pim_creation_details_pPurchasing.html", "start": "<!-- Start - Subpanel - Product pricing information -->", "end": "<!-- End - Subpanel - Product pricing information  -->" }
+      ]
+    },
+    {
+      "output": "creation/2_Store_section_1_store.html",
+      "level": 2,
+      "parts": [
+        { "type": "marker", "source": "views/pim_creation_details_pStore.html", "start": "<!-- Start - Subpanel - Store -->", "end": "<!-- End - Subpanel - Store -->" }
+      ]
+    },
+    {
+      "output": "creation/2_Store_section_2_replenishment.html",
+      "level": 2,
+      "parts": [
+        { "type": "marker", "source": "views/pim_creation_details_pStore.html", "start": "<!-- Start - Subpanel - Replenishment -->", "end": "<!-- End - Subpanel - Replenishment -->" }
+      ]
+    },
+    {
+      "output": "creation/2_Taxes_section_1_vat_rates.html",
+      "level": 2,
+      "parts": [
+        { "type": "marker", "source": "views/pim_creation_details_pTaxes.html", "start": "<!-- Start - Subpanel - VAT Rate -->", "end": "<!-- End - Subpanel - VAT Rate -->" }
+      ]
+    },
+    {
+      "output": "creation/2_Taxes_section_2_ed.html",
+      "level": 2,
+      "parts": [
+        { "type": "marker", "source": "views/pim_creation_details_pTaxes.html", "start": "<!-- Start - Subpanel - Excise duties -->", "end": "<!-- End - Subpanel - Excise duties -->" }
+      ]
+    },
+    {
+      "output": "creation/2_Taxes_section_3_bebat.html",
+      "level": 2,
+      "parts": [
+        { "type": "marker", "source": "views/pim_creation_details_pTaxes.html", "start": "<!-- Start - Subpanel - Bebat -->", "end": "<!-- End - Subpanel - Bebat -->" }
+      ]
+    },
+    {
+      "output": "creation/2_Taxes_section_4_electro_app.html",
+      "level": 2,
+      "parts": [
+        { "type": "marker", "source": "views/pim_creation_details_pTaxes.html", "start": "<!-- Start - Subpanel - On electro-appliances -->", "end": "<!-- End - Subpanel - On electro-appliances -->" }
+      ]
+    },
+    {
+      "output": "creation/2_Wine_section_1_info.html",
+      "level": 2,
+      "parts": [
+        { "type": "marker", "source": "views/pim_creation_details_pWine.html", "start": "<!-- Start - Subpanel - Information -->", "end": "<!-- End - Subpanel - Information -->" }
+      ]
+    },
+
+    {
+      "output": "update/1_top_toolbar_buttons.html",
+      "level": 1,
+      "parts": [
+        { "type": "template", "path": "tools/prototype/templates/update/1_top_toolbar_buttons.html" },
+        {
+          "type": "elementById",
+          "source": "pim_new_fullview_details_update_s1.html",
+          "id": "modal_update_confirm",
+          "commentBefore": "<!-- Start Modal - Full view - confirm update -->",
+          "commentAfter": "<!-- End Modal - Full view - confirm update -->"
+        },
+        {
+          "type": "elementById",
+          "source": "views/shared/pim_modal_update_history.html",
+          "id": "modal_update_history",
+          "commentBefore": "<!-- Start Modal - Full view - history -->",
+          "commentAfter": "<!-- End Modal - Full view - history -->"
+        }
+      ]
+    },
+    {
+      "output": "update/1_left_section_1_top_main_information.html",
+      "level": 1,
+      "parts": [
+        { "type": "template", "path": "tools/prototype/templates/update/1_left_section_1_top_main_information.html" }
+      ]
+    },
+    {
+      "output": "update/1_left_section_2_accordion_1_more_information.html",
+      "level": 1,
+      "parts": [
+        {
+          "type": "elementById",
+          "source": "pim_new_fullview_details_update_s1.html",
+          "id": "accMainInfo",
+          "inner": true
+        }
+      ]
+    },
+    {
+      "output": "update/1_left_section_2_accordion_2_updates_section_1_summary.html",
+      "level": 1,
+      "contextTokens": ["#pChangeMain"],
+      "parts": [
+        { "type": "template", "path": "tools/prototype/templates/update/1_left_section_2_accordion_2_updates_section_1_summary.html" },
+        {
+          "type": "elementById",
+          "source": "views/shared/pim_modal_update_details_update_review.html",
+          "id": "modal_update_details",
+          "commentBefore": "<!-- Start Modal - Full view - details -->",
+          "commentAfter": "<!-- End Modal - Full view - details -->"
+        },
+        {
+          "type": "elementById",
+          "source": "pim_new_fullview_details_update_s2.html",
+          "id": "modal_update_reject_all",
+          "commentBefore": "<!-- Start Modal - Full view - Reject all -->",
+          "commentAfter": "<!-- End Modal - Full view - Reject all -->"
+        }
+      ]
+    },
+    {
+      "output": "update/1_left_section_2_accordion_2_updates_section_2_details.html",
+      "level": 1,
+      "contextTokens": ["#pChangeDet"],
+      "parts": [
+        {
+          "type": "marker",
+          "source": "pim_new_fullview_details_update_s4.html",
+          "start": "<!-- Start - Old value -->",
+          "end": "<!-- End - Old value -->"
+        },
+        { "type": "template", "path": "tools/prototype/templates/update/1_left_section_2_accordion_2_updates_section_2_details.html" }
+      ]
+    },
+    {
+      "output": "update/1_left_section_2_accordion_3_ber_status.html",
+      "level": 1,
+      "contextTokens": ["#pBerMain"],
+      "parts": [
+        {
+          "type": "elementById",
+          "source": "pim_new_fullview_details_update_s6.html",
+          "id": "pBerMain",
+          "inner": true
+        },
+        {
+          "type": "elementById",
+          "source": "views/shared/pim_modal_update_details_ber.html",
+          "id": "modal_update_details_ber",
+          "commentBefore": "<!-- Start Modal - Full view - BER details -->",
+          "commentAfter": "<!-- End Modal - Full view - BER details -->"
+        }
+      ]
+    },
+    {
+      "output": "update/1_right_section_1_reactivation_details.html",
+      "level": 1,
+      "parts": [
+        {
+          "type": "marker",
+          "source": "pim_new_fullview_details_reactivation_s1.html",
+          "start": "<!-- start: (re) activation panel -->",
+          "end": "<!-- end: (re) activation panel  -->"
+        }
+      ]
+    },
+    {
+      "output": "update/1_right_section_2_first_navigation_level.html",
+      "level": 1,
+      "parts": [
+        {
+          "type": "ulInner",
+          "source": "pim_new_fullview_details_reactivation_s1.html",
+          "class": "nav nav-tabs nav-justified"
+        }
+      ]
+    },
+    {
+      "output": "update/1_right_section_3_panels.html",
+      "level": 1,
+      "parts": [
+        { "type": "template", "path": "tools/prototype/templates/update/1_right_section_3_panels.html" }
+      ]
+    },
+
+    {
+      "output": "update/2_Assortments_section_1_jda.html",
+      "level": 2,
+      "parts": [
+        { "type": "marker", "source": "views/pim_fullview_details_pAssortment.html", "start": "<!-- Start - Subpanel - JDA driven -->", "end": "<!-- End - Subpanel - JDA driven -->" }
+      ]
+    },
+    {
+      "output": "update/2_Assortments_section_2_be.html",
+      "level": 2,
+      "parts": [
+        { "type": "marker", "source": "views/pim_fullview_details_pAssortment.html", "start": "<!-- Start - Non-JDA driven for Belgium -->", "end": "<!-- End - Non-JDA driven for Belgium -->" }
+      ]
+    },
+    {
+      "output": "update/2_Assortments_section_3_lu.html",
+      "level": 2,
+      "parts": [
+        { "type": "marker", "source": "views/pim_fullview_details_pAssortment.html", "start": "<!-- Start - Subpanel - Non-JDA driven for Luxembourg-->", "end": "<!-- End - Subpanel - Non-JDA driven for Luxembourg-->" }
+      ]
+    },
+    {
+      "output": "update/2_Assortments_section_4_ds_plano.html",
+      "level": 2,
+      "parts": [
+        { "type": "marker", "source": "views/pim_fullview_details_pAssortment.html", "start": "<!-- Start - Subpanel - Planogram JDA - DS -->", "end": "<!-- End - Subpanel - Planogram JDA - DS -->" }
+      ]
+    },
+    {
+      "output": "update/2_Assortments_section_5_ds_no_plano.html",
+      "level": 2,
+      "parts": [
+        { "type": "marker", "source": "views/pim_fullview_details_pAssortment.html", "start": "<!-- Start - Subpanel - No Planogram - DS -->", "end": "<!-- End - Subpanel - No Planogram - DS -->" }
+      ]
+    },
+    {
+      "output": "update/2_Assortments_section_6_others.html",
+      "level": 2,
+      "parts": [
+        { "type": "marker", "source": "views/pim_fullview_details_pAssortment.html", "start": "<!-- Start - Subpanel - Others -->", "end": "<!-- End - Subpanel - Others -->" }
+      ]
+    },
+    {
+      "output": "update/2_B2C_section_1_b2c.html",
+      "level": 2,
+      "parts": [
+        { "type": "marker", "source": "views/pim_fullview_details_pB2C.html", "start": "<!-- Start - Subpanel - B2C -->", "end": "<!-- End - Subpanel - B2C -->" }
+      ]
+    },
+    {
+      "output": "update/2_B2C_section_2_nutritional_info.html",
+      "level": 2,
+      "parts": [
+        { "type": "marker", "source": "views/pim_fullview_details_pB2C.html", "start": "<!-- Start - Subpanel - Nutritional Information -->", "end": "<!-- End - Subpanel - Nutritional Information -->" }
+      ]
+    },
+    {
+      "output": "update/2_B2C_section_3_customer_info.html",
+      "level": 2,
+      "parts": [
+        { "type": "marker", "source": "views/pim_fullview_details_pB2C.html", "start": "<!-- Start - Subpanel - Customer information -->", "end": "<!-- End - Subpanel - Customer information -->" }
+      ]
+    },
+    {
+      "output": "update/2_basic_data_section_1_basic_data.html",
+      "level": 2,
+      "parts": [
+        { "type": "marker", "source": "views/pim_fullview_details_overview.html", "start": "<!-- Start - Subpanel - Basic Data -->", "end": "<!-- End - Subpanel - Basic Data -->" }
+      ]
+    },
+    {
+      "output": "update/2_basic_data_section_2_descriptions.html",
+      "level": 2,
+      "parts": [
+        { "type": "marker", "source": "views/pim_fullview_details_overview.html", "start": "<!-- Start - Subpanel - Descriptions -->", "end": "<!-- End - Subpanel - Descriptions -->" }
+      ]
+    },
+    {
+      "output": "update/2_basic_data_section_3_cdt.html",
+      "level": 2,
+      "parts": [
+        { "type": "marker", "source": "views/pim_fullview_details_overview.html", "start": "<!-- Start - Subpanel - CDT -->", "end": "<!-- End - Subpanel - CDT -->" }
+      ]
+    },
+    {
+      "output": "update/2_Codes_section_1_Legislated_code.html",
+      "level": 2,
+      "parts": [
+        { "type": "marker", "source": "views/pim_fullview_details_pCodes.html", "start": "<!-- Start - Subpanel - Legislated code -->", "end": "<!-- End - Subpanel - Legislated code -->" }
+      ]
+    },
+    {
+      "output": "update/2_Codes_section_2_Label_claim.html",
+      "level": 2,
+      "parts": [
+        { "type": "marker", "source": "views/pim_fullview_details_pCodes.html", "start": "<!-- Start - Subpanel - Label claim -->", "end": "<!-- End - Subpanel - Label claim -->" }
+      ]
+    },
+    {
+      "output": "update/2_Codes_section_3_Type_pr_intro_exclusivity.html",
+      "level": 2,
+      "parts": [
+        { "type": "marker", "source": "views/pim_fullview_details_pCodes.html", "start": "<!-- Start - Subpanel - Type of product introduction and exclusivity -->", "end": "<!-- End - Subpanel - Type of product introduction and exclusivity -->" }
+      ]
+    },
+    {
+      "output": "update/2_Codes_section_4_Others.html",
+      "level": 2,
+      "parts": [
+        { "type": "marker", "source": "views/pim_fullview_details_pCodes.html", "start": "<!-- Start - Subpanel - Others -->", "end": "<!-- End - Subpanel - Others -->" }
+      ]
+    },
+    {
+      "output": "update/2_Links_section_1_links.html",
+      "level": 2,
+      "parts": [
+        { "type": "marker", "source": "views/pim_fullview_details_pLinks.html", "start": "<!-- Start - Subpanel - Links -->", "end": "<!-- End - Subpanel - Links -->" }
+      ]
+    },
+    {
+      "output": "update/2_Logistics_section_1_Logistics.html",
+      "level": 2,
+      "parts": [
+        { "type": "marker", "source": "views/pim_fullview_details_pLogistics.html", "start": "<!-- Start - Subpanel - Logistics -->", "end": "<!-- End - Subpanel - Logistics -->" }
+      ]
+    },
+    {
+      "output": "update/2_Logistics_section_2_DCs.html",
+      "level": 2,
+      "parts": [
+        { "type": "marker", "source": "views/pim_fullview_details_pLogistics.html", "start": "<!-- Start - Subpanel - Distribution center -->", "end": "<!-- End - Subpanel - Distribution center -->" }
+      ]
+    },
+    {
+      "output": "update/2_Logistics_section_3_Replenishment.html",
+      "level": 2,
+      "parts": [
+        { "type": "marker", "source": "views/pim_fullview_details_pLogistics.html", "start": "<!-- Start - Subpanel - Replenishment -->", "end": "<!-- End - Subpanel - Replenishment -->" }
+      ]
+    },
+    {
+      "output": "update/2_Logistics_section_4_Replenishment_stores.html",
+      "level": 2,
+      "parts": [
+        { "type": "marker", "source": "views/pim_fullview_details_pLogistics.html", "start": "<!-- Start - Subpanel - Replenishment for stores -->", "end": "<!-- End - Subpanel - Replenishment for stores -->" }
+      ]
+    },
+    {
+      "output": "update/2_Logistics_section_5_Replenishment_suppliers.html",
+      "level": 2,
+      "parts": [
+        { "type": "marker", "source": "views/pim_fullview_details_pLogistics.html", "start": "<!-- Start - Subpanel - Replenishment for suppliers -->", "end": "<!-- End - Subpanel - Replenishment for suppliers-->" }
+      ]
+    },
+    {
+      "output": "update/2_Measurement_section_1_UoM.html",
+      "level": 2,
+      "script": "tools/prototype/scripts/update_uom_gtin_datatable.js",
+      "parts": [
+        { "type": "marker", "source": "views/pim_fullview_details_pUoM.html", "start": "<!-- Start - Subpanel - Measurement Data -->", "end": "<!-- End - Subpanel - Measurement Data -->" },
+        { "type": "marker", "source": "views/pim_fullview_details_pUoM.html", "start": "<!-- Start: overlay panel for GTIN details -->", "end": "<!-- End: overlay panel for GTIN details -->" },
+        { "type": "marker", "source": "views/pim_fullview_details_pUoM.html", "start": "<!-- Modal Info new Main GTIN -->", "end": "<!-- End Modal Info new Main GTIN -->" },
+        { "type": "marker", "source": "views/pim_fullview_details_pUoM.html", "start": "<!-- Modal Gtins -->", "end": "<!-- End Modal Gtins -->" },
+        { "type": "marker", "source": "views/pim_fullview_details_pUoM.html", "start": "<!-- Modal Info Reason -->", "end": "<!-- End Modal Info Reason -->" }
+      ]
+    },
+    {
+      "output": "update/2_Measurement_section_2_sup_pack.html",
+      "level": 2,
+      "parts": [
+        { "type": "marker", "source": "views/pim_fullview_details_pUoM.html", "start": "<!-- Start - Subpanel - Support Packaging -->", "end": "<!-- End - Subpanel - Support Packaging -->" }
+      ]
+    },
+    {
+      "output": "update/2_Measurement_section_3_empties.html",
+      "level": 2,
+      "parts": [
+        { "type": "marker", "source": "views/pim_fullview_details_pUoM.html", "start": "<!-- Start - Subpanel - Empties -->", "end": "<!-- End - Subpanel - Empties -->" }
+      ]
+    },
+    {
+      "output": "update/2_Prices_new_section_1_info.html",
+      "level": 2,
+      "parts": [
+        { "type": "marker", "source": "views/pim_fullview_details_pPricesNew.html", "start": "<!-- Start - Subpanel - Main information -->", "end": "<!-- End - Subpanel - Main information -->" }
+      ]
+    },
+    {
+      "output": "update/2_Prices_new_section_2_price_structure.html",
+      "level": 2,
+      "parts": [
+        { "type": "marker", "source": "views/pim_fullview_details_pPricesNew.html", "start": "<!-- Start - Subpanel - Price structure -->", "end": "<!-- End - Subpanel - Price structure -->" },
+        { "type": "marker", "source": "views/pim_fullview_details_pPricesNew.html", "start": "<!-- Modal 1 -->", "end": "<!-- End Modal 1 -->" },
+        { "type": "marker", "source": "views/pim_fullview_details_pPricesNew.html", "start": "<!-- Modal 2 -->", "end": "<!-- End Modal 2 -->" },
+        { "type": "marker", "source": "views/pim_fullview_details_pPricesNew.html", "start": "<!-- Modal 3 -->", "end": "<!-- End Modal 3 -->" }
+      ]
+    },
+    {
+      "output": "update/2_Prices_new_section_3_sales_prices.html",
+      "level": 2,
+      "parts": [
+        { "type": "marker", "source": "views/pim_fullview_details_pPricesNew.html", "start": "<!-- Start - Subpanel - Sales prices -->", "end": "<!-- End - Subpanel - Sales prices -->" }
+      ]
+    },
+    {
+      "output": "update/2_Prices_new_section_4_sales_prices_ds.html",
+      "level": 2,
+      "parts": [
+        { "type": "marker", "source": "views/pim_fullview_details_pPricesNew.html", "start": "<!-- Start - Subpanel - Sales prices for DS -->", "end": "<!-- End - Subpanel - Sales prices for DS -->" }
+      ]
+    },
+    {
+      "output": "update/2_Prices_section_1_search.html",
+      "level": 2,
+      "contextTokens": ["#pPrices"],
+      "extraCssTokens": [".hdate"],
+      "parts": [
+        { "type": "marker", "source": "views/pim_fullview_details_pPrices.html", "start": "<!-- Start - Subpanel - Search criteria -->", "end": "<!-- End - Subpanel - Search criteria -->" },
+        { "type": "marker", "source": "views/pim_fullview_details_pPrices.html", "start": "<!-- Modal pdate -->", "end": "<!-- End Modal pdate -->" }
+      ]
+    },
+    {
+      "output": "update/2_Prices_section_2_price_structure.html",
+      "level": 2,
+      "contextTokens": ["#pPrices"],
+      "parts": [
+        { "type": "marker", "source": "views/pim_fullview_details_pPrices.html", "start": "<!-- Start - Subpanel - Price structure -->", "end": "<!-- End - Subpanel - Price structure -->" }
+      ]
+    },
+    {
+      "output": "update/2_Prices_section_3_sales_prices.html",
+      "level": 2,
+      "contextTokens": ["#pPrices"],
+      "parts": [
+        { "type": "marker", "source": "views/pim_fullview_details_pPrices.html", "start": "<!-- Start - Subpanel - Sales prices -->", "end": "<!-- End - Subpanel - Sales prices -->" },
+        { "type": "marker", "source": "views/pim_fullview_details_pPrices.html", "start": "<!-- Modal price history -->", "end": "<!-- End Modal price history -->" }
+      ]
+    },
+    {
+      "output": "update/2_Prices_section_4_price_grouping.html",
+      "level": 2,
+      "contextTokens": ["#pPrices"],
+      "parts": [
+        { "type": "marker", "source": "views/pim_fullview_details_pPrices.html", "start": "<!-- Start - Subpanel - Price grouping -->", "end": "<!-- End - Subpanel - Price grouping -->" }
+      ]
+    },
+    {
+      "output": "update/2_Prices_section_5_others.html",
+      "level": 2,
+      "contextTokens": ["#pPrices"],
+      "parts": [
+        { "type": "marker", "source": "views/pim_fullview_details_pPrices.html", "start": "<!-- Start - Subpanel - Others -->", "end": "<!-- End - Subpanel - Others-->" }
+      ]
+    },
+    {
+      "output": "update/2_Purchasing_section_1_data.html",
+      "level": 2,
+      "parts": [
+        { "type": "marker", "source": "views/pim_fullview_details_pPurchasing.html", "start": "<!-- Start - Subpanel - Purchasing data -->", "end": "<!-- End - Subpanel - Purchasing data -->" }
+      ]
+    },
+    {
+      "output": "update/2_Purchasing_section_2_reappro.html",
+      "level": 2,
+      "parts": [
+        { "type": "marker", "source": "views/pim_fullview_details_pPurchasing.html", "start": "<!-- Start - Subpanel - Reappro -->", "end": "<!-- End - Subpanel - Reappro -->" }
+      ]
+    },
+    {
+      "output": "update/2_Store_section_1_store.html",
+      "level": 2,
+      "parts": [
+        { "type": "marker", "source": "views/pim_fullview_details_pStore.html", "start": "<!-- Start - Subpanel - Store -->", "end": "<!-- End - Subpanel - Store -->" }
+      ]
+    },
+    {
+      "output": "update/2_Store_section_2_replenishment.html",
+      "level": 2,
+      "parts": [
+        { "type": "marker", "source": "views/pim_fullview_details_pStore.html", "start": "<!-- Start - Subpanel - Replenishment -->", "end": "<!-- End - Subpanel - Replenishment -->" }
+      ]
+    },
+    {
+      "output": "update/2_Taxes_section_1_vat_rates.html",
+      "level": 2,
+      "parts": [
+        { "type": "marker", "source": "views/pim_fullview_details_pTaxes.html", "start": "<!-- Start - Subpanel - VAT Rate -->", "end": "<!-- End - Subpanel - VAT Rate -->" }
+      ]
+    },
+    {
+      "output": "update/2_Taxes_section_2_ed.html",
+      "level": 2,
+      "parts": [
+        { "type": "marker", "source": "views/pim_fullview_details_pTaxes.html", "start": "<!-- Start - Subpanel - Excise duties -->", "end": "<!-- End - Subpanel - Excise duties -->" }
+      ]
+    },
+    {
+      "output": "update/2_Taxes_section_3_bebat.html",
+      "level": 2,
+      "parts": [
+        { "type": "marker", "source": "views/pim_fullview_details_pTaxes.html", "start": "<!-- Start - Subpanel - Bebat -->", "end": "<!-- End - Subpanel - Bebat -->" }
+      ]
+    },
+    {
+      "output": "update/2_Taxes_section_4_electro_app.html",
+      "level": 2,
+      "parts": [
+        { "type": "marker", "source": "views/pim_fullview_details_pTaxes.html", "start": "<!-- Start - Subpanel - On electro-appliances -->", "end": "<!-- End - Subpanel - On electro-appliances -->" }
+      ]
+    }
+  ]
+}

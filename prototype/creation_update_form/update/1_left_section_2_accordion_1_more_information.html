@@ -1,35 +1,31 @@
 <style>
-	/* Target: <span class="title bullet-item-sm"> and <span class="description ... bullet-item-sm"> inside ul.simple-bullet-list */
-	.bullet-item-sm {
-		font-size: x-small !important;
-	}
-
-	/* Target: <h3 class="status-card-title"> main status value/code inside ul.simple-card-list */
-	.status-card-title {
-		line-height: normal;
-		font-size: 0.7rem !important;
-	}
-
-	/* Target: <span> description text inside <h3 class="status-card-title"> */
-	.status-card-title span {
-		font-weight: 300;
-		font-size: smaller;
-	}
-
-	/* Target: <li class="info ... status-card-item"> status card containers in the bottom status panel */
-	.status-card-item {
-		opacity: 0.6;
-	}
-
 	/* Target: Dark-cyan bullet marker in <ul class="simple-bullet-list"> */
 	ul.simple-bullet-list li.darkcyan:before {
-		border-color: darkcyan;
+	    border-color: darkcyan;
+	}
+
+	/* Target: Small subtitle <span class="... bullet-sm"> inside left panel bullet list */
+	.bullet-sm {
+	    font-size: x-small !important;
+	}
+
+	/* Target: Status card heading <h3 class="status-card-title"> / <h3 class="p-status"> in left panel status list */
+	.status-card-title,
+	.p-status {
+	    line-height: normal;
+	    font-size: 0.7rem !important;
+	}
+
+	/* Target: Secondary description <span> inside .status-card-title / .p-status */
+	.status-card-title span,
+	.p-status span {
+	    font-weight: 300;
+	    font-size: smaller;
 	}
 </style>
 
 <div class="card-body p-1">
 
-	<!-- Start - key values / task creation details -->
 	<section class="card">
 		<div class="card-body pt-3 pb-0">
 			<ul class="simple-bullet-list mb-0">
@@ -46,7 +42,7 @@
 					<span class="description truncate bullet-sm">Supplier</span>
 				</li>
 			</ul>
-			<hr class="dotted mb-2 mt-2 ml-1">
+			<hr class="dotted dotted-sm">
 			<ul class="simple-bullet-list mb-0">
 				<li class="darkcyan">
 					<span class="title bullet-sm">5400113710783</span>
@@ -61,25 +57,22 @@
 			</ul>
 		</div>
 	</section>
-	<!-- End - key values / task creation details -->
-
 	<!-- Start - Status panel -->
 	<div class="row pl-2 pr-2 mt-2">
 		<div class="col-md-12 text-center">
 			<ul class="simple-card-list mb-1">
-				<li class="success p-1 mt-1 mb-0 text-center status-card-item">
+				<li class="success p-1 mt-1 mb-0 text-center" style="opacity: 0.8;">
 					<h3 class="status-card-title">75<span class="ml-2">DLL full active-order
 							lim</span></h3>
 				</li>
 			</ul>
 		</div>
 		<div class="col-md-12 text-center">
-			<ul class="simple-card-list mb-1">
-				<li class="warning p-1 mt-1 mb-0 text-center status-card-item">
-					<h3 class="status-card-title">Colfridis configuration not supported<span class="ml-2">For more
-							detailed information on the
-							PO/Deliv/Supplier linked to Colfridis please check in SAP</span>
-					</h3>
+			<ul id="blockStatement" class="simple-card-list mb-1" style="display: none;">
+				<li class="warning p-1 mt-1 mb-0 text-center" style="opacity: 0.8;">
+					<h3 class="status-card-title">Blocked for edition<span
+							class="ml-2">Update
+							request on process</span></h3>
 				</li>
 			</ul>
 		</div>

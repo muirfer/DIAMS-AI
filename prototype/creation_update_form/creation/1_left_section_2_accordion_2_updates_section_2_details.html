@@ -1,133 +1,125 @@
 <style>
-    /* Target: Dynamically sized scrollable timeline container inside Update requests details <div id="pChangeDet"> */
-    div#pChangeDet .beautify-scroll {
-        flex: 1 1 0;
-        height: auto !important;
-        min-height: 0;
-        max-height: none !important;
-    }
+	/* Target: Dynamically sized scrollable timeline container inside Update requests details <div id="pChangeDet"> */
+	div#pChangeDet .beautify-scroll {
+	    flex: 1 1 0;
+	    height: auto !important;
+	    min-height: 0;
+	    max-height: none !important;
+	}
 
-    /* Target: Timeline item text <p> and <span> inside <div id="secTimeline"> modal */
-    #secTimeline .tm-box p,
-    #secTimeline .tm-box span {
-        font-size: x-small !important;
-        line-height: normal;
-    }
+	/* Target: Timeline item text <p> and <span> inside <div id="secTimeline"> modal */
+	#secTimeline .tm-box p,
+	#secTimeline .tm-box span {
+	    font-size: x-small !important;
+	    line-height: normal;
+	}
 
-    /* Target: Initial request status label <span class="timeline-init"> in timeline */
-    .timeline-init {
-        color: darkorange;
-    }
+	/* Target: Raised update request status label <span class="timeline-raised"> in timeline (matches .c_requested) */
+	.timeline-raised {
+	    color: darkcyan;
+	}
 
-    /* Target: Updated request status label <span class="timeline-updated"> in timeline */
-    .timeline-updated {
-        color: darkgreen;
-    }
+	/* Target: Approved (Level 1) in update flow and Updated in creation flow <span class="timeline-approved"> in timeline (matches .approvedL1) */
+	.timeline-approved {
+	    color: darkgreen;
+	}
 
-    /* Target: Accepted request status label <span class="timeline-accepted"> in timeline */
-    .timeline-accepted {
-        color: darkblue;
-    }
+	/* Target: Accepted (Level 2) status label <span class="timeline-accepted"> in timeline (matches .approvedL2) */
+	.timeline-accepted {
+	    color: darkblue;
+	}
 
-    /* Target: Rejected request status label <span class="timeline-rejected"> in timeline */
-    .timeline-rejected {
-        color: darkred;
-    }
+	/* Target: Rejected status label <span class="timeline-rejected"> in timeline (matches .rejected) */
+	.timeline-rejected {
+	    color: darkred;
+	}
 
-    /* Target: Required rejection comment warning <p id="txtRequired"> in update log popup */
-    p#txtRequired {
-        color: darkred;
-        display: none;
-        font-size: small;
-    }
+	/* Target: Required rejection comment warning <p id="txtRequired"> in update log popup */
+	p#txtRequired {
+	    color: darkred;
+	    display: none;
+	    font-size: small;
+	}
 </style>
 
 <div id="secTimeline" class="beautify-scroll mb-2 pr-2">
-    <div class="timeline timeline-simple mt-2 mb-2">
-        <div class="tm-body p-0">
-            <ol class="tm-items tm-main">
-                <!-- Update Request raised -->
-                <li class="mb-1 mt-1">
-                    <div class="tm-box p-2">
-                        <p class="text-muted mb-1"><span class="timeline-status-init">Change
-                                requested </span> by Amanda
-                            Green
-                            (CE) on 03/07/2024 18:25</p>
-                        <p>
-                            Updated based on new introduction week selected
-                        </p>
-                    </div>
-                </li>
-                <!-- Updated -->
-                <li class="mb-1 mt-1">
-                    <div class="tm-box p-2">
-                        <p class="text-muted mb-1"><span class="timeline-status-updated">Updated </span> by
-                            John
-                            Smith
-                            (Supplier) on 08/07/2024 13:50</p>
-                        <p>
-                        </p>
-                    </div>
-                </li>
-                <!-- Rejected -->
-                <li class="mb-1 mt-1">
-                    <div class="tm-box p-2">
-                        <p class="text-muted mb-1"><span class="timeline-status-rejected">Rejected </span>
-                            by John Smith
-                            (Supplier) on 08/07/2024 13:50</p>
-                        <p>
-                            All symbols are present. There is a confusion
-                            with the
-                            symbols. Please check on the user manual.
-                        </p>
-                    </div>
-                </li>
-
-
-
-            </ol>
-        </div>
-    </div>
+	<div class="timeline timeline-simple mt-2 mb-2">
+		<div class="tm-body p-0">
+			<ol class="tm-items tm-main">
+				<!-- Update Request raised -->
+				<li class="mb-1 mt-1">
+					<div class="tm-box p-2">
+						<p class="text-muted mb-1"><span class="timeline-raised">Raised</span> - 03/07/2024 18:25<br>Amanda Green (CE)</p>
+						<p>
+							Updated based on new introduction week selected
+						</p>
+					</div>
+				</li>
+				<!-- Updated -->
+				<li class="mb-1 mt-1">
+					<div class="tm-box p-2">
+						<p class="text-muted mb-1"><span class="timeline-approved">Updated</span> - 08/07/2024 13:50<br>John Smith (Supplier)</p>
+						<p>
+						</p>
+					</div>
+				</li>
+				<!-- Accepted -->
+				<li class="mb-1 mt-1">
+					<div class="tm-box p-2">
+						<p class="text-muted mb-1"><span class="timeline-accepted">Accepted</span> - 10/07/2024 09:31<br>Amanda Green (CE)</p>
+						<p>
+						</p>
+					</div>
+				</li>
+				<!-- Rejected -->
+				<li class="mb-1 mt-1">
+					<div class="tm-box p-2">
+						<p class="text-muted mb-1"><span class="timeline-rejected">Rejected</span> - 08/07/2024 13:50<br>John Smith (Supplier)</p>
+						<p>
+							All symbols are present. There is a confusion
+							with the
+							symbols. Please check on the user manual.
+						</p>
+					</div>
+				</li>
+			</ol>
+		</div>
+	</div>
 </div>
 <!-- Start - Comments -->
 <div class="row rComment">
-    <div class="col-lg-6">
-        <label class="col-form-label" for="formGroupExampleInput">Comments:</label>
-    </div>
-    <div class="col-lg-6 text-right">
-        <p class="mb-0" id="txtRequired">
-            Required</p>
-    </div>
+	<div class="col-lg-6">
+		<label class="col-form-label control-label-sm" for="formGroupExampleInput">Comments:</label>
+	</div>
+	<div class="col-lg-6 text-right">
+		<p class="mb-0" id="txtRequired">
+			Required</p>
+	</div>
 </div>
 <div class="row rComment">
-    <div class="col-lg-12">
-        <section class="simple-compose-box mb-3">
-            <form method="get" action="/">
-                <textarea id="cComment" name="message-text" data-plugin-textarea-autosize
-                    placeholder="Additional information..." data-plugin-maxlength maxlength="100" rows="2"
-                    autocomplete="off" autocorrect="off" spellcheck="false"></textarea>
-            </form>
-        </section>
-    </div>
+	<div class="col-lg-12">
+		<section class="simple-compose-box mb-3">
+			<form method="get" action="/">
+				<textarea id="cComment" name="message-text" data-plugin-textarea-autosize
+					placeholder="Additional information..." data-plugin-maxlength maxlength="100" rows="2"
+					autocomplete="off" autocorrect="off" spellcheck="false"></textarea>
+			</form>
+		</section>
+	</div>
 </div>
 <!-- End - Comments -->
 <!-- Start - footer actions -->
 <div class="row" style="background: ghostwhite;">
-    <div class="col-lg-2 text-center">
-        <button id="btnBack" type="button" class="btn btn-xs btn-default" data-toggle="tooltip" data-placement="right"
-            title="Back to change request summary"
-            onclick="javascript:App.CRSummaryLog.backToChangeRequestMainView()">Back</button>
-    </div>
-    <div class="col-lg-10 text-right">
-        <button id="btnUndo" type="button" class="btn btn-xs btn-default" style="border-color: darkred;"
-            onclick="javascript:App.CRUpdate.undoChangeEvaluation()">Undo</button>
-        <button id="btnReject" type="button" class="btn btn-xs btn-danger"
-            onclick="javascript:App.CRUpdate.rejectChange()">Reject</button>
-        <button id="btnApprove" type="button" class="btn btn-xs btn-success"
-            onclick="javascript:App.CRUpdate.approveChange(2)">Approve</button>
-        <!-- <button id="btnRequest" type="button" class="btn btn-xs btn-success"
-            onclick="javascript:App.CRUpdate.requestFieldUpdate()">Request
-            update</button> -->
-    </div>
+	<div class="col-lg-2 text-center">
+		<button id="btnBack" type="button" class="btn btn-xs btn-default" data-toggle="tooltip" data-placement="right"
+			title="Back to change request summary">Back</button>
+	</div>
+	<div class="col-lg-10 text-right">
+		<!-- Buttons below depend on task status and role. See specs -->
+		<button id="btnUndo" type="button" class="btn btn-xs btn-default" style="border-color: darkred;">Undo</button>
+		<button id="btnReject" type="button" class="btn btn-xs btn-danger">Reject</button>
+		<button id="btnApprove" type="button" class="btn btn-xs btn-success">Approve</button>
+		<button id="btnRequest" type="button" class="btn btn-xs btn-success">Request update</button>
+	</div>
 </div>
 <!-- End - footer actions -->
