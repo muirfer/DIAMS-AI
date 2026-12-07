@@ -72,6 +72,12 @@
     <!-- Head Libs -->
     <script src="vendor/modernizr/modernizr.js"></script>
 
+    <script>
+        function showOld() {
+            $(".old-screens").toggleClass("hidden");
+        }
+    </script>
+
 </head>
 
 <body class="alternative-font-4 loading-overlay-showing" data-plugin-page-transition data-loading-overlay
@@ -120,7 +126,8 @@
                         </a>
                     </li>
                     <li>
-                        <a href="#" class="dropdown-toggle notification-icon" data-toggle="dropdown">
+                        <a href="#" class="dropdown-toggle notification-icon" data-toggle="dropdown"
+                            onclick="javascript:showOld()">
                             <i class="fas fa-book"></i>
                             <!-- <span class="badge">3</span> -->
                         </a>
@@ -366,9 +373,9 @@
                                                 01 - Article Creation
                                             </a>
                                         </li>
-                                        <li class="nav-parent">
+                                        <li class="nav-parent old-screens hidden">
                                             <a class="nav-link" href="#">
-                                                02 - Article creation details
+                                                OLD - Article creation details
                                             </a>
                                             <ul class="nav nav-children">
                                                 <li>
@@ -440,7 +447,7 @@
                                         </li>
                                         <li class="nav-parent">
                                             <a class="nav-link" href="#">
-                                                03 - NEW Article creation details
+                                                02 - Article creation details
                                             </a>
                                             <ul class="nav nav-children">
                                                 <li>
@@ -525,20 +532,20 @@
                                             </a>
                                         </li>
                                         <li>
-                                            <a class="nav-link"
+                                            <a class="nav-link old-screens hidden"
                                                 href="javascript:navigateTo('pim_prodfullview_details.html')">
-                                                Details
+                                                OLD - Details
                                             </a>
                                         </li>
                                         <li>
                                             <a class="nav-link"
                                                 href="javascript:navigateTo('pim_new_fullview_details.html')">
-                                                NEW - Details
+                                                Details
                                             </a>
                                         </li>
-                                        <li class="nav-parent">
+                                        <li class="nav-parent old-screens hidden">
                                             <a class="nav-link" href="#">
-                                                Update
+                                                OLD - Update
                                             </a>
                                             <ul class="nav nav-children">
                                                 <li>
@@ -592,9 +599,9 @@
                                                 </li> -->
                                             </ul>
                                         </li>
-                                        <li class="nav-parent">
+                                        <li class="nav-parent old-screens hidden">
                                             <a class="nav-link" href="#">
-                                                Activation / Reactivation
+                                                OLD - Activation / Reactivation
                                             </a>
                                             <ul class="nav nav-children">
                                                 <li>
@@ -608,7 +615,7 @@
                                         </li>
                                         <li class="nav-parent">
                                             <a class="nav-link" href="#">
-                                                NEW - Update
+                                                Update
                                             </a>
                                             <ul class="nav nav-children">
                                                 <li>
@@ -669,7 +676,7 @@
                                         </li>
                                         <li class="nav-parent">
                                             <a class="nav-link" href="#">
-                                                NEW - Activation / Reactivation
+                                                Activation / Reactivation
                                             </a>
                                             <ul class="nav nav-children">
                                                 <li>
@@ -677,35 +684,6 @@
                                                         title="Show new prices panel and behavior. On submit confirmation, trigger once to see the Error and detail for tasks that goes to BER."
                                                         href="javascript:navigateTo('pim_new_fullview_details_reactivation_s1.html')">
                                                         Reactivation S1 - Supplier
-                                                    </a>
-                                                </li>
-                                            </ul>
-                                        </li>
-                                        <li class="nav-parent">
-                                            <a class="nav-link" href="#">
-                                                GTIN update
-                                            </a>
-                                            <ul class="nav nav-children">
-                                                <li>
-                                                    <a class="nav-link" data-toggle="tooltip" data-placement="bottom"
-                                                        title="Suppliers are not allowed to add/update/delete GTINs"
-                                                        href="javascript:navigateTo('pim_prodfullview_gtin_update_su_d1.html')">
-                                                        Supplier - (D1)
-                                                    </a>
-                                                    <a class="nav-link" data-toggle="tooltip" data-placement="bottom"
-                                                        title="Suppliers can add/update/delete GTINs and determine main GTIN (for its own)"
-                                                        href="javascript:navigateTo('pim_prodfullview_gtin_update_su_n1.html')">
-                                                        Supplier - (N1)
-                                                    </a>
-                                                    <a class="nav-link" data-toggle="tooltip" data-placement="bottom"
-                                                        title="CE can add/update/delete GTINs and determine main gtin of the product and each supplier. They  are not allowed to raise UR."
-                                                        href="javascript:navigateTo('pim_prodfullview_gtin_update_ce_d1.html')">
-                                                        CE - (D1)
-                                                    </a>
-                                                    <a class="nav-link" data-toggle="tooltip" data-placement="bottom"
-                                                        title="CE can only determine main gtin of the product, but can only raise UR to suppliers to add/update/delete GTINs."
-                                                        href="javascript:navigateTo('pim_prodfullview_gtin_update_ce_n1.html')">
-                                                        CE - (N1)
                                                     </a>
                                                 </li>
                                             </ul>

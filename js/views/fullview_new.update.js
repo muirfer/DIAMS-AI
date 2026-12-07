@@ -565,12 +565,20 @@
             $("#txtRequired").hide();
             App.FVUpdateStepSpecific.showOrHideActionButtons();
 
-            //remove last comment done
-            $('.tm-items li.' + App.fieldObject.timeline + ':last').hide();
-            App.FVUpdate.showTimelineForCurrentField();
-
             //get field object
             let fieldId = "#" + App.fieldObject.id.replace("r", "");
+            let isFieldChanged = $(fieldId).hasClass('changed');
+
+            //remove or hide last comment done when the field is not marked as "changed"
+            if (!isFieldChanged && App.fieldObject.timeline) {
+                let $timelineItems = $('.tm-items li.' + App.fieldObject.timeline);
+                if ($timelineItems.length > 1) {
+                    $timelineItems.last().remove();
+                } else {
+                    $timelineItems.last().hide();
+                }
+            }
+            App.FVUpdate.showTimelineForCurrentField();
 
             //update field border color (except for tables inside #customOverlayPanel)
             if (App.fieldObject.carouselIndex === undefined) {
