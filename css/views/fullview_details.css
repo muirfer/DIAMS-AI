@@ -1348,6 +1348,13 @@ p#txtRequired {
     font-size: smaller;
 }
 
+/* Target: Percentage append button <button class="btn btn-default shelf-life-perc-btn"Logisticsn section */
+.shelf-life-perc-btn {
+    width: 30px;
+    background-color: snow !important;
+    font-size: smaller !important;
+}
+
 /* Target: DC selection toolbar <div class="... dc-selection-toolbar"> */
 .dc-selection-toolbar {
     background: mintcream;

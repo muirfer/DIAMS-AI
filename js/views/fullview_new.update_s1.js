@@ -36,8 +36,8 @@
          */
         initialize: function () {
             //all readonly by default    
-            $('input[type="text"]').prop('readonly', true);
-            $('input[type="checkbox"], select').prop('disabled', true);
+            $('input[type="text"]:not(.ctrl)').prop('readonly', true);
+            $('input[type="checkbox"]:not(.ctrl), select:not(.ctrl)').prop('disabled', true);
             $('input[type="search"]').prop("readonly", false);
             $('input[type="search"]').prop("disabled", false);
             $(".cFilter").prop("readonly", false);
@@ -96,8 +96,8 @@
                 $("#iconEditDiscardAll").addClass("fa-edit");
 
                 //all readonly by default    
-                $('input[type="text"]').prop('readonly', true);
-                $('input[type="checkbox"], select').prop('disabled', true);
+                $('input[type="text"]:not(.ctrl)').prop('readonly', true);
+                $('input[type="checkbox"]:not(.ctrl), select:not(.ctrl)').prop('disabled', true);
 
                 //change mode
                 App.editMode = false;

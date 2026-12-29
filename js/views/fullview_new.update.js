@@ -86,7 +86,7 @@
          */
         storeAllFieldsOriginalValues: function () {
             /** On load, store all fields original values for input and select values */
-            $('input:not(#pPricesNew *, #customOverlayPanel *, #modal_gtin *), select:not(#customOverlayPanel *, #modal_gtin *), textarea:not(#cComment,#fComment,#customOverlayPanel *, #modal_gtin *)').each(function () {
+            $('input:not(.ctrl, #pPricesNew *, #customOverlayPanel *, #modal_gtin *), select:not(.ctrl, #customOverlayPanel *, #modal_gtin *), textarea:not(.ctrl, #cComment,#fComment,#customOverlayPanel *, #modal_gtin *)').each(function () {
                 var input = $(this);
                 input.data('originalValue', input.val());
                 input.attr("readonly", "readonly");
@@ -94,7 +94,7 @@
             });
 
             /** On load, store all checkbox fields original values */
-            $('input[type="checkbox"]:not(#pPricesNew *, #customOverlayPanel *, #modal_gtin *)').each(function () {
+            $('input[type="checkbox"]:not(.ctrl, #pPricesNew *, #customOverlayPanel *, #modal_gtin *)').each(function () {
                 $(this).data('originalValue', $(this).is(':checked'));
                 $(this).attr("disabled", "disabled");
             });
@@ -103,7 +103,7 @@
          * On field focus, determine fieldObject to treat and focus on change details if applies
          */
         initializeAllFieldsFocusEvent: function () {
-            $('input:not(#pPricesNew *, #customOverlayPanel *, #modal_gtin *), select:not(#customOverlayPanel *, #modal_gtin *), textarea:not(#cComment,#fComment,#customOverlayPanel *, #modal_gtin *)').on('focus', function () {
+            $('input:not(.ctrl, #pPricesNew *, #customOverlayPanel *, #modal_gtin *), select:not(.ctrl, #customOverlayPanel *, #modal_gtin *), textarea:not(.ctrl, #cComment,#fComment,#customOverlayPanel *, #modal_gtin *)').on('focus', function () {
                 let $target = $(this).closest('#f4').length > 0 ? $('#f4') : $(this);
                 let fieldId = $target.attr('id');
 
@@ -122,12 +122,12 @@
         * Apply updates accordingly if the status changes for the field 
         */
         initializeAllFieldsChangeEvent: function () {
-            $('input[type="text"]:not(.dateInput,#pPricesNew *,#customOverlayPanel *,#modal_gtin *),input[type="date"]:not(#pPricesNew *,#customOverlayPanel *,#modal_gtin *),textarea:not(#cComment,#fComment,#customOverlayPanel *,#modal_gtin *)').on('input', function () { App.FVUpdateStepSpecific.doOnFieldValueUpdated($(this)); });
-            $('.dateInput:not(#pPricesNew *,#customOverlayPanel *,#modal_gtin *)').on('changeDate', function () { App.FVUpdate.doOnFieldValueUpdated($(this)); });
-            $('select:not(#pPricesNew *,#customOverlayPanel *,#modal_gtin *)').on('change', function () { App.FVUpdate.doOnFieldValueUpdated($(this)); });
+            $('input[type="text"]:not(.ctrl,.dateInput,#pPricesNew *,#customOverlayPanel *,#modal_gtin *),input[type="date"]:not(.ctrl,#pPricesNew *,#customOverlayPanel *,#modal_gtin *),textarea:not(.ctrl,#cComment,#fComment,#customOverlayPanel *,#modal_gtin *)').on('input', function () { App.FVUpdateStepSpecific.doOnFieldValueUpdated($(this)); });
+            $('.dateInput:not(.ctrl,#pPricesNew *,#customOverlayPanel *,#modal_gtin *)').on('changeDate', function () { App.FVUpdate.doOnFieldValueUpdated($(this)); });
+            $('select:not(.ctrl,#pPricesNew *,#customOverlayPanel *,#modal_gtin *)').on('change', function () { App.FVUpdate.doOnFieldValueUpdated($(this)); });
 
             /** Same as above but for checkboxes - special case*/
-            $('input[type="checkbox"]:not(#pPricesNew *,#customOverlayPanel *,#modal_gtin *)').on('change', function () {
+            $('input[type="checkbox"]:not(.ctrl,#pPricesNew *,#customOverlayPanel *,#modal_gtin *)').on('change', function () {
                 let currentValue = $(this).is(':checked');
                 let isComplexStructure = $(this).closest('#f4').length > 0;
 

@@ -21,6 +21,13 @@
 	    color: darkgreen;
 	    font-size: smaller;
 	}
+
+	/* Target: Percentage append button <button class="btn btn-default shelf-life-perc-btn"Logisticsn section */
+	.shelf-life-perc-btn {
+	    width: 30px;
+	    background-color: snow !important;
+	    font-size: smaller !important;
+	}
 </style>
 
 <!-- Start - Subpanel - Logistics -->
@@ -50,6 +57,23 @@
 				</div>
 				<div class="row">
 					<hr class="col-lg-9 offset-lg-1 dotted mt-1 mb-2">
+				</div>
+				<div class="row">
+					<label class="col-sm-3 control-label control-label-sm text-sm-right pt-1">Temperature:
+					</label>
+					<div class="col-sm-5">
+						<select class="form-control form-control-sm mb-0">
+							<option value="" disabled></option>
+							<option value="02">02 - Fresh 2°</option>
+							<option value="03">03 - Fresh 3°</option>
+							<option value="04">04 - Fresh 4°</option>
+							<option value="07">07 - Fresh 7°</option>
+							<option value="21" selected>21 - Dry 21°</option>
+							<option value="25">25 - Bakery 25 to 40°</option>
+							<option value="65">65 - Hot meals 65 to 70°</option>
+							<option value="90">90 - Frozen -18°</option>
+						</select>
+					</div>
 				</div>
 				<div class="row">
 					<label class="col-sm-3 control-label control-label-sm text-sm-right pt-1">Temperatures:
@@ -101,8 +125,14 @@
 										class="fas fa-link" data-toggle="tooltip" data-placement="left"
 										title="Source: GDSN"></i></button>
 							</span>
-							<input type="text" name="tmax" class=" form-control form-control-sm text-right"
-								autocomplete="off" autocorrect="off" spellcheck="false" value="25">
+							<input type="text" name="tsl" class="form-control form-control-sm text-right ctrl"
+								autocomplete="off" autocorrect="off" spellcheck="false" value="125">
+						</div>
+					</div>
+					<div class="col-sm-3">
+						<div class="checkbox-custom mt-1">
+							<input type="checkbox" id="chkUsl" class="ctrl">
+							<label for="chkUsl">Unlimited Shelf Life</label>
 						</div>
 					</div>
 				</div>
@@ -116,8 +146,22 @@
 										class="fas fa-link" data-toggle="tooltip" data-placement="left"
 										title="Source: GDSN"></i></button>
 							</span>
-							<input type="text" name="rsl" class=" form-control form-control-sm text-right"
+							<input type="text" name="rsl" class="form-control form-control-sm text-right ctrl"
 								autocomplete="off" autocorrect="off" spellcheck="false" value="118">
+						</div>
+					</div>
+				</div>
+				<div class="row">
+					<label class="col-sm-3 control-label control-label-sm text-sm-right pt-1">Allowed Percentage
+						of Shelf Life on Reception</label>
+					<div class="col-sm-5">
+						<div class="input-group input-group-sm">
+							<input type="text" name="res" class="form-control form-control-sm text-right"
+								autocomplete="off" autocorrect="off" spellcheck="false"
+								value="94.40" readonly disabled>
+							<span class="input-group-append">
+								<button class="btn btn-default shelf-life-perc-btn" type="button">%</button>
+							</span>
 						</div>
 					</div>
 				</div>
